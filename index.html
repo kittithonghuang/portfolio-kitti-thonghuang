@@ -453,6 +453,19 @@
     }
     .work-row:hover .row-title { transform: translateX(6px); color: var(--lime-text); }
     .row-sub { font-size: 13px; color: var(--text-muted); margin-top: 5px; line-height: 1.5; }
+    .dev-status-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 9px; padding: 3px 10px; border-radius: 2px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em;
+      background: rgba(245, 158, 11, 0.14); color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.42);
+    }
+    .dev-status-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; display: inline-block;
+    }
+    html[data-theme="light"] .dev-status-badge {
+      border-radius: 999px; background: #fef3c7; color: #b45309; border-color: #f59e0b;
+    }
 
     /* ========= 02 — ACTIVITIES & CERTIFICATES PHOTO GALLERY ========= */
     .act-gallery-grid {
@@ -993,6 +1006,7 @@
             <div class="row-main">
               <div class="row-title display" data-i18n="w1Title">ระบบแจ้งซ่อมอุปกรณ์ไอทีและเฝ้าระวังกล้องวงจรปิด</div>
               <div class="row-sub" data-i18n="w1Sub">Node.js v24, SQLite WAL, Docker และแจ้งเตือน Telegram Bot รับมือไฟตก–ไฟดับ</div>
+              <span class="dev-status-badge"><span class="dev-status-dot" aria-hidden="true"></span><span data-i18n="statusDev">กำลังพัฒนา</span></span>
             </div>
             <span class="row-cat" data-i18n="cProj">โปรเจกต์ IT</span>
             <span class="row-year mono">2026</span>
@@ -1004,6 +1018,7 @@
             <div class="row-main">
               <div class="row-title display" data-i18n="w2Title">แอปจองคิวร้านตัดผม (BarberQueueApp)</div>
               <div class="row-sub" data-i18n="w2Sub">Android Studio, Java, SQLite, ปักหมุด Google Maps และปุ่มโทรด่วน</div>
+              <span class="dev-status-badge"><span class="dev-status-dot" aria-hidden="true"></span><span data-i18n="statusDev">กำลังพัฒนา</span></span>
             </div>
             <span class="row-cat" data-i18n="cProj">โปรเจกต์ IT</span>
             <span class="row-year mono">2026</span>
@@ -1331,7 +1346,7 @@
         secActTag: '02 — กิจกรรม', secActTitle: 'กิจกรรมในมหาวิทยาลัยและจิตอาสา',
         fAll: 'ทั้งหมด', fProj: 'โปรเจกต์ IT', fCert: 'วุฒิบัตร', fCraft: 'วิชาชีพเสริม',
         filterHint: 'ภาพถ่ายกิจกรรมจริง • คลิกที่ภาพเพื่อขยายดูรายละเอียดครบชุด',
-        cProj: 'โปรเจกต์ IT', cAct: 'กิจกรรม', cCert: 'วุฒิบัตร', cCraft: 'วิชาชีพเสริม',
+        cProj: 'โปรเจกต์ IT', cAct: 'กิจกรรม', cCert: 'วุฒิบัตร', cCraft: 'วิชาชีพเสริม', statusDev: 'กำลังพัฒนา',
         w1Title: 'ระบบแจ้งซ่อมอุปกรณ์ไอทีและเฝ้าระวังกล้องวงจรปิด',
         w1Sub: 'Node.js v24, SQLite WAL, Docker และแจ้งเตือน Telegram Bot รับมือไฟตก–ไฟดับ',
         w2Title: 'แอปจองคิวร้านตัดผม (BarberQueueApp)',
@@ -1399,7 +1414,7 @@
         secActTag: '02 — ACTIVITIES', secActTitle: 'Campus Activities & Volunteer',
         fAll: 'All', fProj: 'IT Projects', fCert: 'Certificates', fCraft: 'Vocational Craft',
         filterHint: 'Real campus photos • Click any photo card to expand full gallery',
-        cProj: 'IT Project', cAct: 'Activity', cCert: 'Certificate', cCraft: 'Vocational',
+        cProj: 'IT Project', cAct: 'Activity', cCert: 'Certificate', cCraft: 'Vocational', statusDev: 'In Development',
         w1Title: 'CCTV & IT Support Helpdesk',
         w1Sub: 'Node.js v24, SQLite WAL, Docker & Telegram Bot alerts with brownout protection',
         w2Title: 'BarberQueueApp (Android)',
@@ -1504,22 +1519,22 @@
     const modalCopy = {
       cctv: {
         th: {
-          title: '01 — ระบบแจ้งซ่อมอุปกรณ์ไอทีและเฝ้าระวังกล้องวงจรปิด (CCTV & IT Support Helpdesk)',
-          body: cctvSvg + '<p style="margin:0 0 10px;color:var(--text-secondary);">ระบบเว็บแดชบอร์ดภาษาไทยสำหรับทีม IT Support ออกแบบแถบเมนูซ้ายแบบพับเปิด-ปิดได้ ใช้จัดการใบแจ้งซ่อม ตรวจสอบสถานะกล้อง IP และสวิตช์เครือข่าย พร้อมส่งแจ้งเตือนอัตโนมัติผ่าน Telegram Bot ฟรี</p><ul class="modal-bullets"><li><strong>รับมือไฟตกชั่วคราว (Brownout Debounce):</strong> พักสถานะเฝ้าระวังเมื่อหลุด 1 รอบ ลดการแจ้งเตือนรัว</li><li><strong>ตรวจจับไฟดับทั้งโซน:</strong> รวมอุปกรณ์ที่ออฟไลน์พร้อมกันในโซนเดียวเป็นใบงานวิกฤต 1 ฉบับ พร้อมแนวทางเช็ก UPS และเบรกเกอร์</li><li><strong>ความเสถียรระดับใช้งานจริง:</strong> พัฒนาด้วย Node.js v24 + ฐานข้อมูล SQLite โหมด WAL ป้องกันไฟล์เสียหาย พร้อม Dockerfile และ docker-compose ตั้งค่ารีสตาร์ทอัตโนมัติ</li></ul>'
+          title: '01 — ระบบแจ้งซ่อมอุปกรณ์ไอทีและเฝ้าระวังกล้องวงจรปิด (กำลังพัฒนา)',
+          body: '<div style="margin-bottom:12px;"><span class="dev-status-badge" style="margin-top:0;"><span class="dev-status-dot"></span>สถานะ: กำลังพัฒนา (In Development)</span></div>' + cctvSvg + '<p style="margin:0 0 10px;color:var(--text-secondary);">ระบบเว็บแดชบอร์ดภาษาไทยสำหรับทีม IT Support ออกแบบแถบเมนูซ้ายแบบพับเปิด-ปิดได้ ใช้จัดการใบแจ้งซ่อม ตรวจสอบสถานะกล้อง IP และสวิตช์เครือข่าย พร้อมส่งแจ้งเตือนอัตโนมัติผ่าน Telegram Bot ฟรี</p><ul class="modal-bullets"><li><strong>รับมือไฟตกชั่วคราว (Brownout Debounce):</strong> พักสถานะเฝ้าระวังเมื่อหลุด 1 รอบ ลดการแจ้งเตือนรัว</li><li><strong>ตรวจจับไฟดับทั้งโซน:</strong> รวมอุปกรณ์ที่ออฟไลน์พร้อมกันในโซนเดียวเป็นใบงานวิกฤต 1 ฉบับ พร้อมแนวทางเช็ก UPS และเบรกเกอร์</li><li><strong>ความเสถียรระดับใช้งานจริง:</strong> พัฒนาด้วย Node.js v24 + ฐานข้อมูล SQLite โหมด WAL ป้องกันไฟล์เสียหาย พร้อม Dockerfile และ docker-compose ตั้งค่ารีสตาร์ทอัตโนมัติ</li></ul>'
         },
         en: {
-          title: '01 — CCTV & IT Support Helpdesk',
-          body: cctvSvg + '<p style="margin:0 0 10px;color:var(--text-secondary);">Thai IT operations dashboard with a collapsible left sidebar for repair ticketing, TCP health checks on IP cameras/switches, and free Telegram Bot notifications.</p><ul class="modal-bullets"><li><strong>Brownout Debounce:</strong> Flags single-cycle drops as warning state to prevent alert storms.</li><li><strong>Zone Outage Correlation:</strong> Consolidates simultaneous zone failures into a single critical incident with UPS/breaker checklist.</li><li><strong>Production Resilience:</strong> Built with Node.js v24, crash-safe SQLite WAL mode, and Docker auto-restart configuration.</li></ul>'
+          title: '01 — CCTV & IT Support Helpdesk (In Development)',
+          body: '<div style="margin-bottom:12px;"><span class="dev-status-badge" style="margin-top:0;"><span class="dev-status-dot"></span>Status: In Development</span></div>' + cctvSvg + '<p style="margin:0 0 10px;color:var(--text-secondary);">Thai IT operations dashboard with a collapsible left sidebar for repair ticketing, TCP health checks on IP cameras/switches, and free Telegram Bot notifications.</p><ul class="modal-bullets"><li><strong>Brownout Debounce:</strong> Flags single-cycle drops as warning state to prevent alert storms.</li><li><strong>Zone Outage Correlation:</strong> Consolidates simultaneous zone failures into a single critical incident with UPS/breaker checklist.</li><li><strong>Production Resilience:</strong> Built with Node.js v24, crash-safe SQLite WAL mode, and Docker auto-restart configuration.</li></ul>'
         }
       },
       barber: {
         th: {
-          title: '02 — แอปพลิเคชันจองคิวร้านตัดผมพร้อมปักหมุด Google Maps (BarberQueueApp)',
-          body: barberSvg + '<p style="margin:0 0 10px;color:var(--text-secondary);">แอป Android พัฒนาบน Android Studio ด้วย Java 17 และ SQLite แรงบันดาลใจตรงจากการฝึกวิชาชีพตัดผมชาย 300 ชั่วโมง เพื่อลดเวลารอคิวและช่วยให้ลูกค้าค้นหาพิกัดร้านได้ทันที</p><ul class="modal-bullets"><li><strong>4 หน้าจอครบวงจร:</strong> จองคิวพร้อม Chip ปิดเวลาที่ถูกจองอัตโนมัติ, บัตรคิวของฉัน, หน้าจัดการคิวร้าน/เรียกคิวถัดไป และหน้าแก้ไขพิกัดร้าน</li><li><strong>ปักหมุดและนำทาง Google Maps ฟรี:</strong> บันทึกพิกัด GPS ใน SQLite เปิดหมุดและนำทางผ่าน Intent โดยไม่ต้องเสียค่า API</li><li><strong>ปุ่มโทรออกด่วน (Click-to-Dial):</strong> กดโทรหาช่างเพื่อจองทันที หรือให้ร้านโทรตามลูกค้าเมื่อถึงคิว (<code>Intent.ACTION_DIAL</code>)</li></ul>'
+          title: '02 — แอปพลิเคชันจองคิวร้านตัดผมพร้อมปักหมุด Google Maps (กำลังพัฒนา)',
+          body: '<div style="margin-bottom:12px;"><span class="dev-status-badge" style="margin-top:0;"><span class="dev-status-dot"></span>สถานะ: กำลังพัฒนา (In Development)</span></div>' + barberSvg + '<p style="margin:0 0 10px;color:var(--text-secondary);">แอป Android พัฒนาบน Android Studio ด้วย Java 17 และ SQLite แรงบันดาลใจตรงจากการฝึกวิชาชีพตัดผมชาย 300 ชั่วโมง เพื่อลดเวลารอคิวและช่วยให้ลูกค้าค้นหาพิกัดร้านได้ทันที</p><ul class="modal-bullets"><li><strong>4 หน้าจอครบวงจร:</strong> จองคิวพร้อม Chip ปิดเวลาที่ถูกจองอัตโนมัติ, บัตรคิวของฉัน, หน้าจัดการคิวร้าน/เรียกคิวถัดไป และหน้าแก้ไขพิกัดร้าน</li><li><strong>ปักหมุดและนำทาง Google Maps ฟรี:</strong> บันทึกพิกัด GPS ใน SQLite เปิดหมุดและนำทางผ่าน Intent โดยไม่ต้องเสียค่า API</li><li><strong>ปุ่มโทรออกด่วน (Click-to-Dial):</strong> กดโทรหาช่างเพื่อจองทันที หรือให้ร้านโทรตามลูกค้าเมื่อถึงคิว (<code>Intent.ACTION_DIAL</code>)</li></ul>'
         },
         en: {
-          title: '02 — BarberQueueApp (Android Queue Booking & Google Maps Pin)',
-          body: barberSvg + '<p style="margin:0 0 10px;color:var(--text-secondary);">Native Android Studio app built with Java 17 and SQLite, inspired directly by 300 hours of men’s barbering training to reduce wait times and simplify navigation.</p><ul class="modal-bullets"><li><strong>4 Structured Screens:</strong> Booking with auto-disabled booked chips, My Queue card, Admin Queue Board (Call Next), and Shop Pin Editor.</li><li><strong>Free Google Maps Integration:</strong> Stores GPS coordinates in SQLite and opens pins or turn-by-turn directions with zero API fees.</li><li><strong>Click-to-Dial Support:</strong> One-tap phone links (<code>Intent.ACTION_DIAL</code>) for direct booking calls or calling queued customers.</li></ul>'
+          title: '02 — BarberQueueApp (In Development)',
+          body: '<div style="margin-bottom:12px;"><span class="dev-status-badge" style="margin-top:0;"><span class="dev-status-dot"></span>Status: In Development</span></div>' + barberSvg + '<p style="margin:0 0 10px;color:var(--text-secondary);">Native Android Studio app built with Java 17 and SQLite, inspired directly by 300 hours of men’s barbering training to reduce wait times and simplify navigation.</p><ul class="modal-bullets"><li><strong>4 Structured Screens:</strong> Booking with auto-disabled booked chips, My Queue card, Admin Queue Board (Call Next), and Shop Pin Editor.</li><li><strong>Free Google Maps Integration:</strong> Stores GPS coordinates in SQLite and opens pins or turn-by-turn directions with zero API fees.</li><li><strong>Click-to-Dial Support:</strong> One-tap phone links (<code>Intent.ACTION_DIAL</code>) for direct booking calls or calling queued customers.</li></ul>'
         }
       }
     };
