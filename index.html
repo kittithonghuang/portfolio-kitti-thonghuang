@@ -506,13 +506,12 @@
       max-width: 100%; max-height: 100%; object-fit: contain; display: block;
       border-radius: 3px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
     }
-    .act-visual.collage-3 {
-      display: grid; grid-template-columns: 0.92fr 1.08fr; grid-template-rows: 1fr 1fr; gap: 3px;
+    .act-visual.collage-2 {
+      display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 3px;
       background: var(--border); align-items: stretch; justify-items: stretch;
     }
-    .act-visual.collage-3 .c-main { grid-row: span 2; width: 100%; height: 100%; overflow: hidden; }
-    .act-visual.collage-3 .c-sub { width: 100%; height: 100%; overflow: hidden; }
-    .act-visual.collage-3 img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .act-visual.collage-2 .c-pane { width: 100%; height: 100%; overflow: hidden; }
+    .act-visual.collage-2 img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .act-visual.collage-4 {
       display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr);
       gap: 6px; padding: 10px; background: #171512; align-items: stretch; justify-items: stretch;
@@ -1086,15 +1085,14 @@
           </button>
 
           <button type="button" class="act-card" onclick="openModal('campus_all', this)">
-            <div class="act-visual collage-3">
-              <div class="c-main"><img id="img-grad" src="assets/act_it_grad.jpg" alt="จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT #ITPCRU" style="object-position:center 32%;" /></div>
-              <div class="c-sub"><img id="img-orient" src="assets/act_it_orient.jpg" alt="กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ IT PCRU" style="object-position:center 45%;" /></div>
-              <div class="c-sub"><img id="img-social" src="assets/act_social_eng.jpg" alt="กิจกรรมวิศวกรสังคม มรภ.เพชรบูรณ์" style="object-position:center 38%;" /></div>
+            <div class="act-visual collage-2">
+              <div class="c-pane"><img id="img-grad" src="assets/act_it_grad.jpg" alt="จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT #ITPCRU" style="object-position:center 32%;" /></div>
+              <div class="c-pane"><img id="img-orient" src="assets/act_it_orient.jpg" alt="กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ IT PCRU" style="object-position:center 45%;" /></div>
             </div>
             <div class="act-card-foot">
               <div>
                 <div class="act-card-title" data-i18n="w5Title">กิจกรรมสาขา IT และจิตอาสาหอพักนักศึกษา</div>
-                <div class="act-card-sub" data-i18n="w5Sub">รับน้อง IT PCRU, บูธบัณฑิต #ITPCRU, อบรม AI, จิตอาสา และวิศวกรสังคม</div>
+                <div class="act-card-sub" data-i18n="w5Sub">รับน้อง IT PCRU, บูธบัณฑิต #ITPCRU, อบรม AI และจิตอาสาหอพักนักศึกษา</div>
               </div>
               <span class="act-card-tag" data-i18n="cAct">กิจกรรม</span>
             </div>
@@ -1254,7 +1252,6 @@
                 <li><span><strong>จิตอาสา "เราทำความ ดี ด้วยหัวใจ" (หอพักนักศึกษา)</strong> — ความสามัคคีและการทำงานเป็นทีม</span><span class="dt mono">ส.ค. 2568</span></li>
                 <li><span><strong>กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด</strong> — มรภ.เพชรบูรณ์</span><span class="dt mono">ส.ค. 2568</span></li>
                 <li><span><strong>กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (IT PCRU)</strong></span><span class="dt mono">ก.ค. 2568</span></li>
-                <li><span><strong>กิจกรรมวิศวกรสังคม ผู้สร้างนวัตกรรมเพื่อสังคม</strong> — มรภ.เพชรบูรณ์</span><span class="dt mono">ส.ค. 2567</span></li>
               </ul>
             </div>
           </div>
@@ -1356,7 +1353,7 @@
         w4Title: 'วุฒิบัตรอบรมเชิงปฏิบัติการ AI',
         w4Sub: 'สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มรภ.เพชรบูรณ์ (20 มิ.ย. 2567)',
         w5Title: 'กิจกรรมสาขา IT และจิตอาสาหอพักนักศึกษา',
-        w5Sub: 'รับน้อง IT PCRU, บูธบัณฑิต #ITPCRU, อบรม AI, จิตอาสา และวิศวกรสังคม',
+        w5Sub: 'รับน้อง IT PCRU, บูธบัณฑิต #ITPCRU, อบรม AI และจิตอาสาหอพักนักศึกษา',
         w6Title: 'วิชาชีพเสริม: ตัดผมชาย ระดับ 1–2 (300 ชั่วโมง)',
         w6Sub: 'วิทยาลัยสารพัดช่างเพชรบูรณ์ (ครบ 4 ประกาศนียบัตร) และฝึกปฏิบัติการตัด–ย้อมผม',
         sec02Tag: '03 — ความสามารถ', sec02Title: 'ผมช่วยทีม IT Support ทำอะไรได้บ้าง',
@@ -1388,7 +1385,7 @@
         c9: 'SCIT204 เทคโนโลยีการจัดการข้อมูล', c10: 'SCCS303 การวิเคราะห์และออกแบบระบบ',
         c11: 'GESC103 เทคโนโลยีสารสนเทศเพื่อชีวิต', c12: 'SCIT206 โปรแกรมสำหรับวิเคราะห์ข้อมูล',
         enrolledChips: '<span class="enrolled-item">SCCS406 อินเทอร์เน็ตของทุกสรรพสิ่ง (IoT)</span><span class="enrolled-item">SCIT205 พัฒนาแอปบนอุปกรณ์เคลื่อนที่</span><span class="enrolled-item">SCIT304 สถาปัตยกรรมเชิงบริการ &amp; Web Services</span><span class="enrolled-item">SCIT105 โครงงานวิจัย IT 1</span><span class="enrolled-item">SCIT108 เตรียมฝึกประสบการณ์วิชาชีพ IT</span><span class="enrolled-item">STAT112 สถิติและการวิจัยเบื้องต้น</span>',
-        actList: '<li><span><strong>โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT</strong> — ติดตั้งอุปกรณ์ ณ ห้องสมุด มรภ.เพชรบูรณ์</span><span class="dt">โครงการ IoT</span></li><li><span><strong>จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT (#ITPCRU)</strong></span><span class="dt mono">พ.ย. 2569</span></li><li><span><strong>อบรมด้านปัญญาประดิษฐ์ (AI)</strong> — ห้องแล็บคอมพิวเตอร์ สาขา IT</span><span class="dt mono">ก.ค. 2569</span></li><li><span><strong>จิตอาสา "เราทำความ ดี ด้วยหัวใจ" (หอพักนักศึกษา)</strong> — ความสามัคคีและการทำงานเป็นทีม</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด</strong> — มรภ.เพชรบูรณ์</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (IT PCRU)</strong></span><span class="dt mono">ก.ค. 2568</span></li><li><span><strong>กิจกรรมวิศวกรสังคม ผู้สร้างนวัตกรรมเพื่อสังคม</strong> — มรภ.เพชรบูรณ์</span><span class="dt mono">ส.ค. 2567</span></li>',
+        actList: '<li><span><strong>โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT</strong> — ติดตั้งอุปกรณ์ ณ ห้องสมุด มรภ.เพชรบูรณ์</span><span class="dt">โครงการ IoT</span></li><li><span><strong>จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT (#ITPCRU)</strong></span><span class="dt mono">พ.ย. 2569</span></li><li><span><strong>อบรมด้านปัญญาประดิษฐ์ (AI)</strong> — ห้องแล็บคอมพิวเตอร์ สาขา IT</span><span class="dt mono">ก.ค. 2569</span></li><li><span><strong>จิตอาสา "เราทำความ ดี ด้วยหัวใจ" (หอพักนักศึกษา)</strong> — ความสามัคคีและการทำงานเป็นทีม</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด</strong> — มรภ.เพชรบูรณ์</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (IT PCRU)</strong></span><span class="dt mono">ก.ค. 2568</span></li>',
         sec04Tag: '05 — ติดต่อ', contactHeading: 'พร้อมเริ่มฝึกงานสหกิจ<br/>ติดต่อคุยกันได้เลยครับ',
         copyBtn: 'คัดลอกอีเมล', copyAllBtn: 'คัดลอกข้อมูลติดต่อทั้งหมด', copyShort: 'คัดลอก',
         ctPhoneK: 'เบอร์โทรศัพท์', ctUniMailK: 'อีเมลมหาวิทยาลัย', ctAddrK: 'ที่อยู่',
@@ -1424,7 +1421,7 @@
         w4Title: 'AI Workshop Official Certificate',
         w4Sub: 'Academic Resource & IT Center, PCRU (June 20, 2024)',
         w5Title: 'IT Department & Dormitory Volunteer Activities',
-        w5Sub: 'IT PCRU Orientation, #ITPCRU Graduation Booth, AI Lab, Dormitory Volunteer & Social Engineer',
+        w5Sub: 'IT PCRU Orientation, #ITPCRU Graduation Booth, AI Lab & Dormitory Volunteer',
         w6Title: 'Vocational Craft: Men’s Barbering Levels 1–2 (300 Hours)',
         w6Sub: 'Phetchabun Polytechnic College (4 Certificates) & Hair Cutting–Coloring Workshop',
         sec02Tag: '03 — CAPABILITIES', sec02Title: 'How I Can Support Your IT Team',
@@ -1456,7 +1453,7 @@
         c9: 'SCIT204 Data Management Technology', c10: 'SCCS303 Systems Analysis & Design',
         c11: 'GESC103 IT for Life', c12: 'SCIT206 Programming for Data Analytics',
         enrolledChips: '<span class="enrolled-item">SCCS406 Internet of Things (IoT)</span><span class="enrolled-item">SCIT205 Mobile Application Development</span><span class="enrolled-item">SCIT304 SOA &amp; Web Services</span><span class="enrolled-item">SCIT105 IT Research Project 1</span><span class="enrolled-item">SCIT108 IT Internship Preparation</span><span class="enrolled-item">STAT112 Introductory Statistics &amp; Research</span>',
-        actList: '<li><span><strong>Smart Tree Area Development Project (IoT)</strong> — On-site setup at PCRU Library</span><span class="dt">IoT Project</span></li><li><span><strong>IT Graduation Booth Coordinator (#ITPCRU)</strong></span><span class="dt mono">Nov 2026</span></li><li><span><strong>AI Practical Lab Workshop</strong> — IT Computer Lab, PCRU</span><span class="dt mono">Jul 2026</span></li><li><span><strong>Dormitory Volunteer "We Do Good with Our Hearts"</strong> — Teamwork &amp; student unity</span><span class="dt mono">Aug 2025</span></li><li><span><strong>Campus Anti-Drug Awareness Campaign</strong> — PCRU</span><span class="dt mono">Aug 2025</span></li><li><span><strong>IT Department Orientation Staff (IT PCRU)</strong></span><span class="dt mono">Jul 2025</span></li><li><span><strong>Social Engineer Innovation Program</strong> — PCRU</span><span class="dt mono">Aug 2024</span></li>',
+        actList: '<li><span><strong>Smart Tree Area Development Project (IoT)</strong> — On-site setup at PCRU Library</span><span class="dt">IoT Project</span></li><li><span><strong>IT Graduation Booth Coordinator (#ITPCRU)</strong></span><span class="dt mono">Nov 2026</span></li><li><span><strong>AI Practical Lab Workshop</strong> — IT Computer Lab, PCRU</span><span class="dt mono">Jul 2026</span></li><li><span><strong>Dormitory Volunteer "We Do Good with Our Hearts"</strong> — Teamwork &amp; student unity</span><span class="dt mono">Aug 2025</span></li><li><span><strong>Campus Anti-Drug Awareness Campaign</strong> — PCRU</span><span class="dt mono">Aug 2025</span></li><li><span><strong>IT Department Orientation Staff (IT PCRU)</strong></span><span class="dt mono">Jul 2025</span></li>',
         sec04Tag: '05 — CONTACT', contactHeading: 'Ready for a Co&#8209;op<br/>Internship — Let’s talk',
         copyBtn: 'Copy email', copyAllBtn: 'Copy all contacts', copyShort: 'Copy',
         ctPhoneK: 'Phone', ctUniMailK: 'University Email', ctAddrK: 'Address',
@@ -1611,12 +1608,10 @@
         titleEl.textContent = '04 — ' + dict.w4Title;
         bodyEl.innerHTML = `<div class="modal-img-grid single"><figure class="modal-fig"><img src="${document.getElementById('img-cert-ai').src}" alt="" /><figcaption>${dict.w4Sub}</figcaption></figure></div>`;
       } else if (id === 'campus_all') {
-        titleEl.textContent = '05 — ' + dict.w5Title;
+        titleEl.textContent = dict.w5Title;
         bodyEl.innerHTML = `<div class="modal-img-grid">
           <figure class="modal-fig"><img src="${document.getElementById('img-orient').src}" alt="" /><figcaption>${currentLang==='th'?'กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ — ก.ค. 2568':'IT Department Orientation — Jul 2025'}</figcaption></figure>
-          <figure class="modal-fig"><img src="${document.getElementById('img-iot').src}" alt="" /><figcaption>${currentLang==='th'?'โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT — ห้องสมุด มรภ.เพชรบูรณ์':'Smart Tree IoT Project — PCRU Library'}</figcaption></figure>
           <figure class="modal-fig"><img src="${document.getElementById('img-grad').src}" alt="" /><figcaption>${currentLang==='th'?'จัดเตรียมบูธงานบัณฑิตสาขา IT (#ITPCRU) — พ.ย. 2569':'IT Graduation Booth (#ITPCRU) — Nov 2026'}</figcaption></figure>
-          <figure class="modal-fig"><img src="${document.getElementById('img-social').src}" alt="" /><figcaption>${currentLang==='th'?'กิจกรรมวิศวกรสังคม ผู้สร้างนวัตกรรมเพื่อสังคม — ส.ค. 2567':'Social Engineer Innovation Program — Aug 2024'}</figcaption></figure>
         </div><p style="margin:0;font-size:13.5px;color:var(--text-secondary);">${currentLang==='th'?'รวมถึงการอบรมด้าน AI ในห้องปฏิบัติการคอมพิวเตอร์ (ก.ค. 2569), กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด (ส.ค. 2568) และกิจกรรมจิตอาสา "เราทำความ ดี ด้วยหัวใจ" ของหอพักนักศึกษา (ส.ค. 2568)':'Also includes AI Lab Workshop (Jul 2026), Campus Anti-Drug Campaign (Aug 2025), and Dormitory Volunteer "We Do Good with Our Hearts" (Aug 2025).'}</p>`;
       } else if (id === 'craft') {
         titleEl.textContent = '06 — ' + dict.w6Title;
