@@ -1130,14 +1130,14 @@
         </div>
 
         <div class="act-gallery-grid">
-          <button type="button" class="act-card featured" onclick="openModal('ai_community', this)">
+          <button type="button" class="act-card" onclick="openModal('ai_community', this)">
             <div class="act-visual">
               <img id="img-ai-comm" src="assets/act_ai_community.jpg" alt="โครงการอบรมเชิงปฏิบัติการ Smart Communication &amp; AI ณ อบต.ดงมูลเหล็ก" class="cover-img" style="object-position:center 76%;" />
             </div>
             <div class="act-card-foot">
               <div>
-                <div class="act-card-title" data-i18n="wAiCommTitle">โครงการอบรมเชิงปฏิบัติการ "Smart Communication &amp; AI สำหรับบุคลากรและผู้นำชุมชน"</div>
-                <div class="act-card-sub" data-i18n="wAiCommSub">นักศึกษาผู้ช่วยวิทยากร (MOU มรภ.เพชรบูรณ์ × อบต.ดงมูลเหล็ก) • ผู้เข้าอบรม 55 คน • 13 ก.ค. 2569</div>
+                <div class="act-card-title" data-i18n="wAiCommTitle">โครงการอบรม Smart Communication &amp; AI</div>
+                <div class="act-card-sub" data-i18n="wAiCommSub">ผู้ช่วยวิทยากร (MOU มรภ.เพชรบูรณ์ × อบต.ดงมูลเหล็ก) • 55 คน • 13 ก.ค. 2569</div>
               </div>
               <span class="act-card-tag" data-i18n="cCommTag">ผู้ช่วยวิทยากร · 55 คน</span>
             </div>
@@ -1150,10 +1150,23 @@
             </div>
             <div class="act-card-foot">
               <div>
-                <div class="act-card-title" data-i18n="w3Title">โครงการพัฒนาพื้นที่ต้นแบบระบบ IoT (Smart Office)</div>
-                <div class="act-card-sub" data-i18n="w3Sub">ควบคุมไฟฟ้าและเครื่องปรับอากาศผ่านอินเทอร์เน็ต ณ อบต.ดงมูลเหล็ก • 11–12 มิ.ย. 2568</div>
+                <div class="act-card-title" data-i18n="w3Title">โครงการต้นแบบระบบ IoT (Smart Office)</div>
+                <div class="act-card-sub" data-i18n="w3Sub">ควบคุมไฟฟ้า–แอร์ผ่านอินเทอร์เน็ต ณ อบต.ดงมูลเหล็ก • 11–12 มิ.ย. 2568</div>
               </div>
               <span class="act-card-tag" data-i18n="cIotTag">ติดตั้ง Smart Office จริง</span>
+            </div>
+          </button>
+
+          <button type="button" class="act-card" onclick="openModal('pdpa', this)">
+            <div class="act-visual">
+              <img id="img-pdpa" src="assets/act_pdpa_cyber.jpg" alt="โครงการอบรมเชิงปฏิบัติการ PDPA ปกป้องข้อมูลส่วนบุคคล และการรู้เท่าทันป้องกันภัยไซเบอร์ ณ บ้านทะเลทอง" class="cover-img" style="object-position:center 74%;" />
+            </div>
+            <div class="act-card-foot">
+              <div>
+                <div class="act-card-title" data-i18n="wPdpaTitle">โครงการอบรม PDPA และป้องกันภัยไซเบอร์</div>
+                <div class="act-card-sub" data-i18n="wPdpaSub">ผู้ช่วยวิทยากร (ARIT PCRU × อบต.สะเดียง) • บ้านทะเลทอง • 20 พ.ค. 2568</div>
+              </div>
+              <span class="act-card-tag" data-i18n="cPdpaTag">ชุมชนดิจิทัล · PDPA</span>
             </div>
           </button>
 
@@ -1326,6 +1339,7 @@
                 <li><span><strong>กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด</strong> — มรภ.เพชรบูรณ์</span><span class="dt mono">ส.ค. 2568</span></li>
                 <li><span><strong>กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (IT PCRU)</strong></span><span class="dt mono">ก.ค. 2568</span></li>
                 <li><span><strong>โครงการพัฒนาพื้นที่ต้นแบบระบบ IoT (Smart Office)</strong> — ติดตั้งระบบควบคุมไฟฟ้า–แอร์ ณ อบต.ดงมูลเหล็ก</span><span class="dt mono">11–12 มิ.ย. 2568</span></li>
+                <li><span><strong>โครงการอบรมเชิงปฏิบัติการ "PDPA ปกป้องข้อมูลส่วนบุคคล และป้องกันภัยไซเบอร์"</strong> — ผู้ช่วยวิทยากร ณ บ้านทะเลทอง ต.สะเดียง</span><span class="dt mono">20 พ.ค. 2568</span></li>
               </ul>
             </div>
           </div>
@@ -1418,15 +1432,18 @@
         fAll: 'ทั้งหมด', fProj: 'โปรเจกต์ IT', fCert: 'วุฒิบัตร', fCraft: 'วิชาชีพเสริม',
         filterHint: 'ภาพถ่ายกิจกรรมจริง • คลิกที่ภาพเพื่อขยายดูรายละเอียดครบชุด',
         cProj: 'โปรเจกต์ IT', cAct: 'กิจกรรม', cCert: 'วุฒิบัตร', cCraft: 'วิชาชีพเสริม', statusDev: 'กำลังพัฒนา',
-        wAiCommTitle: 'โครงการอบรมเชิงปฏิบัติการ "Smart Communication & AI สำหรับบุคลากรและผู้นำชุมชน"',
-        wAiCommSub: 'นักศึกษาผู้ช่วยวิทยากร (MOU มรภ.เพชรบูรณ์ × อบต.ดงมูลเหล็ก) • ผู้เข้าอบรม 55 คน • 13 ก.ค. 2569',
+        wAiCommTitle: 'โครงการอบรม Smart Communication & AI',
+        wAiCommSub: 'ผู้ช่วยวิทยากร (MOU มรภ.เพชรบูรณ์ × อบต.ดงมูลเหล็ก) • 55 คน • 13 ก.ค. 2569',
         cCommTag: 'ผู้ช่วยวิทยากร · 55 คน', cIotTag: 'ติดตั้ง Smart Office จริง',
+        wPdpaTitle: 'โครงการอบรม PDPA และป้องกันภัยไซเบอร์',
+        wPdpaSub: 'ผู้ช่วยวิทยากร (ARIT PCRU × อบต.สะเดียง) • บ้านทะเลทอง • 20 พ.ค. 2568',
+        cPdpaTag: 'ชุมชนดิจิทัล · PDPA',
         w1Title: 'ระบบแจ้งซ่อมอุปกรณ์ไอทีและเฝ้าระวังกล้องวงจรปิด',
         w1Sub: 'Node.js v24, SQLite WAL, Docker และแจ้งเตือน Telegram Bot รับมือไฟตก–ไฟดับ',
         w2Title: 'แอปจองคิวร้านตัดผม (BarberQueueApp)',
         w2Sub: 'Android Studio, Java, SQLite, ปักหมุด Google Maps และปุ่มโทรด่วน',
-        w3Title: 'โครงการพัฒนาพื้นที่ต้นแบบระบบ IoT (Smart Office)',
-        w3Sub: 'ควบคุมไฟฟ้าและเครื่องปรับอากาศผ่านอินเทอร์เน็ต ณ อบต.ดงมูลเหล็ก • 11–12 มิ.ย. 2568',
+        w3Title: 'โครงการต้นแบบระบบ IoT (Smart Office)',
+        w3Sub: 'ควบคุมไฟฟ้า–แอร์ผ่านอินเทอร์เน็ต ณ อบต.ดงมูลเหล็ก • 11–12 มิ.ย. 2568',
         w4Title: 'วุฒิบัตรอบรมเชิงปฏิบัติการ AI',
         w4Sub: 'สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มรภ.เพชรบูรณ์ (20 มิ.ย. 2567)',
         w5Title: 'กิจกรรมสาขา IT และจิตอาสาหอพักนักศึกษา',
@@ -1462,7 +1479,7 @@
         c9: 'SCIT204 เทคโนโลยีการจัดการข้อมูล', c10: 'SCCS303 การวิเคราะห์และออกแบบระบบ',
         c11: 'GESC103 เทคโนโลยีสารสนเทศเพื่อชีวิต', c12: 'SCIT206 โปรแกรมสำหรับวิเคราะห์ข้อมูล',
         enrolledChips: '<span class="enrolled-item">SCCS406 อินเทอร์เน็ตของทุกสรรพสิ่ง (IoT)</span><span class="enrolled-item">SCIT205 พัฒนาแอปบนอุปกรณ์เคลื่อนที่</span><span class="enrolled-item">SCIT304 สถาปัตยกรรมเชิงบริการ &amp; Web Services</span><span class="enrolled-item">SCIT105 โครงงานวิจัย IT 1</span><span class="enrolled-item">SCIT108 เตรียมฝึกประสบการณ์วิชาชีพ IT</span><span class="enrolled-item">STAT112 สถิติและการวิจัยเบื้องต้น</span>',
-        actList: '<li><span><strong>จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT (#ITPCRU)</strong></span><span class="dt mono">พ.ย. 2569</span></li><li><span><strong>โครงการอบรมเชิงปฏิบัติการ "Smart Communication &amp; AI" (อบต.ดงมูลเหล็ก)</strong> — นักศึกษาผู้ช่วยวิทยากร • ผู้เข้าอบรม 55 คน</span><span class="dt mono">13 ก.ค. 2569</span></li><li><span><strong>อบรมด้านปัญญาประดิษฐ์ (AI)</strong> — ห้องแล็บคอมพิวเตอร์ สาขา IT</span><span class="dt mono">ก.ค. 2569</span></li><li><span><strong>จิตอาสา "เราทำความ ดี ด้วยหัวใจ" (หอพักนักศึกษา)</strong> — ความสามัคคีและการทำงานเป็นทีม</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด</strong> — มรภ.เพชรบูรณ์</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (IT PCRU)</strong></span><span class="dt mono">ก.ค. 2568</span></li><li><span><strong>โครงการพัฒนาพื้นที่ต้นแบบระบบ IoT (Smart Office)</strong> — ติดตั้งระบบควบคุมไฟฟ้า–แอร์ ณ อบต.ดงมูลเหล็ก</span><span class="dt mono">11–12 มิ.ย. 2568</span></li>',
+        actList: '<li><span><strong>จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT (#ITPCRU)</strong></span><span class="dt mono">พ.ย. 2569</span></li><li><span><strong>โครงการอบรมเชิงปฏิบัติการ "Smart Communication &amp; AI" (อบต.ดงมูลเหล็ก)</strong> — นักศึกษาผู้ช่วยวิทยากร • ผู้เข้าอบรม 55 คน</span><span class="dt mono">13 ก.ค. 2569</span></li><li><span><strong>อบรมด้านปัญญาประดิษฐ์ (AI)</strong> — ห้องแล็บคอมพิวเตอร์ สาขา IT</span><span class="dt mono">ก.ค. 2569</span></li><li><span><strong>จิตอาสา "เราทำความ ดี ด้วยหัวใจ" (หอพักนักศึกษา)</strong> — ความสามัคคีและการทำงานเป็นทีม</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด</strong> — มรภ.เพชรบูรณ์</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (IT PCRU)</strong></span><span class="dt mono">ก.ค. 2568</span></li><li><span><strong>โครงการพัฒนาพื้นที่ต้นแบบระบบ IoT (Smart Office)</strong> — ติดตั้งระบบควบคุมไฟฟ้า–แอร์ ณ อบต.ดงมูลเหล็ก</span><span class="dt mono">11–12 มิ.ย. 2568</span></li><li><span><strong>โครงการอบรมเชิงปฏิบัติการ "PDPA ปกป้องข้อมูลส่วนบุคคล และป้องกันภัยไซเบอร์"</strong> — ผู้ช่วยวิทยากร ณ บ้านทะเลทอง ต.สะเดียง</span><span class="dt mono">20 พ.ค. 2568</span></li>',
         sec04Tag: '05 — ติดต่อ', contactHeading: 'พร้อมเริ่มฝึกงานสหกิจ<br/>ติดต่อคุยกันได้เลยครับ',
         copyBtn: 'คัดลอกอีเมล', copyAllBtn: 'คัดลอกข้อมูลติดต่อทั้งหมด', copyShort: 'คัดลอก',
         ctPhoneK: 'เบอร์โทรศัพท์', ctUniMailK: 'อีเมลมหาวิทยาลัย', ctAddrK: 'ที่อยู่',
@@ -1489,15 +1506,18 @@
         fAll: 'All', fProj: 'IT Projects', fCert: 'Certificates', fCraft: 'Vocational Craft',
         filterHint: 'Real campus photos • Click any photo card to expand full gallery',
         cProj: 'IT Project', cAct: 'Activity', cCert: 'Certificate', cCraft: 'Vocational', statusDev: 'In Development',
-        wAiCommTitle: 'Workshop: "Smart Communication & AI for Local Staff & Community Leaders"',
-        wAiCommSub: 'Student Teaching Assistant (PCRU × Dong Mun Lek SAO MOU) • 55 Participants • Jul 13, 2026',
+        wAiCommTitle: 'Smart Communication & AI Workshop',
+        wAiCommSub: 'Student TA (PCRU × Dong Mun Lek SAO MOU) • 55 Attendees • Jul 13, 2026',
         cCommTag: 'TA · 55 Attendees', cIotTag: 'Smart Office Pilot',
+        wPdpaTitle: 'PDPA & Cyber Awareness Workshop',
+        wPdpaSub: 'Student TA (ARIT PCRU × Sadiang SAO) • Ban Thale Thong • May 20, 2025',
+        cPdpaTag: 'Digital Community',
         w1Title: 'CCTV & IT Support Helpdesk',
         w1Sub: 'Node.js v24, SQLite WAL, Docker & Telegram Bot alerts with brownout protection',
         w2Title: 'BarberQueueApp (Android)',
         w2Sub: 'Android Studio, Java, SQLite, Google Maps Pin & Click-to-Dial',
-        w3Title: 'Smart Office IoT Pilot Project (Lighting & AC Control)',
-        w3Sub: 'On-site Internet-connected IoT deployment at Dong Mun Lek SAO • Jun 11–12, 2025',
+        w3Title: 'Smart Office IoT Pilot Project',
+        w3Sub: 'Internet-controlled lighting & AC at Dong Mun Lek SAO • Jun 11–12, 2025',
         w4Title: 'AI Workshop Official Certificate',
         w4Sub: 'Academic Resource & IT Center, PCRU (June 20, 2024)',
         w5Title: 'IT Department & Dormitory Volunteer Activities',
@@ -1533,7 +1553,7 @@
         c9: 'SCIT204 Data Management Technology', c10: 'SCCS303 Systems Analysis & Design',
         c11: 'GESC103 IT for Life', c12: 'SCIT206 Programming for Data Analytics',
         enrolledChips: '<span class="enrolled-item">SCCS406 Internet of Things (IoT)</span><span class="enrolled-item">SCIT205 Mobile Application Development</span><span class="enrolled-item">SCIT304 SOA &amp; Web Services</span><span class="enrolled-item">SCIT105 IT Research Project 1</span><span class="enrolled-item">SCIT108 IT Internship Preparation</span><span class="enrolled-item">STAT112 Introductory Statistics &amp; Research</span>',
-        actList: '<li><span><strong>IT Graduation Booth Coordinator (#ITPCRU)</strong></span><span class="dt mono">Nov 2026</span></li><li><span><strong>"Smart Communication &amp; AI" Community Workshop (Dong Mun Lek SAO)</strong> — Student Teaching Assistant • 55 participants</span><span class="dt mono">Jul 13, 2026</span></li><li><span><strong>AI Practical Lab Workshop</strong> — IT Computer Lab, PCRU</span><span class="dt mono">Jul 2026</span></li><li><span><strong>Dormitory Volunteer "We Do Good with Our Hearts"</strong> — Teamwork &amp; student unity</span><span class="dt mono">Aug 2025</span></li><li><span><strong>Campus Anti-Drug Awareness Campaign</strong> — PCRU</span><span class="dt mono">Aug 2025</span></li><li><span><strong>IT Department Orientation Staff (IT PCRU)</strong></span><span class="dt mono">Jul 2025</span></li><li><span><strong>Smart Office IoT Pilot Project (Dong Mun Lek SAO)</strong> — On-site lighting &amp; AC IoT installation</span><span class="dt mono">Jun 11–12, 2025</span></li>',
+        actList: '<li><span><strong>IT Graduation Booth Coordinator (#ITPCRU)</strong></span><span class="dt mono">Nov 2026</span></li><li><span><strong>"Smart Communication &amp; AI" Community Workshop (Dong Mun Lek SAO)</strong> — Student Teaching Assistant • 55 participants</span><span class="dt mono">Jul 13, 2026</span></li><li><span><strong>AI Practical Lab Workshop</strong> — IT Computer Lab, PCRU</span><span class="dt mono">Jul 2026</span></li><li><span><strong>Dormitory Volunteer "We Do Good with Our Hearts"</strong> — Teamwork &amp; student unity</span><span class="dt mono">Aug 2025</span></li><li><span><strong>Campus Anti-Drug Awareness Campaign</strong> — PCRU</span><span class="dt mono">Aug 2025</span></li><li><span><strong>IT Department Orientation Staff (IT PCRU)</strong></span><span class="dt mono">Jul 2025</span></li><li><span><strong>Smart Office IoT Pilot Project (Dong Mun Lek SAO)</strong> — On-site lighting &amp; AC IoT installation</span><span class="dt mono">Jun 11–12, 2025</span></li><li><span><strong>"PDPA &amp; Cyber Threat Awareness" Workshop (Sadiang SAO)</strong> — Student Teaching Assistant, Ban Thale Thong</span><span class="dt mono">May 20, 2025</span></li>',
         sec04Tag: '05 — CONTACT', contactHeading: 'Ready for a Co&#8209;op<br/>Internship — Let’s talk',
         copyBtn: 'Copy email', copyAllBtn: 'Copy all contacts', copyShort: 'Copy',
         ctPhoneK: 'Phone', ctUniMailK: 'University Email', ctAddrK: 'Address',
@@ -1782,6 +1802,24 @@
           prose: isTh
             ? 'ลงพื้นที่ดำเนินโครงการพัฒนาพื้นที่ต้นแบบระบบ Internet of Things (IoT) เพื่อควบคุมการใช้ไฟฟ้าและเครื่องปรับอากาศ ณ องค์การบริหารส่วนตำบลดงมูลเหล็ก ร่วมกับบุคลากรงานบริการคอมพิวเตอร์ สำนักวิทยบริการและเทคโนโลยีสารสนเทศ และนักศึกษาคณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏเพชรบูรณ์ โดยติดตั้งระบบที่สามารถควบคุมการเปิด–ปิดไฟฟ้าและเครื่องปรับอากาศผ่านเครือข่ายอินเทอร์เน็ต เพื่อเพิ่มประสิทธิภาพการจัดการพลังงาน ลดค่าใช้จ่ายด้านไฟฟ้าในหน่วยงานภาครัฐ และฝึกปฏิบัติจริงจากสถานการณ์หน้างาน'
             : 'Joined Computer Services staff from the Academic Resource & IT Center and Faculty of Science & Technology students (PCRU) to deploy an Internet of Things (IoT) pilot system at Dong Mun Lek SAO. Installed Internet-controlled lighting and air-conditioning switches to improve energy efficiency, lower public-sector electricity costs, and gain real-world on-site technical experience.'
+        });
+      } else if (id === 'pdpa') {
+        titleEl.textContent = isTh ? 'รายละเอียดโครงการชุมชนดิจิทัล (PDPA & Cyber)' : 'Digital Community Workshop Details';
+        bodyEl.innerHTML = renderEditorialModal({
+          media: `<div class="modal-img-grid single"><figure class="modal-fig"><img src="${document.getElementById('img-pdpa').src}" alt="" /><figcaption>${isTh ? 'ภาพรวมโครงการอบรมเชิงปฏิบัติการ PDPA และป้องกันภัยไซเบอร์ ณ บ้านทะเลทอง ต.สะเดียง (20 พ.ค. 2568)' : 'PDPA & Cyber Threat Awareness Workshop at Ban Thale Thong, Sadiang (May 20, 2025)'}</figcaption></figure></div>`,
+          heading: isTh ? 'โครงการอบรมเชิงปฏิบัติการ "PDPA ปกป้องข้อมูลส่วนบุคคล และการรู้เท่าทันป้องกันภัยไซเบอร์"' : 'Workshop: "PDPA Personal Data Protection & Cyber Threat Awareness"',
+          org: isTh ? 'สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มรภ.เพชรบูรณ์ (ARIT PCRU) ร่วมกับ อบต.สะเดียง' : 'Academic Resource & IT Center (ARIT PCRU) × Sadiang SAO',
+          outcomeLabel: isTh ? 'ผลลัพธ์ / ความสำเร็จ' : 'Outcome / Achievement',
+          outcome: isTh ? 'โครงการชุมชนดิจิทัล (Digital Community) • สร้างภูมิคุ้มกันภัยไซเบอร์และการยืนยันตัวตนแก่ชุมชน' : 'Digital Community Program • Built practical PDPA & anti-scam awareness for local residents',
+          specs: [
+            { icon: 'role', k: isTh ? 'บทบาท' : 'Role', v: isTh ? 'นักศึกษาผู้ช่วยวิทยากร / สนับสนุนกิจกรรม' : 'Student Teaching Assistant / Event Support' },
+            { icon: 'date', k: isTh ? 'ช่วงเวลา' : 'Date', v: isTh ? '20 พฤษภาคม 2568' : 'May 20, 2025' },
+            { icon: 'loc', full: true, k: isTh ? 'สถานที่' : 'Location', v: isTh ? 'อาคารอเนกประสงค์ หมู่ 12 บ้านทะเลทอง ต.สะเดียง อ.เมืองเพชรบูรณ์' : 'Ban Thale Thong Multipurpose Hall (Moo 12), Sadiang, Mueang Phetchabun' }
+          ],
+          detailLabel: isTh ? 'รายละเอียดโครงการ' : 'Project Details',
+          prose: isTh
+            ? 'ร่วมปฏิบัติหน้าที่นักศึกษาช่วยสนับสนุนทีมวิทยากรจากงานวิจัยและพัฒนาซอฟต์แวร์คอมพิวเตอร์ฯ สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏเพชรบูรณ์ ในโครงการอบรมเชิงปฏิบัติการเรื่อง “PDPA ปกป้องข้อมูลส่วนบุคคล การพิสูจน์และยืนยันตัวตนทางแอปพลิเคชัน และการรู้เท่าทันป้องกันภัยไซเบอร์” ภายใต้โครงการชุมชนดิจิทัล (Digital Community) เพื่อรองรับสังคมศตวรรษที่ 21 ณ อาคารอเนกประสงค์ หมู่ที่ 12 บ้านทะเลทอง ตำบลสะเดียง อำเภอเมืองเพชรบูรณ์ เพื่อสร้างความตระหนักรู้และทักษะการรับมือภัยไซเบอร์อย่างถูกต้องแก่ประชาชนในชุมชน'
+            : 'Assisted university instructors from the Software R&D unit of ARIT PCRU during the hands-on workshop "PDPA Personal Data Protection, App Identity Verification & Cyber Threat Awareness" under the Digital Community program for the 21st century at Ban Thale Thong, Sadiang, Mueang Phetchabun — equipping local citizens with practical skills to safeguard personal data and recognize online scams.'
         });
       } else if (id === 'cert_ai') {
         titleEl.textContent = isTh ? 'วุฒิบัตรการอบรมเชิงปฏิบัติการ' : 'Official Training Certificate';
