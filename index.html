@@ -1,87 +1,92 @@
 <!DOCTYPE html>
-<html lang="th" data-theme="light">
+<html lang="th" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio กิตติ ทองห่วง — IT Support Co-op</title>
+  <meta name="description" content="พอร์ตโฟลิโอสหกิจศึกษา IT Support ของนายกิตติ ทองห่วง นักศึกษาชั้นปีที่ 3 สาขาวิชาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏเพชรบูรณ์" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Kanit:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" />
   <style>
-    /* ========= SWISS-EDITORIAL MINIMALIST TOKENS (LIGHT & DARK) ========= */
+    /* ========= DARK BRUTALIST + ACID-LIME TOKENS (DEFAULT DARK, WITH LIGHT TOGGLE) ========= */
     :root,
-    html[data-theme="light"] {
-      --bg: #f5f4f0;
-      --surface: #ffffff;
-      --surface-soft: #edece7;
-      --border: #dfddd6;
-      --border-strong: #c8c5bc;
-      --text: #111111;
-      --text-secondary: #4a4945;
-      --text-muted: #76746e;
-      --accent: #2b4ee6;
-      --accent-hover: #1e3ec9;
-      --pill-bg: #111111;
-      --pill-text: #ffffff;
-      --dark-band: #111111;
-      --dark-band-surface: #1b1b1e;
-      --dark-band-border: #2c2c30;
-      --dark-band-text: #f5f4f0;
-      --dark-band-muted: #9e9d98;
-      --nav-bg: rgba(245, 244, 240, 0.92);
-      --focus: #2b4ee6;
-      --shadow-card: 0 2px 10px rgba(17, 17, 17, 0.04);
-      --shadow-hover: 0 14px 32px rgba(17, 17, 17, 0.09);
+    html[data-theme="dark"] {
+      --bg: #0a0a0a;
+      --grid-line: rgba(255, 255, 255, 0.032);
+      --surface: #121212;
+      --surface-hover: #171717;
+      --border: #232323;
+      --border-strong: #3a3a3a;
+      --text: #f5f5f5;
+      --text-secondary: #a3a3a3;
+      --text-muted: #6e6e6e;
+      --lime: #d4ff00;
+      --lime-text: #d4ff00;
+      --lime-btn-bg: #d4ff00;
+      --lime-btn-ink: #0a0a0a;
+      --nav-bg: rgba(10, 10, 10, 0.9);
+      --modal-backdrop: rgba(0, 0, 0, 0.84);
+      --focus: #d4ff00;
     }
 
-    html[data-theme="dark"] {
-      --bg: #111113;
-      --surface: #1a1a1e;
-      --surface-soft: #242429;
-      --border: #2c2c32;
-      --border-strong: #43434c;
-      --text: #f4f3ef;
-      --text-secondary: #c5c4be;
-      --text-muted: #8e8d87;
-      --accent: #6e8eff;
-      --accent-hover: #8ca5ff;
-      --pill-bg: #f4f3ef;
-      --pill-text: #111113;
-      --dark-band: #09090b;
-      --dark-band-surface: #141418;
-      --dark-band-border: #27272d;
-      --dark-band-text: #f4f3ef;
-      --dark-band-muted: #9c9b95;
-      --nav-bg: rgba(17, 17, 19, 0.92);
-      --focus: #6e8eff;
-      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.32);
-      --shadow-hover: 0 16px 36px rgba(0, 0, 0, 0.48);
+    html[data-theme="light"] {
+      --bg: #f6f6f3;
+      --grid-line: rgba(10, 10, 10, 0.045);
+      --surface: #ffffff;
+      --surface-hover: #ecece6;
+      --border: #dcdcd5;
+      --border-strong: #b6b6ae;
+      --text: #0c0c0c;
+      --text-secondary: #484844;
+      --text-muted: #6c6c66;
+      --lime: #5a7a00;
+      --lime-text: #4c6900;
+      --lime-btn-bg: #d4ff00;
+      --lime-btn-ink: #0a0a0a;
+      --nav-bg: rgba(246, 246, 243, 0.92);
+      --modal-backdrop: rgba(12, 12, 12, 0.72);
+      --focus: #4c6900;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; color-scheme: light; }
-    html[data-theme="dark"] { color-scheme: dark; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
+    html[data-theme="light"] { color-scheme: light; }
 
-    ::selection { background: var(--accent); color: #ffffff; }
-    ::-webkit-scrollbar { width: 9px; height: 8px; }
+    ::selection { background: var(--lime-btn-bg); color: var(--lime-btn-ink); }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; border: 2px solid var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 0; }
 
     body {
       margin: 0;
-      background: var(--bg);
+      background-color: var(--bg);
+      /* Subtle vertical architectural column grid matching reference */
+      background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
+      background-size: 92px 100%;
+      background-position: center top;
       color: var(--text);
-      font-family: 'Sarabun', 'IBM Plex Sans Thai', 'Leelawadee UI', 'Segoe UI', system-ui, sans-serif;
-      font-size: 16px;
+      font-family: 'IBM Plex Sans Thai', 'Leelawadee UI', 'Segoe UI', system-ui, sans-serif;
+      font-size: 15.5px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
     }
 
-    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
     a, button { cursor: pointer; font-family: inherit; }
-    .num { font-variant-numeric: tabular-nums; }
+    .mono {
+      font-family: 'Space Mono', 'Consolas', 'Courier New', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .display {
+      font-family: 'Kanit', 'IBM Plex Sans Thai', 'Leelawadee UI', 'Segoe UI', sans-serif;
+      letter-spacing: -0.025em;
+    }
 
-    .container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 
-    /* ========= TOP NAVIGATION (MATCHING REFERENCE) ========= */
+    /* ========= TOP ARCHITECTURAL HEADER (MATCHING REFERENCE) ========= */
     header {
       position: sticky; top: 0; z-index: 40;
       background: var(--nav-bg);
@@ -89,401 +94,429 @@
       border-bottom: 1px solid var(--border);
     }
     .nav-wrap {
-      max-width: 1060px; margin: 0 auto; padding: 0 24px; height: 68px;
+      max-width: 1120px; margin: 0 auto; padding: 0 28px; height: 70px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
     .brand {
+      display: inline-flex; align-items: center; gap: 10px;
       text-decoration: none; color: var(--text);
-      font-size: 16px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+      font-size: 15px; font-weight: 700; white-space: nowrap;
     }
-    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .brand-square {
+      width: 7px; height: 7px; background: var(--lime-btn-bg);
+      border: 1px solid rgba(0, 0, 0, 0.25); flex-shrink: 0; display: inline-block;
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
     .nav-links a {
-      text-decoration: none; color: var(--text-secondary); white-space: nowrap;
-      font-size: 14px; font-weight: 600; transition: color 160ms ease;
+      text-decoration: none; color: var(--text-muted); white-space: nowrap;
+      font-size: 13.5px; font-weight: 600; transition: color 140ms ease;
     }
     .nav-links a:hover,
-    .nav-links a[aria-current="page"] { color: var(--text); font-weight: 800; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
 
     .nav-right { display: flex; align-items: center; gap: 8px; }
-    .icon-pill {
+    .ctrl-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      min-height: 36px; padding: 0 11px; border-radius: 999px;
+      min-height: 36px; padding: 0 11px; border-radius: 2px;
       background: transparent; border: 1px solid var(--border);
-      color: var(--text-secondary); font-size: 12.5px; font-weight: 700; white-space: nowrap;
-      transition: border-color 160ms ease, color 160ms ease;
+      color: var(--text-secondary); font-size: 12.5px; font-weight: 600; white-space: nowrap;
+      transition: border-color 140ms ease, color 140ms ease;
     }
-    .icon-pill:hover { border-color: var(--text); color: var(--text); }
+    .ctrl-btn:hover { border-color: var(--text); color: var(--text); }
     .nav-cta {
       display: inline-flex; align-items: center; justify-content: center;
-      min-height: 38px; padding: 0 18px; border-radius: 999px;
-      background: var(--pill-bg); color: var(--pill-text);
-      text-decoration: none; font-size: 13.5px; font-weight: 700; white-space: nowrap;
-      transition: opacity 160ms ease, transform 160ms ease;
+      min-height: 36px; padding: 0 18px; border-radius: 2px;
+      background: var(--lime-btn-bg); color: var(--lime-btn-ink);
+      text-decoration: none; font-size: 13px; font-weight: 700; white-space: nowrap;
+      border: 1px solid var(--lime-btn-bg);
+      transition: opacity 140ms ease, transform 140ms ease;
     }
-    .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
 
     .mobile-nav {
-      display: none; max-width: 1060px; margin: 0 auto; padding: 4px 16px 10px;
-      overflow-x: auto; gap: 8px; scrollbar-width: none;
+      display: none; max-width: 1120px; margin: 0 auto; padding: 2px 16px 10px;
+      overflow-x: auto; gap: 10px; scrollbar-width: none;
     }
     .mobile-nav::-webkit-scrollbar { display: none; }
     .mobile-nav a {
       flex: 0 0 auto; text-decoration: none; white-space: nowrap;
-      padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary);
+      padding: 4px 10px; border-radius: 2px; font-size: 12.5px; font-weight: 600;
+      border: 1px solid var(--border); color: var(--text-secondary); background: var(--surface);
     }
-    .mobile-nav a[aria-current="page"] { background: var(--pill-bg); color: var(--pill-text); border-color: var(--pill-bg); }
+    .mobile-nav a[aria-current="page"] {
+      border-color: var(--lime-text); color: var(--lime-text);
+    }
 
-    /* ========= AIRY EDITORIAL HERO (MATCHING REFERENCE) ========= */
-    .hero { padding: 72px 0 56px; }
-    .hero-meta-top {
-      font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--text-muted); margin-bottom: 18px;
+    /* ========= HERO (STARK BRUTALIST DISPLAY — EXACT MATCH TO REFERENCE) ========= */
+    .hero { padding: 54px 0 88px; }
+    .hero-top-strip {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 34px;
     }
+    .hero-disciplines { display: flex; gap: 16px; }
+
     h1 {
-      margin: 0 0 22px;
-      font-size: clamp(36px, 5.8vw, 66px);
-      line-height: 1.08;
+      margin: 0 0 54px;
+      font-size: clamp(42px, 7.2vw, 88px);
+      line-height: 1.04;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      max-width: 16ch;
+      max-width: 14.5ch;
       text-wrap: balance;
     }
-    .accent-word { color: var(--accent); }
-    .hero-lead {
-      margin: 0 0 44px;
-      font-size: 16.5px;
-      color: var(--text-secondary);
-      max-width: 560px;
-      line-height: 1.72;
-    }
+    .lime { color: var(--lime-text); }
 
-    .hero-info-bar {
+    .hero-meta-grid {
       border-top: 1px solid var(--border);
-      padding-top: 22px;
+      padding-top: 28px;
       display: grid;
-      grid-template-columns: 1.35fr 0.85fr 1fr;
-      gap: 20px;
-      max-width: 860px;
-    }
-    .meta-col-title { font-size: 13.5px; font-weight: 800; color: var(--text); margin-bottom: 2px; }
-    .meta-col-sub { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
-    .meta-profile-inline { display: flex; align-items: center; gap: 12px; }
-    .meta-avatar {
-      width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: top;
-      border: 1px solid var(--border-strong); flex-shrink: 0; background: var(--surface-soft);
-    }
-
-    /* ========= SECTION SHARED ========= */
-    section.block { padding: 54px 0; scroll-margin-top: 84px; }
-    .blue-label {
-      font-size: 12.5px; font-weight: 800; color: var(--accent);
-      margin-bottom: 6px; letter-spacing: 0.02em;
-    }
-    h2 {
-      margin: 0;
-      font-size: clamp(26px, 3vw, 34px);
-      line-height: 1.18;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    /* ========= FEATURED WORK GALLERY (EXACT 1-WIDE -> 2-COL -> 2-COL -> 1-WIDE CADENCE) ========= */
-    .work-head {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      flex-wrap: wrap; gap: 16px; margin-bottom: 26px;
-    }
-    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter-pill {
-      min-height: 36px; padding: 0 15px; border-radius: 999px;
-      border: 1px solid var(--border-strong); background: transparent;
-      color: var(--text-secondary); font-size: 13px; font-weight: 700;
-      transition: all 160ms ease;
-    }
-    .filter-pill:hover { border-color: var(--text); color: var(--text); }
-    .filter-pill[aria-pressed="true"] {
-      background: var(--pill-bg); color: var(--pill-text); border-color: var(--pill-bg);
-    }
-
-    .work-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .work-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-      display: flex; flex-direction: column;
-      padding: 0; text-align: left;
-      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease, border-color 220ms ease;
-    }
-    .work-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--border-strong); }
-    .work-card.wide { grid-column: span 2; }
-    .work-card.hidden-card { display: none; }
-
-    .work-visual {
-      width: 100%;
-      position: relative;
-      overflow: hidden;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .work-card.wide .work-visual { aspect-ratio: 16 / 7.2; }
-    .work-card:not(.wide) .work-visual { aspect-ratio: 4 / 3.15; }
-
-    .work-visual img.full-photo {
-      width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block;
-    }
-    .work-visual.mat-cert {
-      background: #e4e6ee; padding: 20px;
-    }
-    html[data-theme="dark"] .work-visual.mat-cert { background: #232530; }
-    .work-visual.mat-cert img {
-      max-width: 100%; max-height: 100%; object-fit: contain;
-      border-radius: 4px; box-shadow: 0 10px 26px rgba(17, 17, 17, 0.14);
-    }
-
-    /* Warm Sand 4-Cert Showcase inside Card 6 (matching reference bottom warm banner!) */
-    .work-visual.warm-craft {
-      background: #f0dec2; padding: 24px 28px;
-    }
-    html[data-theme="dark"] .work-visual.warm-craft { background: #262019; }
-    .craft-strip {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
-      width: 100%; max-width: 880px;
-    }
-    .craft-mini {
-      background: #ffffff; padding: 6px; border-radius: 6px;
-      box-shadow: 0 8px 20px rgba(45, 29, 10, 0.14);
-    }
-    .craft-mini img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 3px; }
-
-    .work-footer {
-      padding: 16px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-    }
-    .work-title { font-size: 16px; font-weight: 800; color: var(--text); line-height: 1.3; }
-    .work-sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
-    .work-badge {
-      flex-shrink: 0; font-size: 12px; font-weight: 700;
-      padding: 4px 11px; border-radius: 999px;
-      border: 1px solid var(--border); color: var(--text-muted); background: var(--surface-soft);
-    }
-
-    /* ========= SERVICES / COMPETENCIES ("ผมช่วยอะไรได้บ้าง" — EXACT 3-COL HAIRLINE) ========= */
-    .services-grid {
-      margin-top: 28px;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .service-col {
-      padding: 26px 26px 26px 0;
-      border-right: 1px solid var(--border);
-    }
-    .service-col:nth-child(2),
-    .service-col:nth-child(3) { padding-left: 26px; }
-    .service-col:last-child { border-right: none; padding-right: 0; }
-    .service-num {
-      font-size: 12.5px; font-weight: 700; color: var(--text-muted);
-      margin-bottom: 14px; font-variant-numeric: tabular-nums;
-    }
-    .service-title { font-size: 18px; font-weight: 800; color: var(--text); margin: 0 0 10px; }
-    .service-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.68; margin: 0 0 14px; }
-    .service-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .mini-tag {
-      font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary);
-    }
-
-    /* ========= FULL-BLEED DARK "ABOUT ME" BAND (EXACT MATCH TO REFERENCE) ========= */
-    .about-band {
-      background: var(--dark-band);
-      color: var(--dark-band-text);
-      padding: 86px 0;
-      margin-top: 32px;
-      scroll-margin-top: 72px;
-    }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 56px;
+      grid-template-columns: 1.45fr 1fr 0.9fr;
+      gap: 32px;
       align-items: start;
     }
-    .about-label { font-size: 12.5px; font-weight: 700; color: var(--dark-band-muted); margin-bottom: 12px; }
+    .hero-lead {
+      margin: 0 0 20px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      max-width: 440px;
+      line-height: 1.72;
+    }
+    .hero-jump {
+      display: inline-flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--text); font-size: 13px; font-weight: 600;
+      transition: color 140ms ease, gap 140ms ease;
+    }
+    .hero-jump-line {
+      width: 28px; height: 2px; background: var(--lime-text); display: inline-block;
+      transition: width 160ms ease;
+    }
+    .hero-jump:hover { color: var(--lime-text); }
+    .hero-jump:hover .hero-jump-line { width: 42px; }
+
+    .meta-k { font-size: 11.5px; color: var(--text-muted); margin-bottom: 6px; letter-spacing: 0.04em; }
+    .meta-v { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.45; }
+    .meta-sub { font-size: 12.5px; color: var(--text-secondary); margin-top: 3px; }
+    .hero-profile-row { display: flex; align-items: center; gap: 12px; }
+    .hero-avatar {
+      width: 44px; height: 44px; border-radius: 2px; object-fit: cover; object-position: top;
+      border: 1px solid var(--border-strong); background: var(--surface); flex-shrink: 0;
+    }
+
+    /* ========= SHARED ASYMMETRIC SECTION HEADER (01 — ผลงาน | ผลงานล่าสุด) ========= */
+    section.block { padding: 86px 0; scroll-margin-top: 74px; }
+    .sec-head-grid {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 24px;
+      align-items: baseline;
+      margin-bottom: 42px;
+    }
+    .sec-tag {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+      color: var(--lime-text); white-space: nowrap;
+    }
+    h2.sec-title {
+      margin: 0;
+      font-size: clamp(32px, 4.4vw, 48px);
+      line-height: 1.1;
+      font-weight: 800;
+    }
+
+    /* ========= 01 — WORK INDEX TABLE (EXACT MATCH TO REFERENCE) ========= */
+    .filter-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 22px; }
+    .filter-tab {
+      background: none; border: none; padding: 10px 0 12px;
+      font-size: 13px; font-weight: 600; color: var(--text-muted);
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .filter-tab:hover { color: var(--text); }
+    .filter-tab[aria-pressed="true"] {
+      color: var(--text); border-bottom-color: var(--lime-text);
+    }
+    .filter-hint { font-size: 12px; color: var(--text-muted); padding-bottom: 10px; }
+
+    .work-ledger { display: flex; flex-direction: column; }
+    .work-row {
+      width: 100%; background: transparent; border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 28px 10px;
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1.85fr) 150px 100px 28px;
+      gap: 18px;
+      align-items: center;
+      text-align: left;
+      color: var(--text);
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .work-row:hover {
+      background: var(--surface-hover);
+      border-bottom-color: var(--border-strong);
+    }
+    .work-row.hidden-row { display: none; }
+
+    .row-num { font-size: 12.5px; color: var(--text-muted); }
+    .row-main { min-width: 0; }
+    .row-title {
+      font-size: clamp(22px, 2.7vw, 31px);
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--text);
+      transition: transform 160ms ease, color 160ms ease;
+    }
+    .work-row:hover .row-title { transform: translateX(6px); color: var(--lime-text); }
+    .row-sub { font-size: 13px; color: var(--text-muted); margin-top: 5px; line-height: 1.5; }
+    .row-cat { font-size: 13px; color: var(--text-secondary); }
+    .row-year { font-size: 13px; color: var(--text-muted); text-align: right; }
+    .row-arrow {
+      font-size: 16px; color: var(--text-muted); text-align: right;
+      transition: transform 150ms ease, color 150ms ease;
+    }
+    .work-row:hover .row-arrow { color: var(--lime-text); transform: translate(3px, -3px); }
+
+    /* ========= 02 — CAPABILITIES HORIZONTAL LEDGER (EXACT MATCH TO REFERENCE) ========= */
+    .cap-ledger { border-top: 1px solid var(--border); }
+    .cap-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: 24px;
+      padding: 34px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .cap-title {
+      margin: 0;
+      font-size: clamp(22px, 2.4vw, 28px);
+      line-height: 1.22;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .cap-desc {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.72;
+    }
+    .cap-stack {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ========= 03 — ABOUT ASYMMETRIC SPLIT (EXACT MATCH TO REFERENCE) ========= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: 64px;
+      align-items: start;
+    }
     .about-heading {
-      margin: 0 0 28px;
-      font-size: clamp(28px, 3.4vw, 38px);
-      line-height: 1.18; font-weight: 800; letter-spacing: -0.02em; color: #ffffff;
+      margin: 18px 0 28px;
+      font-size: clamp(28px, 3.3vw, 38px);
+      line-height: 1.18;
+      font-weight: 800;
       text-wrap: balance;
     }
-    .about-portrait-card {
+    .about-portrait {
       display: inline-flex; align-items: center; gap: 16px;
-      padding: 12px 16px 12px 12px; border-radius: 12px;
-      background: var(--dark-band-surface); border: 1px solid var(--dark-band-border);
+      padding: 12px 16px 12px 12px; border-radius: 2px;
+      background: var(--surface); border: 1px solid var(--border);
     }
-    .about-portrait-card img {
-      width: 72px; height: 72px; border-radius: 8px; object-fit: cover; object-position: top; display: block;
+    .about-portrait img {
+      width: 68px; height: 68px; border-radius: 2px;
+      object-fit: cover; object-position: top; display: block;
     }
-    .about-prose { font-size: 15px; color: #d4d3ce; line-height: 1.75; margin: 0 0 18px; }
+    .about-prose {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.78;
+    }
 
-    .spec-ledger { list-style: none; padding: 0; margin: 28px 0 0; border-top: 1px solid var(--dark-band-border); }
-    .spec-ledger li {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
-      padding: 13px 0; border-bottom: 1px solid var(--dark-band-border); font-size: 14px;
+    .spec-list { list-style: none; padding: 0; margin: 28px 0 0; border-top: 1px solid var(--border); }
+    .spec-list li {
+      display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 18px;
+      padding: 13px 0; border-bottom: 1px solid var(--border); font-size: 13.5px;
     }
-    .spec-key { color: var(--dark-band-muted); font-weight: 600; flex-shrink: 0; }
-    .spec-val { color: #ffffff; font-weight: 700; text-align: right; }
+    .spec-k { color: var(--text-muted); font-weight: 600; }
+    .spec-v { color: var(--text); font-weight: 600; }
 
-    /* Expandable Full Academic Record & Activities Ledger inside Dark Band */
-    .record-toggle-btn {
-      margin-top: 22px;
-      display: inline-flex; align-items: center; gap: 8px;
-      min-height: 42px; padding: 0 18px; border-radius: 999px;
-      background: transparent; color: #ffffff;
-      border: 1px solid #45454d; font-size: 13.5px; font-weight: 700;
-      transition: background-color 160ms ease, border-color 160ms ease;
+    .record-btn {
+      margin-top: 24px;
+      display: inline-flex; align-items: center; gap: 10px;
+      min-height: 40px; padding: 0 16px; border-radius: 2px;
+      background: transparent; border: 1px solid var(--border-strong);
+      color: var(--text); font-size: 13px; font-weight: 600;
+      transition: border-color 140ms ease, color 140ms ease;
     }
-    .record-toggle-btn:hover { background: var(--dark-band-surface); border-color: #ffffff; }
+    .record-btn:hover { border-color: var(--lime-text); color: var(--lime-text); }
 
     .record-drawer {
       display: none;
-      margin-top: 36px; padding-top: 32px;
-      border-top: 1px solid var(--dark-band-border);
+      margin-top: 40px; padding-top: 32px;
+      border-top: 1px solid var(--border);
     }
     .record-drawer.open { display: block; }
-    .record-drawer-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; }
-    .dark-subhead { font-size: 15px; font-weight: 800; color: #ffffff; margin: 0 0 14px; }
-    .course-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
-    .course-row {
+    .record-drawer-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; }
+    .drawer-subhead { font-size: 14.5px; font-weight: 700; color: var(--text); margin: 0 0 14px; }
+    .course-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
+    .course-item {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 8px 0; border-bottom: 1px solid var(--dark-band-border); font-size: 13.5px; color: #e2e1dc;
+      padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-secondary);
     }
-    .g-pill {
-      padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
-      background: #2b4ee6; color: #ffffff; flex-shrink: 0;
+    .g-badge {
+      font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 2px; flex-shrink: 0;
+      background: var(--lime-btn-bg); color: var(--lime-btn-ink);
     }
-    .g-pill.bp { background: #2a2a30; color: #e2e1dc; border: 1px solid #44444d; }
-    .enrolled-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
-    .enrolled-chip {
-      font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 6px;
-      background: var(--dark-band-surface); border: 1px solid var(--dark-band-border); color: #d4d3ce;
+    .g-badge.bp {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border-strong);
     }
-    .dark-timeline { list-style: none; padding: 0; margin: 0; }
-    .dark-timeline li {
-      padding: 9px 0; border-bottom: 1px solid var(--dark-band-border);
-      font-size: 13.5px; color: #d4d3ce;
+    .enrolled-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .enrolled-item {
+      font-size: 12.5px; padding: 4px 10px; border-radius: 2px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary);
+    }
+    .act-timeline { list-style: none; padding: 0; margin: 0; }
+    .act-timeline li {
       display: flex; justify-content: space-between; gap: 12px;
+      padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-secondary);
     }
-    .dark-timeline li:last-child { border-bottom: none; }
-    .dark-timeline span.dt { color: var(--dark-band-muted); white-space: nowrap; font-size: 12.5px; }
+    .act-timeline li:last-child { border-bottom: none; }
+    .act-timeline strong { color: var(--text); }
+    .act-timeline .dt { color: var(--text-muted); white-space: nowrap; font-size: 12px; }
 
-    /* ========= GIANT EDITORIAL CONTACT FINALE (EXACT MATCH TO REFERENCE) ========= */
-    .contact-section { padding: 92px 0 72px; scroll-margin-top: 84px; }
+    /* ========= 04 — GIANT CONTACT FINALE (EXACT MATCH TO REFERENCE) ========= */
+    .contact-section { padding: 96px 0 84px; scroll-margin-top: 74px; }
     .contact-headline {
-      margin: 0 0 26px;
-      font-size: clamp(34px, 5vw, 56px);
-      line-height: 1.1; font-weight: 800; letter-spacing: -0.025em;
-      max-width: 20ch; text-wrap: balance;
+      margin: 18px 0 38px;
+      font-size: clamp(40px, 6.2vw, 76px);
+      line-height: 1.06;
+      font-weight: 800;
+      max-width: 15ch;
+      text-wrap: balance;
     }
-    .big-email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 24px; }
+    .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 26px; }
     .big-email {
       display: inline-block;
-      font-size: clamp(20px, 2.8vw, 28px);
-      font-weight: 800; color: var(--accent); text-decoration: none;
-      border-bottom: 2px solid var(--accent); padding-bottom: 3px;
-      transition: opacity 160ms ease;
+      font-size: clamp(20px, 3vw, 32px);
+      font-weight: 700; color: var(--text); text-decoration: none;
+      border-bottom: 2px solid var(--lime-text);
+      padding-bottom: 6px;
+      transition: color 140ms ease;
     }
-    .big-email:hover { opacity: 0.78; }
-    .copy-email-btn {
-      min-height: 36px; padding: 0 13px; border-radius: 999px;
+    .big-email:hover { color: var(--lime-text); }
+    .copy-btn {
+      min-height: 36px; padding: 0 13px; border-radius: 2px;
       background: transparent; border: 1px solid var(--border-strong); color: var(--text-secondary);
-      font-size: 12.5px; font-weight: 700;
+      font-size: 12.5px; font-weight: 600;
     }
-    .copy-email-btn:hover { border-color: var(--text); color: var(--text); }
+    .copy-btn:hover { border-color: var(--lime-text); color: var(--lime-text); }
 
-    .social-row { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; font-weight: 600; color: var(--text-muted); }
-    .social-row a, .social-row button {
-      color: var(--text-secondary); text-decoration: none; background: none; border: none; padding: 0; font-size: 14px; font-weight: 600;
+    .contact-links {
+      display: flex; flex-wrap: wrap; gap: 24px;
+      font-size: 13.5px; color: var(--text-muted);
     }
-    .social-row a:hover, .social-row button:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+    .contact-links a, .contact-links button {
+      background: none; border: none; padding: 0;
+      color: var(--text-secondary); text-decoration: none; font-size: 13.5px; font-weight: 500;
+    }
+    .contact-links a:hover, .contact-links button:hover {
+      color: var(--lime-text); text-decoration: underline; text-underline-offset: 4px;
+    }
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 24px 0; font-size: 13px; color: var(--text-muted);
+      padding: 24px 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
     }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 
-    /* ========= ACCESSIBLE PROJECT / GALLERY MODAL DIALOG ========= */
+    /* ========= ARCHITECTURAL DETAIL & PHOTO MODAL ========= */
     dialog.modal {
-      width: min(860px, calc(100vw - 32px));
+      width: min(880px, calc(100vw - 32px));
       max-height: calc(100vh - 40px);
-      padding: 0; border: 1px solid var(--border); border-radius: 14px;
+      padding: 0; border: 1px solid var(--border-strong); border-radius: 4px;
       background: var(--surface); color: var(--text);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); overflow: hidden;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.55); overflow: hidden;
     }
-    dialog.modal::backdrop { background: rgba(12, 12, 15, 0.78); backdrop-filter: blur(5px); }
+    dialog.modal::backdrop { background: var(--modal-backdrop); backdrop-filter: blur(5px); }
     .modal-head {
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
       padding: 16px 22px; border-bottom: 1px solid var(--border);
     }
-    .modal-title { font-size: 16.5px; font-weight: 800; }
+    .modal-title { font-size: 16px; font-weight: 700; }
     .modal-close {
-      min-height: 36px; padding: 0 14px; border-radius: 999px;
-      background: var(--surface-soft); border: 1px solid var(--border); color: var(--text);
-      font-size: 13px; font-weight: 700;
+      min-height: 34px; padding: 0 14px; border-radius: 2px;
+      background: transparent; border: 1px solid var(--border-strong); color: var(--text);
+      font-size: 12.5px; font-weight: 600;
     }
-    .modal-close:hover { border-color: var(--text); }
-    .modal-body { padding: 22px; overflow-y: auto; max-height: calc(100vh - 116px); }
-    .modal-img-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; align-items: start; }
+    .modal-close:hover { border-color: var(--lime-text); color: var(--lime-text); }
+    .modal-body { padding: 22px; overflow-y: auto; max-height: calc(100vh - 112px); }
+
+    .modal-diagram {
+      margin-bottom: 18px; border: 1px solid var(--border); border-radius: 2px; overflow: hidden;
+      background: #0d0d0d;
+    }
+    .modal-img-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px; margin-bottom: 16px; align-items: start;
+    }
     .modal-img-grid.single { grid-template-columns: 1fr; }
     .modal-fig {
-      margin: 0; background: var(--surface-soft); border: 1px solid var(--border);
-      border-radius: 8px; overflow: hidden;
+      margin: 0; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 2px; overflow: hidden;
     }
-    .modal-fig img { width: 100%; height: 240px; object-fit: contain; display: block; background: var(--surface-soft); padding: 8px; }
+    .modal-fig img {
+      width: 100%; height: 240px; object-fit: contain; display: block;
+      background: var(--bg); padding: 8px;
+    }
     .modal-img-grid.single .modal-fig img { height: auto; max-height: 460px; padding: 10px; }
-    .modal-fig figcaption { padding: 9px 12px; font-size: 13px; font-weight: 700; color: var(--text-secondary); border-top: 1px solid var(--border); background: var(--surface); }
-    .modal-bullets { margin: 12px 0 0; padding-left: 20px; font-size: 14.5px; color: var(--text-secondary); }
+    .modal-fig figcaption {
+      padding: 9px 12px; font-size: 12.5px; font-weight: 600;
+      color: var(--text-secondary); border-top: 1px solid var(--border); background: var(--surface);
+    }
+    .modal-bullets { margin: 12px 0 0; padding-left: 20px; font-size: 14px; color: var(--text-secondary); }
     .modal-bullets li { margin-bottom: 7px; }
+    .modal-bullets strong { color: var(--text); }
 
     .toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 95;
-      background: #111111; color: #ffffff; padding: 11px 18px; border-radius: 999px;
-      font-size: 13.5px; font-weight: 700; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
-      opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 200ms ease;
+      background: var(--lime-btn-bg); color: var(--lime-btn-ink);
+      padding: 10px 16px; border-radius: 2px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0; transform: translateY(8px); pointer-events: none; transition: all 180ms ease;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .nav-links { display: none; }
       .mobile-nav { display: flex; }
-      .hero { padding: 48px 0 40px; }
-      .hero-info-bar { grid-template-columns: 1fr; gap: 14px; }
-      .work-grid { grid-template-columns: 1fr; }
-      .work-card.wide { grid-column: span 1; }
-      .work-card.wide .work-visual { aspect-ratio: 4 / 3; }
-      .craft-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .services-grid { grid-template-columns: 1fr; }
-      .service-col, .service-col:nth-child(2), .service-col:nth-child(3) {
-        padding: 22px 0; border-right: none; border-bottom: 1px solid var(--border);
+      .hero { padding: 38px 0 56px; }
+      .hero-meta-grid { grid-template-columns: 1fr; gap: 20px; }
+      .sec-head-grid { grid-template-columns: 1fr; gap: 8px; margin-bottom: 28px; }
+      .work-row {
+        grid-template-columns: 44px minmax(0, 1fr) 24px;
+        gap: 10px; padding: 20px 6px;
       }
-      .service-col:last-child { border-bottom: none; }
-      .about-grid, .record-drawer-grid, .course-list, .modal-img-grid { grid-template-columns: 1fr; }
-      .about-band { padding: 56px 0; }
-      .contact-section { padding: 64px 0 52px; }
+      .row-cat, .row-year { display: none; }
+      .cap-row { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
+      .about-grid, .record-drawer-grid, .course-grid, .modal-img-grid { grid-template-columns: 1fr; gap: 28px; }
+      section.block { padding: 56px 0; }
+      .contact-section { padding: 64px 0 56px; }
     }
     @media (max-width: 520px) {
       .nav-wrap { padding: 0 14px; gap: 8px; }
-      .brand { font-size: 14.5px; }
-      .nav-cta { padding: 0 12px; font-size: 12.5px; }
-      .icon-pill { padding: 0 8px; font-size: 12px; }
       .container { padding: 0 16px; }
-      .work-footer { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .brand { font-size: 13.5px; gap: 7px; }
+      .ctrl-btn { padding: 0 8px; font-size: 12px; }
+      .nav-cta { padding: 0 12px; font-size: 12px; }
+      .spec-list li { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -493,7 +526,10 @@
 <body>
   <header>
     <div class="nav-wrap">
-      <a href="#top" class="brand" data-i18n="brandName">กิตติ ทองห่วง</a>
+      <a href="#top" class="brand">
+        <span class="brand-square" aria-hidden="true"></span>
+        <span data-i18n="brandName">กิตติ ทองห่วง</span>
+      </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#work" data-i18n="navWork">ผลงาน</a>
@@ -503,12 +539,12 @@
       </nav>
 
       <div class="nav-right">
-        <button type="button" id="mode-btn" class="icon-pill" onclick="toggleMode()" aria-label="Toggle Light and Dark Mode">
-          <svg id="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg id="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <span id="mode-label">โหมดมืด</span>
+        <button type="button" id="mode-btn" class="ctrl-btn" onclick="toggleMode()" aria-label="Toggle Light and Dark Mode">
+          <svg id="icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="mode-label">โหมดสว่าง</span>
         </button>
-        <button type="button" id="lang-toggle" class="icon-pill" onclick="toggleLang()" aria-label="Switch Thai and English">EN</button>
+        <button type="button" id="lang-toggle" class="ctrl-btn mono" onclick="toggleLang()" aria-label="Switch Thai and English">EN</button>
         <a href="#contact" class="nav-cta" data-i18n="navCta">ติดต่อผม</a>
       </div>
     </div>
@@ -522,309 +558,264 @@
   </header>
 
   <main>
-    <!-- ========= HERO (AIRY SWISS-EDITORIAL) ========= -->
+    <!-- ========= HERO ========= -->
     <section id="top" class="hero">
       <div class="container">
-        <div class="hero-meta-top num">PORTFOLIO &nbsp;·&nbsp; 2026</div>
-        <h1 data-i18n-html="heroTitle">ดูแลระบบไอทีให้<span class="accent-word">ทำงานราบรื่น</span>และพร้อมใช้จริง</h1>
-        <p class="hero-lead" data-i18n="heroLead">
-          ผมกำลังศึกษาชั้นปีที่ 3 สาขาวิชาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏเพชรบูรณ์ พร้อมฝึกงานสหกิจศึกษาด้าน IT Support โดยเริ่มจากการรับฟังปัญหาของผู้ใช้ ตรวจสอบต้นตออย่างเป็นระบบ และพัฒนาเครื่องมือช่วยลดงานซ้ำซ้อนหน้างานจริง
-        </p>
+        <div class="hero-top-strip mono">
+          <span>PORTFOLIO — 2026</span>
+          <div class="hero-disciplines">
+            <span>NETWORK</span><span>SUPPORT</span><span>DEV</span>
+          </div>
+        </div>
 
-        <div class="hero-info-bar">
-          <div class="meta-profile-inline">
-            <img src="profile_suit_web.jpg" alt="นายกิตติ ทองห่วง" class="meta-avatar" />
-            <div>
-              <div class="meta-col-title" data-i18n="meta1Title">นายกิตติ ทองห่วง</div>
-              <div class="meta-col-sub" data-i18n="meta1Sub">IT Support • นักศึกษาปี 3 (GPAX 2.83)</div>
+        <h1 class="display" data-i18n-html="heroTitle">ดูแลระบบไอทีให้<br/><span class="lime">ทำงานราบรื่น</span><br/>และพร้อมใช้จริง</h1>
+
+        <div class="hero-meta-grid">
+          <div>
+            <p class="hero-lead" data-i18n="heroLead">
+              ผมกำลังศึกษาชั้นปีที่ 3 สาขาวิชาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏเพชรบูรณ์ พร้อมฝึกงานสหกิจศึกษาด้าน IT Support เริ่มจากการรับฟังปัญหาของผู้ใช้ ตรวจสอบต้นตออย่างเป็นระบบ และสร้างเครื่องมือลดงานซ้ำซ้อนหน้างานจริง
+            </p>
+            <a href="#work" class="hero-jump">
+              <span class="hero-jump-line" aria-hidden="true"></span>
+              <span data-i18n="heroJump">ดูผลงาน</span>
+            </a>
+          </div>
+
+          <div>
+            <div class="meta-k" data-i18n="meta1K">ผู้สมัครสหกิจศึกษา</div>
+            <div class="hero-profile-row">
+              <img src="profile_suit_web.jpg" alt="นายกิตติ ทองห่วง" class="hero-avatar" />
+              <div>
+                <div class="meta-v" data-i18n="meta1V">นายกิตติ ทองห่วง</div>
+                <div class="meta-sub mono" data-i18n="meta1Sub">IT Support • ปี 3 (GPAX 2.83)</div>
+              </div>
             </div>
           </div>
+
           <div>
-            <div class="meta-col-title" data-i18n="meta2Title">ที่ตั้ง</div>
-            <div class="meta-col-sub" data-i18n="meta2Sub">อ.หนองไผ่ จ.เพชรบูรณ์</div>
-          </div>
-          <div>
-            <div class="meta-col-title" data-i18n="meta3Title">สถานะ</div>
-            <div class="meta-col-sub" data-i18n="meta3Sub">พร้อมฝึกงานสหกิจศึกษา (Co-op)</div>
+            <div class="meta-k" data-i18n="meta2K">ที่ตั้ง / สถานะ</div>
+            <div class="meta-v" data-i18n="meta2V">อ.หนองไผ่ จ.เพชรบูรณ์</div>
+            <div class="meta-sub" data-i18n="meta2Sub">พร้อมฝึกงานสหกิจศึกษา (Co-op)</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========= FEATURED WORK (EXACT 1-WIDE -> 2-COL -> 2-COL -> 1-WIDE GRID) ========= -->
+    <!-- ========= 01 — WORK INDEX LIST ========= -->
     <section id="work" class="block">
       <div class="container">
-        <div class="work-head">
-          <div>
-            <div class="blue-label" data-i18n="workLabel">ผลงานคัดสรร</div>
-            <h2 data-i18n="workHeading">ผลงานล่าสุด</h2>
-          </div>
-          <div class="filter-row" role="group" aria-label="Filter projects">
-            <button type="button" class="filter-pill" aria-pressed="true" onclick="filterWork('all', this)" data-i18n="fAll">ทั้งหมด</button>
-            <button type="button" class="filter-pill" aria-pressed="false" onclick="filterWork('project', this)" data-i18n="fProj">โปรเจกต์ IT</button>
-            <button type="button" class="filter-pill" aria-pressed="false" onclick="filterWork('campus', this)" data-i18n="fCampus">กิจกรรม &amp; วุฒิบัตร</button>
-            <button type="button" class="filter-pill" aria-pressed="false" onclick="filterWork('craft', this)" data-i18n="fCraft">วิชาชีพเสริม</button>
-          </div>
+        <div class="sec-head-grid">
+          <div class="sec-tag mono" data-i18n="sec01Tag">01 — ผลงาน</div>
+          <h2 class="sec-title display" data-i18n="sec01Title">ผลงานล่าสุด</h2>
         </div>
 
-        <div class="work-grid">
-          <!-- CARD 1: FULL-WIDTH (WARM SAND EDITORIAL BLOCK — CCTV & IT HELPDESK) -->
-          <button type="button" class="work-card wide" data-cat="project" onclick="openModal('cctv', this)">
-            <div class="work-visual" style="background:#e8dac8;">
-              <svg viewBox="0 0 920 380" width="100%" height="100%" aria-hidden="true" style="display:block;">
-                <rect width="920" height="380" fill="#e8dac8" />
-                <!-- Clean Bauhaus-style minimal Helpdesk dashboard composition -->
-                <rect x="96" y="64" width="380" height="252" rx="6" fill="#3a291f" />
-                <rect x="122" y="92" width="108" height="14" rx="3" fill="#c28b4e" />
-                <rect x="122" y="124" width="156" height="82" rx="4" fill="#4f392c" />
-                <circle cx="144" cy="148" r="6" fill="#4ade80" />
-                <text x="160" y="153" fill="#f5f4f0" font-size="14" font-weight="700" font-family="Segoe UI, sans-serif">CAM-01 ONLINE</text>
-                <text x="138" y="184" fill="#d8cbbd" font-size="12" font-family="Segoe UI, sans-serif">Zone A • Ping 12ms</text>
-                <rect x="294" y="124" width="156" height="82" rx="4" fill="#4f392c" />
-                <circle cx="316" cy="148" r="6" fill="#f59e0b" />
-                <text x="332" y="153" fill="#f5f4f0" font-size="14" font-weight="700" font-family="Segoe UI, sans-serif">BROWNOUT</text>
-                <text x="310" y="184" fill="#d8cbbd" font-size="12" font-family="Segoe UI, sans-serif">Debounce Guard</text>
-                <path d="M128 274 L196 250 L254 264 L318 232 L382 256 L444 236" fill="none" stroke="#c28b4e" stroke-width="4" stroke-linecap="round" />
+        <div class="filter-bar">
+          <div class="filter-tabs" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-tab" aria-pressed="true" onclick="filterWork('all', this)" data-i18n="fAll">ทั้งหมด</button>
+            <button type="button" class="filter-tab" aria-pressed="false" onclick="filterWork('project', this)" data-i18n="fProj">โปรเจกต์ IT</button>
+            <button type="button" class="filter-tab" aria-pressed="false" onclick="filterWork('campus', this)" data-i18n="fCampus">กิจกรรม &amp; วุฒิบัตร</button>
+            <button type="button" class="filter-tab" aria-pressed="false" onclick="filterWork('craft', this)" data-i18n="fCraft">วิชาชีพเสริม</button>
+          </div>
+          <span class="filter-hint" data-i18n="filterHint">คลิกแต่ละรายการเพื่อดูภาพและรายละเอียด</span>
+        </div>
 
-                <rect x="536" y="102" width="286" height="114" rx="6" fill="#c28b4e" />
-                <text x="564" y="146" fill="#231710" font-size="16" font-weight="800" font-family="Segoe UI, sans-serif">TELEGRAM BOT ALERT</text>
-                <text x="564" y="176" fill="#3a291f" font-size="13" font-weight="600" font-family="Segoe UI, sans-serif">SQLite WAL • Docker Auto-Restart</text>
-                <rect x="536" y="236" width="194" height="32" rx="16" fill="#231710" />
-                <text x="566" y="257" fill="#f5f4f0" font-size="12.5" font-weight="700" font-family="Segoe UI, sans-serif" data-i18n="svgCctvCta">คลิกดูรายละเอียดระบบ →</text>
-              </svg>
+        <div class="work-ledger">
+          <button type="button" class="work-row" data-cat="project" onclick="openModal('cctv', this)">
+            <span class="row-num mono">01</span>
+            <div class="row-main">
+              <div class="row-title display" data-i18n="w1Title">ระบบแจ้งซ่อมอุปกรณ์ไอทีและเฝ้าระวังกล้องวงจรปิด</div>
+              <div class="row-sub" data-i18n="w1Sub">Node.js v24, SQLite WAL, Docker และแจ้งเตือน Telegram Bot รับมือไฟตก–ไฟดับ</div>
             </div>
-            <div class="work-footer">
-              <div>
-                <div class="work-title" data-i18n="w1Title">ระบบแจ้งซ่อมอุปกรณ์ไอทีและเฝ้าระวังกล้องวงจรปิด</div>
-                <div class="work-sub" data-i18n="w1Sub">Node.js v24, SQLite WAL, Docker และแจ้งเตือน Telegram Bot รับมือไฟตก–ไฟดับ</div>
-              </div>
-              <span class="work-badge" data-i18n="bProj">โปรเจกต์ IT</span>
-            </div>
+            <span class="row-cat" data-i18n="cProj">โปรเจกต์ IT</span>
+            <span class="row-year mono">2026</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
           </button>
 
-          <!-- CARD 2: LEFT HALF (MINT-SAGE EDITORIAL BLOCK — BARBERQUEUEAPP) -->
-          <button type="button" class="work-card" data-cat="project" onclick="openModal('barber', this)">
-            <div class="work-visual" style="background:#cee2d8;">
-              <svg viewBox="0 0 460 360" width="100%" height="100%" aria-hidden="true" style="display:block;">
-                <rect width="460" height="360" fill="#cee2d8" />
-                <!-- Minimal mobile silhouette matching reference card #2 -->
-                <rect x="172" y="46" width="174" height="270" rx="22" fill="#183d33" />
-                <rect x="194" y="76" width="130" height="44" rx="10" fill="#245446" />
-                <text x="212" y="103" fill="#f5f4f0" font-size="15" font-weight="800" font-family="Segoe UI, sans-serif">QUEUE #A04</text>
-                <rect x="194" y="138" width="58" height="30" rx="8" fill="#122f27" />
-                <text x="206" y="157" fill="#9cc5b6" font-size="12" font-weight="700" font-family="Segoe UI, sans-serif">10:00</text>
-                <rect x="262" y="138" width="62" height="30" rx="8" fill="#f0b429" />
-                <text x="275" y="157" fill="#183d33" font-size="12" font-weight="800" font-family="Segoe UI, sans-serif">11:00 ✓</text>
-                <rect x="194" y="186" width="130" height="40" rx="10" fill="#f5f4f0" />
-                <text x="214" y="211" fill="#183d33" font-size="13" font-weight="800" font-family="Segoe UI, sans-serif">Google Maps Pin</text>
-                <rect x="194" y="242" width="130" height="38" rx="10" fill="#2b4ee6" />
-                <text x="215" y="266" fill="#ffffff" font-size="13" font-weight="800" font-family="Segoe UI, sans-serif">Click-to-Dial</text>
-                <!-- Floating golden accent block matching reference -->
-                <rect x="76" y="214" width="76" height="44" rx="6" fill="#f0b429" />
-                <text x="92" y="241" fill="#183d33" font-size="13" font-weight="800" font-family="Segoe UI, sans-serif">Java</text>
-              </svg>
+          <button type="button" class="work-row" data-cat="project" onclick="openModal('barber', this)">
+            <span class="row-num mono">02</span>
+            <div class="row-main">
+              <div class="row-title display" data-i18n="w2Title">แอปจองคิวร้านตัดผม (BarberQueueApp)</div>
+              <div class="row-sub" data-i18n="w2Sub">Android Studio, Java, SQLite, ปักหมุด Google Maps และปุ่มโทรด่วน</div>
             </div>
-            <div class="work-footer">
-              <div>
-                <div class="work-title" data-i18n="w2Title">แอปจองคิวร้านตัดผม (BarberQueueApp)</div>
-                <div class="work-sub" data-i18n="w2Sub">Android Studio, Java, SQLite, ปักหมุด Google Maps และปุ่มโทรด่วน</div>
-              </div>
-              <span class="work-badge" data-i18n="bProj">โปรเจกต์ IT</span>
-            </div>
+            <span class="row-cat" data-i18n="cProj">โปรเจกต์ IT</span>
+            <span class="row-year mono">2026</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
           </button>
 
-          <!-- CARD 3: RIGHT HALF (REAL PHOTO — IOT LIBRARY PROJECT) -->
-          <button type="button" class="work-card" data-cat="campus" onclick="openModal('iot', this)">
-            <div class="work-visual" style="background:#f3b49d;">
-              <img src="assets/act_iot_project.jpg" alt="ติดตั้งอุปกรณ์โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT ณ ห้องสมุด มรภ.เพชรบูรณ์" class="full-photo" />
+          <button type="button" class="work-row" data-cat="campus" onclick="openModal('iot', this)">
+            <span class="row-num mono">03</span>
+            <div class="row-main">
+              <div class="row-title display" data-i18n="w3Title">โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT</div>
+              <div class="row-sub" data-i18n="w3Sub">ลงมือติดตั้งอุปกรณ์และเดินระบบหน้างาน ณ ห้องสมุด มรภ.เพชรบูรณ์</div>
             </div>
-            <div class="work-footer">
-              <div>
-                <div class="work-title" data-i18n="w3Title">โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT</div>
-                <div class="work-sub" data-i18n="w3Sub">ลงมือติดตั้งอุปกรณ์และเดินระบบหน้างาน ณ ห้องสมุด มรภ.เพชรบูรณ์</div>
-              </div>
-              <span class="work-badge" data-i18n="bCampus">กิจกรรม &amp; วุฒิบัตร</span>
-            </div>
+            <span class="row-cat" data-i18n="cAct">กิจกรรม</span>
+            <span class="row-year mono">2026</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
           </button>
 
-          <!-- CARD 4: LEFT HALF (REAL UPRIGHT AI CERTIFICATE ON SLATE MAT) -->
-          <button type="button" class="work-card" data-cat="campus" onclick="openModal('cert_ai', this)">
-            <div class="work-visual mat-cert">
-              <img src="assets/cert_ai.jpg" alt="วุฒิบัตรอบรมเชิงปฏิบัติการ AI มรภ.เพชรบูรณ์" />
+          <button type="button" class="work-row" data-cat="campus" onclick="openModal('cert_ai', this)">
+            <span class="row-num mono">04</span>
+            <div class="row-main">
+              <div class="row-title display" data-i18n="w4Title">วุฒิบัตรอบรมเชิงปฏิบัติการ AI</div>
+              <div class="row-sub" data-i18n="w4Sub">สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มรภ.เพชรบูรณ์ (20 มิ.ย. 2567)</div>
             </div>
-            <div class="work-footer">
-              <div>
-                <div class="work-title" data-i18n="w4Title">วุฒิบัตรอบรมเชิงปฏิบัติการ AI</div>
-                <div class="work-sub" data-i18n="w4Sub">สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มรภ.เพชรบูรณ์ (20 มิ.ย. 2567)</div>
-              </div>
-              <span class="work-badge" data-i18n="bCampus">กิจกรรม &amp; วุฒิบัตร</span>
-            </div>
+            <span class="row-cat" data-i18n="cCert">วุฒิบัตร</span>
+            <span class="row-year mono">2024</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
           </button>
 
-          <!-- CARD 5: RIGHT HALF (REAL UNIVERSITY ACTIVITIES GALLERY — IT PCRU GROUP + ALL) -->
-          <button type="button" class="work-card" data-cat="campus" onclick="openModal('campus_all', this)">
-            <div class="work-visual" style="background:#e6e2f5;">
-              <img src="assets/act_it_orient.jpg" alt="กิจกรรมสาขาวิชาเทคโนโลยีสารสนเทศ มรภ.เพชรบูรณ์" class="full-photo" style="object-position: center 45%;" />
+          <button type="button" class="work-row" data-cat="campus" onclick="openModal('campus_all', this)">
+            <span class="row-num mono">05</span>
+            <div class="row-main">
+              <div class="row-title display" data-i18n="w5Title">กิจกรรมสาขา IT และจิตอาสาหอพักนักศึกษา</div>
+              <div class="row-sub" data-i18n="w5Sub">รับน้อง IT PCRU, บูธบัณฑิต #ITPCRU, อบรม AI, จิตอาสา และวิศวกรสังคม</div>
             </div>
-            <div class="work-footer">
-              <div>
-                <div class="work-title" data-i18n="w5Title">กิจกรรมสาขา IT และจิตอาสาหอพักนักศึกษา</div>
-                <div class="work-sub" data-i18n="w5Sub">บูธบัณฑิต #ITPCRU, รับน้อง IT, อบรม AI, จิตอาสา และวิศวกรสังคม</div>
-              </div>
-              <span class="work-badge" data-i18n="bCampus">กิจกรรม &amp; วุฒิบัตร</span>
-            </div>
+            <span class="row-cat" data-i18n="cAct">กิจกรรม</span>
+            <span class="row-year mono">2024–26</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
           </button>
 
-          <!-- CARD 6: FULL-WIDTH (WARM SAND — ALL 4 BARBERING CERTIFICATES 300 HRS) -->
-          <button type="button" class="work-card wide" data-cat="craft" onclick="openModal('craft', this)">
-            <div class="work-visual warm-craft">
-              <div class="craft-strip">
-                <div class="craft-mini"><img src="assets/cert_barber_1.jpg" alt="ประกาศนียบัตรตัดผมชาย ระดับ 1 เลขที่ 17" /></div>
-                <div class="craft-mini"><img src="assets/cert_barber_2.jpg" alt="ประกาศนียบัตรตัดผมชาย ระดับ 2 เลขที่ 21" /></div>
-                <div class="craft-mini"><img src="assets/cert_barber_3.jpg" alt="ประกาศนียบัตรตัดผมชาย ระดับ 1 เลขที่ 24" /></div>
-                <div class="craft-mini"><img src="assets/cert_barber_4.jpg" alt="ประกาศนียบัตรตัดผมชาย ระดับ 2 เลขที่ 20" /></div>
-              </div>
+          <button type="button" class="work-row" data-cat="craft" onclick="openModal('craft', this)">
+            <span class="row-num mono">06</span>
+            <div class="row-main">
+              <div class="row-title display" data-i18n="w6Title">วิชาชีพเสริม: ตัดผมชาย ระดับ 1–2 (300 ชั่วโมง)</div>
+              <div class="row-sub" data-i18n="w6Sub">วิทยาลัยสารพัดช่างเพชรบูรณ์ (ครบ 4 ประกาศนียบัตร) และฝึกปฏิบัติการตัด–ย้อมผม</div>
             </div>
-            <div class="work-footer">
-              <div>
-                <div class="work-title" data-i18n="w6Title">วิชาชีพเสริม: ตัดผมชาย ระดับ 1–2 (ครบ 4 ฉบับ / 300 ชั่วโมง)</div>
-                <div class="work-sub" data-i18n="w6Sub">วิทยาลัยสารพัดช่างเพชรบูรณ์ (สำนักงานคณะกรรมการการอาชีวศึกษา) และฝึกปฏิบัติการตัด–ย้อมผม</div>
-              </div>
-              <span class="work-badge" data-i18n="bCraft">วิชาชีพเสริม</span>
-            </div>
+            <span class="row-cat" data-i18n="cCraft">วิชาชีพเสริม</span>
+            <span class="row-year mono">2026</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ========= SERVICES / COMPETENCIES (EXACT 3-COLUMN NUMBERED HAIRLINE LAYOUT) ========= -->
+    <!-- ========= 02 — CAPABILITIES HORIZONTAL LEDGER ========= -->
     <section id="services" class="block">
       <div class="container">
-        <div class="blue-label" data-i18n="srvLabel">ความสามารถ</div>
-        <h2 data-i18n="srvHeading">ผมช่วยทีม IT Support ทำอะไรได้บ้าง</h2>
+        <div class="sec-head-grid">
+          <div class="sec-tag mono" data-i18n="sec02Tag">02 — ความสามารถ</div>
+          <h2 class="sec-title display" data-i18n="sec02Title">ผมช่วยทีม IT Support ทำอะไรได้บ้าง</h2>
+        </div>
 
-        <div class="services-grid">
-          <div class="service-col">
-            <div class="service-num">01</div>
-            <h3 class="service-title" data-i18n="s1Title">ระบบเครือข่ายและ IT Support</h3>
-            <p class="service-desc" data-i18n="s1Desc">
-              ดูแลระบบเครือข่ายคอมพิวเตอร์ ความมั่นคงปลอดภัยของระบบสารสนเทศ การติดตั้งและซ่อมบำรุงอุปกรณ์ รวมถึงการใช้งานเซิร์ฟเวอร์และระบบจำลอง
-            </p>
-            <div class="service-tags">
-              <span class="mini-tag">Linux</span><span class="mini-tag">Ubuntu Server</span><span class="mini-tag">Docker</span>
-              <span class="mini-tag">VMware</span><span class="mini-tag">Networking</span><span class="mini-tag">InfoSec</span><span class="mini-tag">PC Maintenance</span>
+        <div class="cap-ledger">
+          <div class="cap-row">
+            <span class="row-num mono">01</span>
+            <h3 class="cap-title display" data-i18n="s1Title">ระบบเครือข่ายและ IT Support</h3>
+            <div>
+              <p class="cap-desc" data-i18n="s1Desc">
+                ดูแลระบบเครือข่ายคอมพิวเตอร์ ความมั่นคงปลอดภัยของระบบสารสนเทศ การติดตั้งและซ่อมบำรุงอุปกรณ์ รวมถึงการใช้งานเซิร์ฟเวอร์และระบบจำลอง
+              </p>
+              <div class="cap-stack mono">Linux · Ubuntu Server · Docker · VMware · Networking · InfoSec · PC Maintenance</div>
             </div>
           </div>
 
-          <div class="service-col">
-            <div class="service-num">02</div>
-            <h3 class="service-title" data-i18n="s2Title">พัฒนาเว็บ แอป และอัตโนมัติ</h3>
-            <p class="service-desc" data-i18n="s2Desc">
-              ออกแบบและพัฒนาเว็บแจ้งซ่อม สคริปต์ตรวจสอบสถานะอุปกรณ์ และแอปพลิเคชัน Android ที่ใช้งานง่าย เพื่อลดงานซ้ำซ้อนให้ทีมทำงานได้เร็วขึ้น
-            </p>
-            <div class="service-tags">
-              <span class="mini-tag">Node.js</span><span class="mini-tag">Python</span><span class="mini-tag">Java</span>
-              <span class="mini-tag">JavaScript</span><span class="mini-tag">PHP</span><span class="mini-tag">C</span><span class="mini-tag">HTML / CSS</span><span class="mini-tag">Android Studio</span>
+          <div class="cap-row">
+            <span class="row-num mono">02</span>
+            <h3 class="cap-title display" data-i18n="s2Title">พัฒนาเว็บ แอป และอัตโนมัติ</h3>
+            <div>
+              <p class="cap-desc" data-i18n="s2Desc">
+                ออกแบบและพัฒนาเว็บแจ้งซ่อม สคริปต์ตรวจสอบสถานะอุปกรณ์ และแอปพลิเคชัน Android ที่ใช้งานง่าย เพื่อลดงานซ้ำซ้อนให้ทีมทำงานได้เร็วขึ้น
+              </p>
+              <div class="cap-stack mono">Node.js · Python · Java · JavaScript · PHP · C · HTML / CSS · Android Studio</div>
             </div>
           </div>
 
-          <div class="service-col">
-            <div class="service-num">03</div>
-            <h3 class="service-title" data-i18n="s3Title">ฐานข้อมูล รายงาน และ UX/UI</h3>
-            <p class="service-desc" data-i18n="s3Desc">
-              จัดการฐานข้อมูลทั้งแบบสัมพันธ์และ NoSQL สร้างแดชบอร์ดสรุปข้อมูลด้วย Power BI และออกแบบหน้าจอให้ผู้ใช้งานทั่วไปเข้าใจได้ง่าย
-            </p>
-            <div class="service-tags">
-              <span class="mini-tag">SQL / MySQL</span><span class="mini-tag">PostgreSQL</span><span class="mini-tag">SQLite</span>
-              <span class="mini-tag">MongoDB</span><span class="mini-tag">Power BI</span><span class="mini-tag">Figma</span><span class="mini-tag">Google Apps Script</span>
+          <div class="cap-row">
+            <span class="row-num mono">03</span>
+            <h3 class="cap-title display" data-i18n="s3Title">ฐานข้อมูล รายงาน และ UX/UI</h3>
+            <div>
+              <p class="cap-desc" data-i18n="s3Desc">
+                จัดการฐานข้อมูลทั้งแบบสัมพันธ์และ NoSQL สร้างแดชบอร์ดสรุปข้อมูลด้วย Power BI และออกแบบหน้าจอให้ผู้ใช้งานทั่วไปเข้าใจได้ง่าย
+              </p>
+              <div class="cap-stack mono">SQL / MySQL · PostgreSQL · SQLite · MongoDB · Power BI · Figma · Google Apps Script</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========= FULL-BLEED DARK "ABOUT ME" BAND (MATCHING REFERENCE) ========= -->
-    <section id="about" class="about-band">
+    <!-- ========= 03 — ABOUT ASYMMETRIC SPLIT ========= -->
+    <section id="about" class="block">
       <div class="container">
         <div class="about-grid">
           <div>
-            <div class="about-label" data-i18n="aboutLabel">เกี่ยวกับผม</div>
-            <h2 class="about-heading" data-i18n="aboutHeading">ทำงานอย่างเป็นระบบ ใส่ใจรายละเอียด และสื่อสารกับผู้ใช้ให้เข้าใจง่าย</h2>
+            <div class="sec-tag mono" data-i18n="sec03Tag">03 — เกี่ยวกับผม</div>
+            <h2 class="about-heading display" data-i18n-html="aboutHeading">งาน IT Support ที่ดีเริ่มจากฟังผู้ใช้<br/>เข้าใจปัญหา <span class="lime">แล้วแก้ให้ตรงจุด</span></h2>
 
-            <div class="about-portrait-card">
+            <div class="about-portrait">
               <img src="profile_suit_web.jpg" alt="นายกิตติ ทองห่วง" />
               <div>
-                <div style="font-size:15.5px;font-weight:800;color:#ffffff;" data-i18n="aboutName">นายกิตติ ทองห่วง</div>
-                <div style="font-size:13px;color:#b8b7b2;" data-i18n="aboutUni">วท.บ. เทคโนโลยีสารสนเทศ ปี 3 • มรภ.เพชรบูรณ์</div>
-                <div style="font-size:12.5px;color:#6e8eff;font-weight:700;margin-top:2px;" class="num" data-i18n="aboutGpa">GPAX 2.83 • 87 หน่วยกิต (เทอม 2/2568: 3.25)</div>
+                <div style="font-size:15px;font-weight:700;color:var(--text);" data-i18n="aboutName">นายกิตติ ทองห่วง</div>
+                <div style="font-size:12.5px;color:var(--text-secondary);" data-i18n="aboutUni">วท.บ. เทคโนโลยีสารสนเทศ ปี 3 • มรภ.เพชรบูรณ์</div>
+                <div style="font-size:12px;color:var(--lime-text);font-weight:700;margin-top:2px;" class="mono" data-i18n="aboutGpa">GPAX 2.83 • 87 หน่วยกิต (เทอม 2/2568: 3.25)</div>
               </div>
             </div>
           </div>
 
           <div>
             <p class="about-prose" data-i18n="aboutP1">
-              ผมเชื่อว่างาน IT Support ที่ดีเริ่มจากการฟังปัญหาของผู้ใช้งานให้เข้าใจจริง แล้วค่อยวิเคราะห์หาสาเหตุอย่างเป็นขั้นตอน ทั้งด้านฮาร์ดแวร์ ซอฟต์แวร์ และระบบเครือข่าย เพื่อให้แก้ไขได้ตรงจุดและลดปัญหาซ้ำในระยะยาว
+              การทำงานของผมเริ่มจากการรับฟังผู้ใช้งานให้เข้าใจข้อจำกัดหน้างานจริง แล้วค่อยไล่ตรวจสอบต้นตอทีละขั้น ทั้งด้านฮาร์ดแวร์ ซอฟต์แวร์ และระบบเครือข่าย ก่อนลงมือแก้ไขและวางระบบป้องกันไม่ให้เกิดปัญหาซ้ำ
             </p>
             <p class="about-prose" data-i18n="aboutP2">
-              นอกเวลาเรียน ผมแบ่งเวลาเข้าอบรมวิชาชีพตัดผมชายจนครบ 300 ชั่วโมง (4 ประกาศนียบัตร) และร่วมกิจกรรมจิตอาสาของหอพักนักศึกษา ซึ่งช่วยฝึกความใจเย็น ความประณีต และการทำงานร่วมกับผู้อื่น จนนำมาต่อยอดเป็นแอปจองคิว BarberQueueApp ที่ใช้งานได้จริง
+              นอกเวลาเรียน ผมจัดสรรเวลาเข้าอบรมวิชาชีพตัดผมชายจนครบ 300 ชั่วโมง (4 ประกาศนียบัตร) และร่วมกิจกรรมจิตอาสาของหอพักนักศึกษา ช่วยฝึกความใจเย็น ความละเอียดรอบคอบ และนำประสบการณ์จริงมาต่อยอดเป็นแอปจองคิว BarberQueueApp
             </p>
 
-            <ul class="spec-ledger">
-              <li><span class="spec-key" data-i18n="sp1k">การศึกษา</span><span class="spec-val" data-i18n="sp1v">วท.บ. เทคโนโลยีสารสนเทศ ปี 3 มรภ.เพชรบูรณ์</span></li>
-              <li><span class="spec-key" data-i18n="sp2k">วิชาเด่น (A / B+)</span><span class="spec-val" data-i18n="sp2v">เครือข่าย (A), InfoSec (A), สื่อดิจิทัล (A), OS &amp; ซ่อมบำรุง (B+), คลาวด์ (B+), UX/UI (B+)</span></li>
-              <li><span class="spec-key" data-i18n="sp3k">เครื่องมือหลัก</span><span class="spec-val">Linux, Docker, VMware, Node.js, Python, Java, SQLite, Power BI, Figma</span></li>
-              <li><span class="spec-key" data-i18n="sp4k">ภาษา</span><span class="spec-val" data-i18n="sp4v">ไทย (ดีมาก), อังกฤษ (อ่านเอกสารเทคนิคและสื่อสารพื้นฐานได้)</span></li>
-              <li><span class="spec-key" data-i18n="sp5k">ที่อยู่</span><span class="spec-val" data-i18n="sp5v">37 หมู่ 3 ต.ห้วยโป่ง อ.หนองไผ่ จ.เพชรบูรณ์</span></li>
+            <ul class="spec-list">
+              <li><span class="spec-k" data-i18n="sp1k">การศึกษา</span><span class="spec-v" data-i18n="sp1v">วท.บ. เทคโนโลยีสารสนเทศ ปี 3 มรภ.เพชรบูรณ์</span></li>
+              <li><span class="spec-k" data-i18n="sp2k">วิชาเด่น</span><span class="spec-v" data-i18n="sp2v">เครือข่าย (A), InfoSec (A), สื่อดิจิทัล (A), OS &amp; ซ่อมบำรุง (B+), คลาวด์ (B+), UX/UI (B+)</span></li>
+              <li><span class="spec-k" data-i18n="sp3k">เครื่องมือ</span><span class="spec-v">Linux, Docker, VMware, Node.js, Python, Java, SQLite, Power BI, Figma</span></li>
+              <li><span class="spec-k" data-i18n="sp4k">ภาษา</span><span class="spec-v" data-i18n="sp4v">ไทย (ดีมาก), อังกฤษ (อ่านเอกสารเทคนิคและสื่อสารพื้นฐานได้)</span></li>
+              <li><span class="spec-k" data-i18n="sp5k">ที่อยู่</span><span class="spec-v" data-i18n="sp5v">37 หมู่ 3 ต.ห้วยโป่ง อ.หนองไผ่ จ.เพชรบูรณ์</span></li>
             </ul>
 
-            <button type="button" id="record-btn" class="record-toggle-btn" aria-expanded="false" onclick="toggleRecord()">
+            <button type="button" id="record-btn" class="record-btn" aria-expanded="false" onclick="toggleRecord()">
               <span data-i18n="recordBtnOpen">ดูบันทึกผลการเรียน 12 วิชาเด่น และประวัติกิจกรรมทั้งหมด</span>
-              <span id="record-arrow" aria-hidden="true">↓</span>
+              <span id="record-arrow" class="mono" aria-hidden="true">↓</span>
             </button>
           </div>
         </div>
 
-        <!-- Expandable Full Academic Transcript & Campus Timeline -->
+        <!-- Expandable Full Academic Transcript & Campus Activities -->
         <div id="record-drawer" class="record-drawer">
           <div class="record-drawer-grid">
             <div>
-              <h3 class="dark-subhead" data-i18n="recCoursesHead">รายวิชาเด่นสายไอทีทั้งหมด (12 วิชา • GPAX 2.83)</h3>
-              <div class="course-list">
-                <div class="course-row"><span data-i18n="c1">SCIT301 การจัดการระบบเครือข่ายคอมพิวเตอร์</span><span class="g-pill">A</span></div>
-                <div class="course-row"><span data-i18n="c2">SCIT202 ความมั่นคงปลอดภัยระบบสารสนเทศ</span><span class="g-pill">A</span></div>
-                <div class="course-row"><span data-i18n="c3">SCIT404 การสร้างสื่อดิจิทัล</span><span class="g-pill">A</span></div>
-                <div class="course-row"><span data-i18n="c4">SCIT401 ระบบปฏิบัติการและซ่อมบำรุง</span><span class="g-pill bp">B+</span></div>
-                <div class="course-row"><span data-i18n="c5">SCCS404 การสื่อสารข้อมูลและเครือข่าย</span><span class="g-pill bp">B+</span></div>
-                <div class="course-row"><span data-i18n="c6">SCIT207 เทคโนโลยีกลุ่มเมฆ &amp; บิ๊กดาต้า</span><span class="g-pill bp">B+</span></div>
-                <div class="course-row"><span data-i18n="c7">SCIT104 การจัดการ IT ในองค์กรสมัยใหม่</span><span class="g-pill bp">B+</span></div>
-                <div class="course-row"><span data-i18n="c8">SCCS201 การออกแบบ UX/UI</span><span class="g-pill bp">B+</span></div>
-                <div class="course-row"><span data-i18n="c9">SCIT204 เทคโนโลยีการจัดการข้อมูล</span><span class="g-pill bp">B+</span></div>
-                <div class="course-row"><span data-i18n="c10">SCCS303 การวิเคราะห์และออกแบบระบบ</span><span class="g-pill bp">B+</span></div>
-                <div class="course-row"><span data-i18n="c11">GESC103 เทคโนโลยีสารสนเทศเพื่อชีวิต</span><span class="g-pill bp">B+</span></div>
-                <div class="course-row"><span data-i18n="c12">SCIT206 โปรแกรมสำหรับวิเคราะห์ข้อมูล</span><span class="g-pill bp">B</span></div>
+              <h3 class="drawer-subhead" data-i18n="recCoursesHead">รายวิชาเด่นสายไอทีทั้งหมด (12 วิชา • GPAX 2.83)</h3>
+              <div class="course-grid">
+                <div class="course-item"><span data-i18n="c1">SCIT301 การจัดการระบบเครือข่ายคอมพิวเตอร์</span><span class="g-badge mono">A</span></div>
+                <div class="course-item"><span data-i18n="c2">SCIT202 ความมั่นคงปลอดภัยระบบสารสนเทศ</span><span class="g-badge mono">A</span></div>
+                <div class="course-item"><span data-i18n="c3">SCIT404 การสร้างสื่อดิจิทัล</span><span class="g-badge mono">A</span></div>
+                <div class="course-item"><span data-i18n="c4">SCIT401 ระบบปฏิบัติการและซ่อมบำรุง</span><span class="g-badge bp mono">B+</span></div>
+                <div class="course-item"><span data-i18n="c5">SCCS404 การสื่อสารข้อมูลและเครือข่าย</span><span class="g-badge bp mono">B+</span></div>
+                <div class="course-item"><span data-i18n="c6">SCIT207 เทคโนโลยีกลุ่มเมฆ &amp; บิ๊กดาต้า</span><span class="g-badge bp mono">B+</span></div>
+                <div class="course-item"><span data-i18n="c7">SCIT104 การจัดการ IT ในองค์กรสมัยใหม่</span><span class="g-badge bp mono">B+</span></div>
+                <div class="course-item"><span data-i18n="c8">SCCS201 การออกแบบ UX/UI</span><span class="g-badge bp mono">B+</span></div>
+                <div class="course-item"><span data-i18n="c9">SCIT204 เทคโนโลยีการจัดการข้อมูล</span><span class="g-badge bp mono">B+</span></div>
+                <div class="course-item"><span data-i18n="c10">SCCS303 การวิเคราะห์และออกแบบระบบ</span><span class="g-badge bp mono">B+</span></div>
+                <div class="course-item"><span data-i18n="c11">GESC103 เทคโนโลยีสารสนเทศเพื่อชีวิต</span><span class="g-badge bp mono">B+</span></div>
+                <div class="course-item"><span data-i18n="c12">SCIT206 โปรแกรมสำหรับวิเคราะห์ข้อมูล</span><span class="g-badge bp mono">B</span></div>
               </div>
 
-              <h3 class="dark-subhead" style="margin-top:22px;" data-i18n="recTerm2Head">รายวิชาที่กำลังศึกษา เทอม 2/2569 (6 รายวิชา)</h3>
-              <div class="enrolled-chips" data-i18n-html="enrolledChips">
-                <span class="enrolled-chip">SCCS406 อินเทอร์เน็ตของทุกสรรพสิ่ง (IoT)</span>
-                <span class="enrolled-chip">SCIT205 พัฒนาแอปบนอุปกรณ์เคลื่อนที่</span>
-                <span class="enrolled-chip">SCIT304 สถาปัตยกรรมเชิงบริการ &amp; Web Services</span>
-                <span class="enrolled-chip">SCIT105 โครงงานวิจัย IT 1</span>
-                <span class="enrolled-chip">SCIT108 เตรียมฝึกประสบการณ์วิชาชีพ IT</span>
-                <span class="enrolled-chip">STAT112 สถิติและการวิจัยเบื้องต้น</span>
+              <h3 class="drawer-subhead" style="margin-top:22px;" data-i18n="recTerm2Head">รายวิชาที่กำลังศึกษา เทอม 2/2569 (6 รายวิชา)</h3>
+              <div class="enrolled-list" data-i18n-html="enrolledChips">
+                <span class="enrolled-item">SCCS406 อินเทอร์เน็ตของทุกสรรพสิ่ง (IoT)</span>
+                <span class="enrolled-item">SCIT205 พัฒนาแอปบนอุปกรณ์เคลื่อนที่</span>
+                <span class="enrolled-item">SCIT304 สถาปัตยกรรมเชิงบริการ &amp; Web Services</span>
+                <span class="enrolled-item">SCIT105 โครงงานวิจัย IT 1</span>
+                <span class="enrolled-item">SCIT108 เตรียมฝึกประสบการณ์วิชาชีพ IT</span>
+                <span class="enrolled-item">STAT112 สถิติและการวิจัยเบื้องต้น</span>
               </div>
             </div>
 
             <div>
-              <h3 class="dark-subhead" data-i18n="recActHead">ประวัติกิจกรรมและการอบรม (พ.ศ. 2567–2569)</h3>
-              <ul class="dark-timeline" data-i18n-html="actList">
+              <h3 class="drawer-subhead" data-i18n="recActHead">ประวัติกิจกรรมและการอบรม (พ.ศ. 2567–2569)</h3>
+              <ul class="act-timeline" data-i18n-html="actList">
                 <li><span><strong>โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT</strong> — ติดตั้งอุปกรณ์ ณ ห้องสมุด มรภ.เพชรบูรณ์</span><span class="dt">โครงการ IoT</span></li>
-                <li><span><strong>จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT (#ITPCRU)</strong></span><span class="dt num">พ.ย. 2569</span></li>
-                <li><span><strong>อบรมด้านปัญญาประดิษฐ์ (AI)</strong> — ห้องแล็บคอมพิวเตอร์ สาขา IT</span><span class="dt num">ก.ค. 2569</span></li>
-                <li><span><strong>จิตอาสา "เราทำความ ดี ด้วยหัวใจ" (หอพักนักศึกษา)</strong> — ความสามัคคีและการทำงานเป็นทีม</span><span class="dt num">ส.ค. 2568</span></li>
-                <li><span><strong>กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด</strong> — มรภ.เพชรบูรณ์</span><span class="dt num">ส.ค. 2568</span></li>
-                <li><span><strong>กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (IT PCRU)</strong></span><span class="dt num">ก.ค. 2568</span></li>
-                <li><span><strong>กิจกรรมวิศวกรสังคม ผู้สร้างนวัตกรรมเพื่อสังคม</strong> — มรภ.เพชรบูรณ์</span><span class="dt num">ส.ค. 2567</span></li>
+                <li><span><strong>จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT (#ITPCRU)</strong></span><span class="dt mono">พ.ย. 2569</span></li>
+                <li><span><strong>อบรมด้านปัญญาประดิษฐ์ (AI)</strong> — ห้องแล็บคอมพิวเตอร์ สาขา IT</span><span class="dt mono">ก.ค. 2569</span></li>
+                <li><span><strong>จิตอาสา "เราทำความ ดี ด้วยหัวใจ" (หอพักนักศึกษา)</strong> — ความสามัคคีและการทำงานเป็นทีม</span><span class="dt mono">ส.ค. 2568</span></li>
+                <li><span><strong>กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด</strong> — มรภ.เพชรบูรณ์</span><span class="dt mono">ส.ค. 2568</span></li>
+                <li><span><strong>กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (IT PCRU)</strong></span><span class="dt mono">ก.ค. 2568</span></li>
+                <li><span><strong>กิจกรรมวิศวกรสังคม ผู้สร้างนวัตกรรมเพื่อสังคม</strong> — มรภ.เพชรบูรณ์</span><span class="dt mono">ส.ค. 2567</span></li>
               </ul>
             </div>
           </div>
@@ -832,19 +823,19 @@
       </div>
     </section>
 
-    <!-- ========= GIANT EDITORIAL CONTACT FINALE (MATCHING REFERENCE) ========= -->
+    <!-- ========= 04 — GIANT CONTACT FINALE ========= -->
     <section id="contact" class="contact-section">
       <div class="container">
-        <div class="blue-label" data-i18n="contactLabel">ติดต่อ</div>
-        <h2 class="contact-headline" data-i18n-html="contactHeading">พร้อมเริ่มฝึกงานสหกิจ<br/>ติดต่อคุยกันได้เลยครับ</h2>
+        <div class="sec-tag mono" data-i18n="sec04Tag">04 — ติดต่อ</div>
+        <h2 class="contact-headline display" data-i18n-html="contactHeading">พร้อมเริ่มฝึกงานสหกิจ<br/>ติดต่อคุยกันได้เลยครับ</h2>
 
-        <div class="big-email-row">
-          <a href="mailto:09669700ft@gmail.com" class="big-email">09669700ft@gmail.com</a>
-          <button type="button" class="copy-email-btn" onclick="copyText('09669700ft@gmail.com')" data-i18n="copyBtn">คัดลอกอีเมล</button>
+        <div class="email-row">
+          <a href="mailto:09669700ft@gmail.com" class="big-email display">09669700ft@gmail.com</a>
+          <button type="button" class="copy-btn" onclick="copyText('09669700ft@gmail.com')" data-i18n="copyBtn">คัดลอกอีเมล</button>
         </div>
 
-        <div class="social-row">
-          <a href="tel:0926129196" class="num" data-i18n="telLink">โทร. 092-612-9196</a>
+        <div class="contact-links">
+          <a href="tel:0926129196" class="mono" data-i18n="telLink">โทร. 092-612-9196</a>
           <button type="button" onclick="copyText('st671102057103@pcru.ac.th')">st671102057103@pcru.ac.th</button>
           <a href="https://github.com/09669700ft-sys" target="_blank" rel="noreferrer">GitHub</a>
           <span data-i18n="addrInline">37 หมู่ 3 ต.ห้วยโป่ง อ.หนองไผ่ จ.เพชรบูรณ์</span>
@@ -855,26 +846,33 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>&copy; 2026 Kitti Thonghuang</span>
+      <span class="mono">&copy; 2026 Kitti Thonghuang</span>
       <span data-i18n="footerNote">ออกแบบด้วยความตั้งใจ • พอร์ตโฟลิโอสหกิจศึกษา IT Support</span>
     </div>
   </footer>
 
-  <!-- Detail & Full Photo Lightbox Dialog -->
+  <!-- Detail & Photo Lightbox Modal -->
   <dialog id="detail-modal" class="modal" aria-labelledby="modal-title">
     <div class="modal-head">
       <div id="modal-title" class="modal-title"></div>
-      <button type="button" id="modal-close" class="modal-close" onclick="closeModal()" data-i18n="closeBtn">ปิด (ESC)</button>
+      <button type="button" id="modal-close" class="modal-close mono" onclick="closeModal()" data-i18n="closeBtn">ปิด (ESC)</button>
     </div>
     <div id="modal-body" class="modal-body"></div>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Hidden image bank for campus gallery modal -->
+  <!-- Hidden verified media bank for modals & standalone artifact embedding -->
   <div style="display:none;" aria-hidden="true">
+    <img id="img-iot" src="assets/act_iot_project.jpg" alt="" />
+    <img id="img-cert-ai" src="assets/cert_ai.jpg" alt="" />
+    <img id="img-orient" src="assets/act_it_orient.jpg" alt="" />
     <img id="img-grad" src="assets/act_it_grad.jpg" alt="" />
     <img id="img-social" src="assets/act_social_eng.jpg" alt="" />
+    <img id="img-b1" src="assets/cert_barber_1.jpg" alt="" />
+    <img id="img-b2" src="assets/cert_barber_2.jpg" alt="" />
+    <img id="img-b3" src="assets/cert_barber_3.jpg" alt="" />
+    <img id="img-b4" src="assets/cert_barber_4.jpg" alt="" />
   </div>
 
   <script>
@@ -882,17 +880,17 @@
       th: {
         brandName: 'กิตติ ทองห่วง',
         navWork: 'ผลงาน', navServices: 'ความสามารถ', navAbout: 'เกี่ยวกับผม', navContact: 'ติดต่อ', navCta: 'ติดต่อผม',
-        heroTitle: 'ดูแลระบบไอทีให้<span class="accent-word">ทำงานราบรื่น</span>และพร้อมใช้จริง',
-        heroLead: 'ผมกำลังศึกษาชั้นปีที่ 3 สาขาวิชาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏเพชรบูรณ์ พร้อมฝึกงานสหกิจศึกษาด้าน IT Support โดยเริ่มจากการรับฟังปัญหาของผู้ใช้ ตรวจสอบต้นตออย่างเป็นระบบ และพัฒนาเครื่องมือช่วยลดงานซ้ำซ้อนหน้างานจริง',
-        meta1Title: 'นายกิตติ ทองห่วง', meta1Sub: 'IT Support • นักศึกษาปี 3 (GPAX 2.83)',
-        meta2Title: 'ที่ตั้ง', meta2Sub: 'อ.หนองไผ่ จ.เพชรบูรณ์',
-        meta3Title: 'สถานะ', meta3Sub: 'พร้อมฝึกงานสหกิจศึกษา (Co-op)',
-        workLabel: 'ผลงานคัดสรร', workHeading: 'ผลงานล่าสุด',
+        heroTitle: 'ดูแลระบบไอทีให้<br/><span class="lime">ทำงานราบรื่น</span><br/>และพร้อมใช้จริง',
+        heroLead: 'ผมกำลังศึกษาชั้นปีที่ 3 สาขาวิชาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏเพชรบูรณ์ พร้อมฝึกงานสหกิจศึกษาด้าน IT Support เริ่มจากการรับฟังปัญหาของผู้ใช้ ตรวจสอบต้นตออย่างเป็นระบบ และสร้างเครื่องมือลดงานซ้ำซ้อนหน้างานจริง',
+        heroJump: 'ดูผลงาน',
+        meta1K: 'ผู้สมัครสหกิจศึกษา', meta1V: 'นายกิตติ ทองห่วง', meta1Sub: 'IT Support • ปี 3 (GPAX 2.83)',
+        meta2K: 'ที่ตั้ง / สถานะ', meta2V: 'อ.หนองไผ่ จ.เพชรบูรณ์', meta2Sub: 'พร้อมฝึกงานสหกิจศึกษา (Co-op)',
+        sec01Tag: '01 — ผลงาน', sec01Title: 'ผลงานล่าสุด',
         fAll: 'ทั้งหมด', fProj: 'โปรเจกต์ IT', fCampus: 'กิจกรรม & วุฒิบัตร', fCraft: 'วิชาชีพเสริม',
-        bProj: 'โปรเจกต์ IT', bCampus: 'กิจกรรม & วุฒิบัตร', bCraft: 'วิชาชีพเสริม',
+        filterHint: 'คลิกแต่ละรายการเพื่อดูภาพและรายละเอียด',
+        cProj: 'โปรเจกต์ IT', cAct: 'กิจกรรม', cCert: 'วุฒิบัตร', cCraft: 'วิชาชีพเสริม',
         w1Title: 'ระบบแจ้งซ่อมอุปกรณ์ไอทีและเฝ้าระวังกล้องวงจรปิด',
         w1Sub: 'Node.js v24, SQLite WAL, Docker และแจ้งเตือน Telegram Bot รับมือไฟตก–ไฟดับ',
-        svgCctvCta: 'คลิกดูรายละเอียดระบบ →',
         w2Title: 'แอปจองคิวร้านตัดผม (BarberQueueApp)',
         w2Sub: 'Android Studio, Java, SQLite, ปักหมุด Google Maps และปุ่มโทรด่วน',
         w3Title: 'โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT',
@@ -900,24 +898,25 @@
         w4Title: 'วุฒิบัตรอบรมเชิงปฏิบัติการ AI',
         w4Sub: 'สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มรภ.เพชรบูรณ์ (20 มิ.ย. 2567)',
         w5Title: 'กิจกรรมสาขา IT และจิตอาสาหอพักนักศึกษา',
-        w5Sub: 'บูธบัณฑิต #ITPCRU, รับน้อง IT, อบรม AI, จิตอาสา และวิศวกรสังคม',
-        w6Title: 'วิชาชีพเสริม: ตัดผมชาย ระดับ 1–2 (ครบ 4 ฉบับ / 300 ชั่วโมง)',
-        w6Sub: 'วิทยาลัยสารพัดช่างเพชรบูรณ์ (สำนักงานคณะกรรมการการอาชีวศึกษา) และฝึกปฏิบัติการตัด–ย้อมผม',
-        srvLabel: 'ความสามารถ', srvHeading: 'ผมช่วยทีม IT Support ทำอะไรได้บ้าง',
+        w5Sub: 'รับน้อง IT PCRU, บูธบัณฑิต #ITPCRU, อบรม AI, จิตอาสา และวิศวกรสังคม',
+        w6Title: 'วิชาชีพเสริม: ตัดผมชาย ระดับ 1–2 (300 ชั่วโมง)',
+        w6Sub: 'วิทยาลัยสารพัดช่างเพชรบูรณ์ (ครบ 4 ประกาศนียบัตร) และฝึกปฏิบัติการตัด–ย้อมผม',
+        sec02Tag: '02 — ความสามารถ', sec02Title: 'ผมช่วยทีม IT Support ทำอะไรได้บ้าง',
         s1Title: 'ระบบเครือข่ายและ IT Support',
         s1Desc: 'ดูแลระบบเครือข่ายคอมพิวเตอร์ ความมั่นคงปลอดภัยของระบบสารสนเทศ การติดตั้งและซ่อมบำรุงอุปกรณ์ รวมถึงการใช้งานเซิร์ฟเวอร์และระบบจำลอง',
         s2Title: 'พัฒนาเว็บ แอป และอัตโนมัติ',
         s2Desc: 'ออกแบบและพัฒนาเว็บแจ้งซ่อม สคริปต์ตรวจสอบสถานะอุปกรณ์ และแอปพลิเคชัน Android ที่ใช้งานง่าย เพื่อลดงานซ้ำซ้อนให้ทีมทำงานได้เร็วขึ้น',
         s3Title: 'ฐานข้อมูล รายงาน และ UX/UI',
         s3Desc: 'จัดการฐานข้อมูลทั้งแบบสัมพันธ์และ NoSQL สร้างแดชบอร์ดสรุปข้อมูลด้วย Power BI และออกแบบหน้าจอให้ผู้ใช้งานทั่วไปเข้าใจได้ง่าย',
-        aboutLabel: 'เกี่ยวกับผม', aboutHeading: 'ทำงานอย่างเป็นระบบ ใส่ใจรายละเอียด และสื่อสารกับผู้ใช้ให้เข้าใจง่าย',
+        sec03Tag: '03 — เกี่ยวกับผม',
+        aboutHeading: 'งาน IT Support ที่ดีเริ่มจากฟังผู้ใช้<br/>เข้าใจปัญหา <span class="lime">แล้วแก้ให้ตรงจุด</span>',
         aboutName: 'นายกิตติ ทองห่วง', aboutUni: 'วท.บ. เทคโนโลยีสารสนเทศ ปี 3 • มรภ.เพชรบูรณ์',
         aboutGpa: 'GPAX 2.83 • 87 หน่วยกิต (เทอม 2/2568: 3.25)',
-        aboutP1: 'ผมเชื่อว่างาน IT Support ที่ดีเริ่มจากการฟังปัญหาของผู้ใช้งานให้เข้าใจจริง แล้วค่อยวิเคราะห์หาสาเหตุอย่างเป็นขั้นตอน ทั้งด้านฮาร์ดแวร์ ซอฟต์แวร์ และระบบเครือข่าย เพื่อให้แก้ไขได้ตรงจุดและลดปัญหาซ้ำในระยะยาว',
-        aboutP2: 'นอกเวลาเรียน ผมแบ่งเวลาเข้าอบรมวิชาชีพตัดผมชายจนครบ 300 ชั่วโมง (4 ประกาศนียบัตร) และร่วมกิจกรรมจิตอาสาของหอพักนักศึกษา ซึ่งช่วยฝึกความใจเย็น ความประณีต และการทำงานร่วมกับผู้อื่น จนนำมาต่อยอดเป็นแอปจองคิว BarberQueueApp ที่ใช้งานได้จริง',
+        aboutP1: 'การทำงานของผมเริ่มจากการรับฟังผู้ใช้งานให้เข้าใจข้อจำกัดหน้างานจริง แล้วค่อยไล่ตรวจสอบต้นตอทีละขั้น ทั้งด้านฮาร์ดแวร์ ซอฟต์แวร์ และระบบเครือข่าย ก่อนลงมือแก้ไขและวางระบบป้องกันไม่ให้เกิดปัญหาซ้ำ',
+        aboutP2: 'นอกเวลาเรียน ผมจัดสรรเวลาเข้าอบรมวิชาชีพตัดผมชายจนครบ 300 ชั่วโมง (4 ประกาศนียบัตร) และร่วมกิจกรรมจิตอาสาของหอพักนักศึกษา ช่วยฝึกความใจเย็น ความละเอียดรอบคอบ และนำประสบการณ์จริงมาต่อยอดเป็นแอปจองคิว BarberQueueApp',
         sp1k: 'การศึกษา', sp1v: 'วท.บ. เทคโนโลยีสารสนเทศ ปี 3 มรภ.เพชรบูรณ์',
-        sp2k: 'วิชาเด่น (A / B+)', sp2v: 'เครือข่าย (A), InfoSec (A), สื่อดิจิทัล (A), OS & ซ่อมบำรุง (B+), คลาวด์ (B+), UX/UI (B+)',
-        sp3k: 'เครื่องมือหลัก', sp4k: 'ภาษา', sp4v: 'ไทย (ดีมาก), อังกฤษ (อ่านเอกสารเทคนิคและสื่อสารพื้นฐานได้)',
+        sp2k: 'วิชาเด่น', sp2v: 'เครือข่าย (A), InfoSec (A), สื่อดิจิทัล (A), OS & ซ่อมบำรุง (B+), คลาวด์ (B+), UX/UI (B+)',
+        sp3k: 'เครื่องมือ', sp4k: 'ภาษา', sp4v: 'ไทย (ดีมาก), อังกฤษ (อ่านเอกสารเทคนิคและสื่อสารพื้นฐานได้)',
         sp5k: 'ที่อยู่', sp5v: '37 หมู่ 3 ต.ห้วยโป่ง อ.หนองไผ่ จ.เพชรบูรณ์',
         recordBtnOpen: 'ดูบันทึกผลการเรียน 12 วิชาเด่น และประวัติกิจกรรมทั้งหมด',
         recordBtnClose: 'ซ่อนบันทึกผลการเรียนและกิจกรรม',
@@ -930,9 +929,9 @@
         c7: 'SCIT104 การจัดการ IT ในองค์กรสมัยใหม่', c8: 'SCCS201 การออกแบบ UX/UI',
         c9: 'SCIT204 เทคโนโลยีการจัดการข้อมูล', c10: 'SCCS303 การวิเคราะห์และออกแบบระบบ',
         c11: 'GESC103 เทคโนโลยีสารสนเทศเพื่อชีวิต', c12: 'SCIT206 โปรแกรมสำหรับวิเคราะห์ข้อมูล',
-        enrolledChips: '<span class="enrolled-chip">SCCS406 อินเทอร์เน็ตของทุกสรรพสิ่ง (IoT)</span><span class="enrolled-chip">SCIT205 พัฒนาแอปบนอุปกรณ์เคลื่อนที่</span><span class="enrolled-chip">SCIT304 สถาปัตยกรรมเชิงบริการ &amp; Web Services</span><span class="enrolled-chip">SCIT105 โครงงานวิจัย IT 1</span><span class="enrolled-chip">SCIT108 เตรียมฝึกประสบการณ์วิชาชีพ IT</span><span class="enrolled-chip">STAT112 สถิติและการวิจัยเบื้องต้น</span>',
-        actList: '<li><span><strong>โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT</strong> — ติดตั้งอุปกรณ์ ณ ห้องสมุด มรภ.เพชรบูรณ์</span><span class="dt">โครงการ IoT</span></li><li><span><strong>จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT (#ITPCRU)</strong></span><span class="dt num">พ.ย. 2569</span></li><li><span><strong>อบรมด้านปัญญาประดิษฐ์ (AI)</strong> — ห้องแล็บคอมพิวเตอร์ สาขา IT</span><span class="dt num">ก.ค. 2569</span></li><li><span><strong>จิตอาสา "เราทำความ ดี ด้วยหัวใจ" (หอพักนักศึกษา)</strong> — ความสามัคคีและการทำงานเป็นทีม</span><span class="dt num">ส.ค. 2568</span></li><li><span><strong>กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด</strong> — มรภ.เพชรบูรณ์</span><span class="dt num">ส.ค. 2568</span></li><li><span><strong>กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (IT PCRU)</strong></span><span class="dt num">ก.ค. 2568</span></li><li><span><strong>กิจกรรมวิศวกรสังคม ผู้สร้างนวัตกรรมเพื่อสังคม</strong> — มรภ.เพชรบูรณ์</span><span class="dt num">ส.ค. 2567</span></li>',
-        contactLabel: 'ติดต่อ', contactHeading: 'พร้อมเริ่มฝึกงานสหกิจ<br/>ติดต่อคุยกันได้เลยครับ',
+        enrolledChips: '<span class="enrolled-item">SCCS406 อินเทอร์เน็ตของทุกสรรพสิ่ง (IoT)</span><span class="enrolled-item">SCIT205 พัฒนาแอปบนอุปกรณ์เคลื่อนที่</span><span class="enrolled-item">SCIT304 สถาปัตยกรรมเชิงบริการ &amp; Web Services</span><span class="enrolled-item">SCIT105 โครงงานวิจัย IT 1</span><span class="enrolled-item">SCIT108 เตรียมฝึกประสบการณ์วิชาชีพ IT</span><span class="enrolled-item">STAT112 สถิติและการวิจัยเบื้องต้น</span>',
+        actList: '<li><span><strong>โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT</strong> — ติดตั้งอุปกรณ์ ณ ห้องสมุด มรภ.เพชรบูรณ์</span><span class="dt">โครงการ IoT</span></li><li><span><strong>จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT (#ITPCRU)</strong></span><span class="dt mono">พ.ย. 2569</span></li><li><span><strong>อบรมด้านปัญญาประดิษฐ์ (AI)</strong> — ห้องแล็บคอมพิวเตอร์ สาขา IT</span><span class="dt mono">ก.ค. 2569</span></li><li><span><strong>จิตอาสา "เราทำความ ดี ด้วยหัวใจ" (หอพักนักศึกษา)</strong> — ความสามัคคีและการทำงานเป็นทีม</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด</strong> — มรภ.เพชรบูรณ์</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (IT PCRU)</strong></span><span class="dt mono">ก.ค. 2568</span></li><li><span><strong>กิจกรรมวิศวกรสังคม ผู้สร้างนวัตกรรมเพื่อสังคม</strong> — มรภ.เพชรบูรณ์</span><span class="dt mono">ส.ค. 2567</span></li>',
+        sec04Tag: '04 — ติดต่อ', contactHeading: 'พร้อมเริ่มฝึกงานสหกิจ<br/>ติดต่อคุยกันได้เลยครับ',
         copyBtn: 'คัดลอกอีเมล', telLink: 'โทร. 092-612-9196', addrInline: '37 หมู่ 3 ต.ห้วยโป่ง อ.หนองไผ่ จ.เพชรบูรณ์',
         footerNote: 'ออกแบบด้วยความตั้งใจ • พอร์ตโฟลิโอสหกิจศึกษา IT Support', closeBtn: 'ปิด (ESC)',
         modeDark: 'โหมดมืด', modeLight: 'โหมดสว่าง', toastPrefix: 'คัดลอกแล้ว: '
@@ -940,17 +939,17 @@
       en: {
         brandName: 'Kitti Thonghuang',
         navWork: 'Work', navServices: 'Skills', navAbout: 'About', navContact: 'Contact', navCta: 'Contact Me',
-        heroTitle: 'Keeping IT systems <span class="accent-word">reliable &amp; ready</span> every day',
+        heroTitle: 'Keeping IT systems<br/><span class="lime">reliable &amp; ready</span><br/>every single day',
         heroLead: '3rd-year Information Technology student at Phetchabun Rajabhat University, seeking an IT Support Co-op Internship. I start by listening closely to users, diagnosing root causes systematically, and building practical tools to reduce repetitive work.',
-        meta1Title: 'Kitti Thonghuang', meta1Sub: 'IT Support • Year 3 Student (GPAX 2.83)',
-        meta2Title: 'Location', meta2Sub: 'Nong Phai, Phetchabun, Thailand',
-        meta3Title: 'Availability', meta3Sub: 'Open for Co-op Internship',
-        workLabel: 'Selected Work', workHeading: 'Recent Projects & Activities',
+        heroJump: 'View work',
+        meta1K: 'Co-op Applicant', meta1V: 'Kitti Thonghuang', meta1Sub: 'IT Support • Year 3 (GPAX 2.83)',
+        meta2K: 'Location / Status', meta2V: 'Nong Phai, Phetchabun', meta2Sub: 'Open for Co-op Internship',
+        sec01Tag: '01 — WORK', sec01Title: 'Recent Work',
         fAll: 'All', fProj: 'IT Projects', fCampus: 'Campus & Certs', fCraft: 'Vocational Craft',
-        bProj: 'IT Project', bCampus: 'Campus & Certs', bCraft: 'Vocational Craft',
+        filterHint: 'Click any entry to view photos & details',
+        cProj: 'IT Project', cAct: 'Campus', cCert: 'Certificate', cCraft: 'Vocational',
         w1Title: 'CCTV & IT Support Helpdesk',
         w1Sub: 'Node.js v24, SQLite WAL, Docker & Telegram Bot alerts with brownout protection',
-        svgCctvCta: 'View system details →',
         w2Title: 'BarberQueueApp (Android)',
         w2Sub: 'Android Studio, Java, SQLite, Google Maps Pin & Click-to-Dial',
         w3Title: 'Smart Tree Area Development Project (IoT)',
@@ -958,21 +957,22 @@
         w4Title: 'AI Workshop Official Certificate',
         w4Sub: 'Academic Resource & IT Center, PCRU (June 20, 2024)',
         w5Title: 'IT Department & Dormitory Volunteer Activities',
-        w5Sub: '#ITPCRU Graduation Booth, IT Orientation, AI Lab, Dormitory Volunteer & Social Engineer',
-        w6Title: 'Vocational Craft: Men’s Barbering Levels 1–2 (4 Certs / 300 Hours)',
-        w6Sub: 'Phetchabun Polytechnic College (OVEC) & Practical Hair Cutting–Coloring Workshop',
-        srvLabel: 'Capabilities', srvHeading: 'How I Can Support Your IT Team',
+        w5Sub: 'IT PCRU Orientation, #ITPCRU Graduation Booth, AI Lab, Dormitory Volunteer & Social Engineer',
+        w6Title: 'Vocational Craft: Men’s Barbering Levels 1–2 (300 Hours)',
+        w6Sub: 'Phetchabun Polytechnic College (4 Certificates) & Hair Cutting–Coloring Workshop',
+        sec02Tag: '02 — CAPABILITIES', sec02Title: 'How I Can Support Your IT Team',
         s1Title: 'Networking & IT Support',
         s1Desc: 'Computer network administration, information system security, PC maintenance and troubleshooting, plus Linux, Ubuntu Server, Docker, and VMware.',
         s2Title: 'Web, Android & Automation',
         s2Desc: 'Developing practical helpdesk dashboards, device health-monitoring scripts, and native Android apps that streamline daily team operations.',
         s3Title: 'Databases, Reporting & UX/UI',
         s3Desc: 'Managing SQL and NoSQL databases, building clear operational Power BI dashboards, and designing intuitive user interfaces in Figma.',
-        aboutLabel: 'About Me', aboutHeading: 'Structured problem solving, attention to detail, and clear user communication',
+        sec03Tag: '03 — ABOUT',
+        aboutHeading: 'Good IT support starts with listening<br/>tracing root causes <span class="lime">and solving cleanly</span>',
         aboutName: 'Kitti Thonghuang', aboutUni: 'B.Sc. Information Technology Year 3 • PCRU',
         aboutGpa: 'GPAX 2.83 • 87 Credits (Term 2/2025: 3.25)',
-        aboutP1: 'Great IT support starts with listening carefully to end users, then tracing issues methodically across hardware, software, and networking so problems stay solved.',
-        aboutP2: 'Outside university coursework, I completed 300 hours of vocational barbering training (4 certificates) and dormitory volunteer service — building patience, precision, and teamwork that directly inspired BarberQueueApp.',
+        aboutP1: 'My work starts with listening closely to end users to understand real constraints, then diagnosing issues step by step across hardware, software, and networking so problems stay fixed.',
+        aboutP2: 'Outside university classes, I completed 300 hours of men’s barbering vocational training (4 certificates) and dormitory volunteer activities — cultivating patience, precision, and teamwork that directly inspired BarberQueueApp.',
         sp1k: 'Education', sp1v: 'B.Sc. Information Technology Year 3, PCRU',
         sp2k: 'Top Courses', sp2v: 'Networking (A), InfoSec (A), Digital Media (A), OS & Maintenance (B+), Cloud (B+), UX/UI (B+)',
         sp3k: 'Core Tools', sp4k: 'Languages', sp4v: 'Thai (Native), English (Technical Docs & Basic)',
@@ -988,46 +988,93 @@
         c7: 'SCIT104 IT Management in Organizations', c8: 'SCCS201 UX/UI Design',
         c9: 'SCIT204 Data Management Technology', c10: 'SCCS303 Systems Analysis & Design',
         c11: 'GESC103 IT for Life', c12: 'SCIT206 Programming for Data Analytics',
-        enrolledChips: '<span class="enrolled-chip">SCCS406 Internet of Things (IoT)</span><span class="enrolled-chip">SCIT205 Mobile Application Development</span><span class="enrolled-chip">SCIT304 SOA &amp; Web Services</span><span class="enrolled-chip">SCIT105 IT Research Project 1</span><span class="enrolled-chip">SCIT108 IT Internship Preparation</span><span class="enrolled-chip">STAT112 Introductory Statistics &amp; Research</span>',
-        actList: '<li><span><strong>Smart Tree Area Development Project (IoT)</strong> — On-site setup at PCRU Library</span><span class="dt">IoT Project</span></li><li><span><strong>IT Graduation Booth Coordinator (#ITPCRU)</strong></span><span class="dt num">Nov 2026</span></li><li><span><strong>AI Practical Lab Workshop</strong> — IT Computer Lab, PCRU</span><span class="dt num">Jul 2026</span></li><li><span><strong>Dormitory Volunteer "We Do Good with Our Hearts"</strong> — Teamwork &amp; student unity</span><span class="dt num">Aug 2025</span></li><li><span><strong>Campus Anti-Drug Awareness Campaign</strong> — PCRU</span><span class="dt num">Aug 2025</span></li><li><span><strong>IT Department Orientation Staff (IT PCRU)</strong></span><span class="dt num">Jul 2025</span></li><li><span><strong>Social Engineer Innovation Program</strong> — PCRU</span><span class="dt num">Aug 2024</span></li>',
-        contactLabel: 'Contact', contactHeading: 'Ready for a Co&#8209;op Internship<br/>Let’s get in touch',
+        enrolledChips: '<span class="enrolled-item">SCCS406 Internet of Things (IoT)</span><span class="enrolled-item">SCIT205 Mobile Application Development</span><span class="enrolled-item">SCIT304 SOA &amp; Web Services</span><span class="enrolled-item">SCIT105 IT Research Project 1</span><span class="enrolled-item">SCIT108 IT Internship Preparation</span><span class="enrolled-item">STAT112 Introductory Statistics &amp; Research</span>',
+        actList: '<li><span><strong>Smart Tree Area Development Project (IoT)</strong> — On-site setup at PCRU Library</span><span class="dt">IoT Project</span></li><li><span><strong>IT Graduation Booth Coordinator (#ITPCRU)</strong></span><span class="dt mono">Nov 2026</span></li><li><span><strong>AI Practical Lab Workshop</strong> — IT Computer Lab, PCRU</span><span class="dt mono">Jul 2026</span></li><li><span><strong>Dormitory Volunteer "We Do Good with Our Hearts"</strong> — Teamwork &amp; student unity</span><span class="dt mono">Aug 2025</span></li><li><span><strong>Campus Anti-Drug Awareness Campaign</strong> — PCRU</span><span class="dt mono">Aug 2025</span></li><li><span><strong>IT Department Orientation Staff (IT PCRU)</strong></span><span class="dt mono">Jul 2025</span></li><li><span><strong>Social Engineer Innovation Program</strong> — PCRU</span><span class="dt mono">Aug 2024</span></li>',
+        sec04Tag: '04 — CONTACT', contactHeading: 'Ready for a Co&#8209;op<br/>Internship — Let’s talk',
         copyBtn: 'Copy email', telLink: 'Tel. 092-612-9196', addrInline: '37 Moo 3, Huai Pong, Nong Phai, Phetchabun',
         footerNote: 'Crafted with care • IT Support Co-op Portfolio', closeBtn: 'Close (ESC)',
         modeDark: 'Dark', modeLight: 'Light', toastPrefix: 'Copied: '
       }
     };
 
-    const modalData = {
+    const cctvSvg = `<div class="modal-diagram"><svg viewBox="0 0 820 260" width="100%" aria-hidden="true" style="display:block;">
+      <rect width="820" height="260" fill="#0d0d0d"/>
+      <rect x="28" y="28" width="220" height="204" rx="4" fill="#171717" stroke="#2c2c2c"/>
+      <text x="48" y="60" fill="#d4ff00" font-size="12" font-weight="700" font-family="monospace">01 / MONITOR ENGINE</text>
+      <circle cx="56" cy="96" r="5" fill="#4ade80"/><text x="72" y="101" fill="#f5f5f5" font-size="13" font-weight="700" font-family="sans-serif">CAM-01 ONLINE</text>
+      <circle cx="56" cy="128" r="5" fill="#facc15"/><text x="72" y="133" fill="#f5f5f5" font-size="13" font-weight="700" font-family="sans-serif">ZONE A BROWNOUT</text>
+      <circle cx="56" cy="160" r="5" fill="#f87171"/><text x="72" y="165" fill="#f5f5f5" font-size="13" font-weight="700" font-family="sans-serif">OUTAGE CORRELATED</text>
+      <text x="48" y="206" fill="#888" font-size="11.5" font-family="monospace">TCP Ping + Debounce Guard</text>
+      <path d="M248 130 L294 130" stroke="#d4ff00" stroke-width="2" stroke-dasharray="4 4"/>
+      <rect x="294" y="54" width="230" height="152" rx="4" fill="#171717" stroke="#d4ff00"/>
+      <text x="314" y="88" fill="#d4ff00" font-size="12" font-weight="700" font-family="monospace">02 / HELPDESK CORE</text>
+      <text x="314" y="122" fill="#ffffff" font-size="15" font-weight="700" font-family="sans-serif">Node.js v24 + SQLite WAL</text>
+      <text x="314" y="148" fill="#a3a3a3" font-size="12.5" font-family="sans-serif">Auto-Ticket • UPS Checklist</text>
+      <text x="314" y="176" fill="#a3a3a3" font-size="12" font-family="monospace">Docker Auto-Restart</text>
+      <path d="M524 130 L570 130" stroke="#d4ff00" stroke-width="2" stroke-dasharray="4 4"/>
+      <rect x="570" y="54" width="222" height="152" rx="4" fill="#d4ff00"/>
+      <text x="590" y="92" fill="#0a0a0a" font-size="12" font-weight="700" font-family="monospace">03 / FREE ALERT</text>
+      <text x="590" y="128" fill="#0a0a0a" font-size="17" font-weight="800" font-family="sans-serif">Telegram Bot</text>
+      <text x="590" y="156" fill="#1c1c1c" font-size="12.5" font-weight="600" font-family="sans-serif">Instant Outage &amp; Recovery</text>
+      <text x="590" y="182" fill="#1c1c1c" font-size="11.5" font-family="monospace">Zero SMS / API Fees</text>
+    </svg></div>`;
+
+    const barberSvg = `<div class="modal-diagram"><svg viewBox="0 0 820 260" width="100%" aria-hidden="true" style="display:block;">
+      <rect width="820" height="260" fill="#0d0d0d"/>
+      <rect x="34" y="28" width="176" height="204" rx="14" fill="#171717" stroke="#333"/>
+      <text x="52" y="58" fill="#d4ff00" font-size="11.5" font-weight="700" font-family="monospace">1. BOOKING</text>
+      <rect x="52" y="76" width="64" height="26" rx="4" fill="#252525"/><text x="64" y="93" fill="#777" font-size="11.5" font-family="monospace">10:00</text>
+      <rect x="124" y="76" width="68" height="26" rx="4" fill="#d4ff00"/><text x="135" y="93" fill="#0a0a0a" font-size="11.5" font-weight="700" font-family="monospace">11:00✓</text>
+      <text x="52" y="138" fill="#e5e5e5" font-size="12" font-family="sans-serif">Auto-lock booked slots</text>
+      <text x="52" y="160" fill="#888" font-size="11.5" font-family="monospace">SQLite Local DB</text>
+      <rect x="234" y="28" width="176" height="204" rx="14" fill="#171717" stroke="#333"/>
+      <text x="252" y="58" fill="#d4ff00" font-size="11.5" font-weight="700" font-family="monospace">2. MY QUEUE</text>
+      <text x="252" y="102" fill="#ffffff" font-size="22" font-weight="800" font-family="monospace">#A04</text>
+      <text x="252" y="134" fill="#a3a3a3" font-size="12" font-family="sans-serif">Queue Card &amp; Status</text>
+      <rect x="252" y="164" width="140" height="32" rx="4" fill="#222" stroke="#d4ff00"/><text x="272" y="185" fill="#d4ff00" font-size="12" font-weight="700" font-family="sans-serif">Open Google Maps</text>
+      <rect x="434" y="28" width="176" height="204" rx="14" fill="#171717" stroke="#333"/>
+      <text x="452" y="58" fill="#d4ff00" font-size="11.5" font-weight="700" font-family="monospace">3. ADMIN BOARD</text>
+      <text x="452" y="102" fill="#ffffff" font-size="14" font-weight="700" font-family="sans-serif">Call Next / Complete</text>
+      <rect x="452" y="128" width="140" height="34" rx="4" fill="#d4ff00"/><text x="472" y="150" fill="#0a0a0a" font-size="12" font-weight="800" font-family="sans-serif">Click-to-Dial</text>
+      <text x="452" y="192" fill="#888" font-size="11" font-family="monospace">Intent.ACTION_DIAL</text>
+      <rect x="634" y="28" width="154" height="204" rx="14" fill="#171717" stroke="#333"/>
+      <text x="650" y="58" fill="#d4ff00" font-size="11.5" font-weight="700" font-family="monospace">4. SHOP PIN</text>
+      <text x="650" y="102" fill="#ffffff" font-size="13.5" font-weight="700" font-family="sans-serif">GPS Coordinates</text>
+      <text x="650" y="132" fill="#a3a3a3" font-size="12" font-family="sans-serif">Java 17 • Android Studio</text>
+      <text x="650" y="160" fill="#888" font-size="11" font-family="monospace">Zero Maps API Cost</text>
+    </svg></div>`;
+
+    const modalCopy = {
       cctv: {
         th: {
-          title: 'ระบบแจ้งซ่อมอุปกรณ์ไอทีและเฝ้าระวังกล้องวงจรปิด (CCTV & IT Support Helpdesk)',
-          body: '<p style="margin:0 0 10px;">ระบบเว็บแดชบอร์ดภาษาไทยสำหรับทีม IT Support ออกแบบแถบเมนูซ้ายแบบพับเปิด-ปิดได้ ใช้จัดการใบแจ้งซ่อม ตรวจสอบสถานะกล้อง IP และสวิตช์เครือข่าย พร้อมส่งแจ้งเตือนอัตโนมัติผ่าน Telegram Bot ฟรี</p><ul class="modal-bullets"><li><strong>รับมือไฟตกชั่วคราว (Brownout Debounce):</strong> พักสถานะเฝ้าระวังเมื่อหลุด 1 รอบ ลดการแจ้งเตือนรัว</li><li><strong>ตรวจจับไฟดับทั้งโซน:</strong> รวมอุปกรณ์ที่ออฟไลน์พร้อมกันในโซนเดียวเป็นใบงานวิกฤต 1 ฉบับ พร้อมแนวทางเช็ก UPS และเบรกเกอร์</li><li><strong>ความเสถียรระดับใช้งานจริง:</strong> พัฒนาด้วย Node.js v24 + ฐานข้อมูล SQLite โหมด WAL ป้องกันไฟล์เสียหาย พร้อม Dockerfile และ docker-compose ตั้งค่ารีสตาร์ทอัตโนมัติ</li></ul>'
+          title: '01 — ระบบแจ้งซ่อมอุปกรณ์ไอทีและเฝ้าระวังกล้องวงจรปิด (CCTV & IT Support Helpdesk)',
+          body: cctvSvg + '<p style="margin:0 0 10px;color:var(--text-secondary);">ระบบเว็บแดชบอร์ดภาษาไทยสำหรับทีม IT Support ออกแบบแถบเมนูซ้ายแบบพับเปิด-ปิดได้ ใช้จัดการใบแจ้งซ่อม ตรวจสอบสถานะกล้อง IP และสวิตช์เครือข่าย พร้อมส่งแจ้งเตือนอัตโนมัติผ่าน Telegram Bot ฟรี</p><ul class="modal-bullets"><li><strong>รับมือไฟตกชั่วคราว (Brownout Debounce):</strong> พักสถานะเฝ้าระวังเมื่อหลุด 1 รอบ ลดการแจ้งเตือนรัว</li><li><strong>ตรวจจับไฟดับทั้งโซน:</strong> รวมอุปกรณ์ที่ออฟไลน์พร้อมกันในโซนเดียวเป็นใบงานวิกฤต 1 ฉบับ พร้อมแนวทางเช็ก UPS และเบรกเกอร์</li><li><strong>ความเสถียรระดับใช้งานจริง:</strong> พัฒนาด้วย Node.js v24 + ฐานข้อมูล SQLite โหมด WAL ป้องกันไฟล์เสียหาย พร้อม Dockerfile และ docker-compose ตั้งค่ารีสตาร์ทอัตโนมัติ</li></ul>'
         },
         en: {
-          title: 'CCTV & IT Support Helpdesk',
-          body: '<p style="margin:0 0 10px;">Thai IT operations dashboard with a collapsible left sidebar for repair ticketing, TCP health checks on IP cameras/switches, and free Telegram Bot notifications.</p><ul class="modal-bullets"><li><strong>Brownout Debounce:</strong> Flags single-cycle drops as warning state to prevent alert storms.</li><li><strong>Zone Outage Correlation:</strong> Consolidates simultaneous zone failures into a single critical incident with UPS/breaker checklist.</li><li><strong>Production Resilience:</strong> Built with Node.js v24, crash-safe SQLite WAL mode, and Docker auto-restart configuration.</li></ul>'
+          title: '01 — CCTV & IT Support Helpdesk',
+          body: cctvSvg + '<p style="margin:0 0 10px;color:var(--text-secondary);">Thai IT operations dashboard with a collapsible left sidebar for repair ticketing, TCP health checks on IP cameras/switches, and free Telegram Bot notifications.</p><ul class="modal-bullets"><li><strong>Brownout Debounce:</strong> Flags single-cycle drops as warning state to prevent alert storms.</li><li><strong>Zone Outage Correlation:</strong> Consolidates simultaneous zone failures into a single critical incident with UPS/breaker checklist.</li><li><strong>Production Resilience:</strong> Built with Node.js v24, crash-safe SQLite WAL mode, and Docker auto-restart configuration.</li></ul>'
         }
       },
       barber: {
         th: {
-          title: 'แอปพลิเคชันจองคิวร้านตัดผมพร้อมปักหมุด Google Maps (BarberQueueApp)',
-          body: '<p style="margin:0 0 10px;">แอป Android พัฒนาบน Android Studio ด้วย Java 17 และ SQLite แรงบันดาลใจตรงจากการฝึกวิชาชีพตัดผมชาย 300 ชั่วโมง เพื่อลดเวลารอคิวและช่วยให้ลูกค้าค้นหาพิกัดร้านได้ทันที</p><ul class="modal-bullets"><li><strong>4 หน้าจอครบวงจร:</strong> จองคิวพร้อม Chip ปิดเวลาที่ถูกจองอัตโนมัติ, บัตรคิวของฉัน, หน้าจัดการคิวร้าน/เรียกคิวถัดไป และหน้าแก้ไขพิกัดร้าน</li><li><strong>ปักหมุดและนำทาง Google Maps ฟรี:</strong> บันทึกพิกัด GPS ใน SQLite เปิดหมุดและนำทางผ่าน Intent โดยไม่ต้องเสียค่า API</li><li><strong>ปุ่มโทรออกด่วน (Click-to-Dial):</strong> กดโทรหาช่างเพื่อจองทันที หรือให้ร้านโทรตามลูกค้าเมื่อถึงคิว (<code>Intent.ACTION_DIAL</code>)</li></ul>'
+          title: '02 — แอปพลิเคชันจองคิวร้านตัดผมพร้อมปักหมุด Google Maps (BarberQueueApp)',
+          body: barberSvg + '<p style="margin:0 0 10px;color:var(--text-secondary);">แอป Android พัฒนาบน Android Studio ด้วย Java 17 และ SQLite แรงบันดาลใจตรงจากการฝึกวิชาชีพตัดผมชาย 300 ชั่วโมง เพื่อลดเวลารอคิวและช่วยให้ลูกค้าค้นหาพิกัดร้านได้ทันที</p><ul class="modal-bullets"><li><strong>4 หน้าจอครบวงจร:</strong> จองคิวพร้อม Chip ปิดเวลาที่ถูกจองอัตโนมัติ, บัตรคิวของฉัน, หน้าจัดการคิวร้าน/เรียกคิวถัดไป และหน้าแก้ไขพิกัดร้าน</li><li><strong>ปักหมุดและนำทาง Google Maps ฟรี:</strong> บันทึกพิกัด GPS ใน SQLite เปิดหมุดและนำทางผ่าน Intent โดยไม่ต้องเสียค่า API</li><li><strong>ปุ่มโทรออกด่วน (Click-to-Dial):</strong> กดโทรหาช่างเพื่อจองทันที หรือให้ร้านโทรตามลูกค้าเมื่อถึงคิว (<code>Intent.ACTION_DIAL</code>)</li></ul>'
         },
         en: {
-          title: 'BarberQueueApp — Android Queue Booking & Google Maps Pin',
-          body: '<p style="margin:0 0 10px;">Native Android Studio app built with Java 17 and SQLite, inspired directly by 300 hours of men’s barbering training to reduce wait times and simplify navigation.</p><ul class="modal-bullets"><li><strong>4 Structured Screens:</strong> Booking with auto-disabled booked chips, My Queue card, Admin Queue Board (Call Next), and Shop Pin Editor.</li><li><strong>Free Google Maps Integration:</strong> Stores GPS coordinates in SQLite and opens pins or turn-by-turn directions with zero API fees.</li><li><strong>Click-to-Dial Support:</strong> One-tap phone links (<code>Intent.ACTION_DIAL</code>) for direct booking calls or calling queued customers.</li></ul>'
+          title: '02 — BarberQueueApp (Android Queue Booking & Google Maps Pin)',
+          body: barberSvg + '<p style="margin:0 0 10px;color:var(--text-secondary);">Native Android Studio app built with Java 17 and SQLite, inspired directly by 300 hours of men’s barbering training to reduce wait times and simplify navigation.</p><ul class="modal-bullets"><li><strong>4 Structured Screens:</strong> Booking with auto-disabled booked chips, My Queue card, Admin Queue Board (Call Next), and Shop Pin Editor.</li><li><strong>Free Google Maps Integration:</strong> Stores GPS coordinates in SQLite and opens pins or turn-by-turn directions with zero API fees.</li><li><strong>Click-to-Dial Support:</strong> One-tap phone links (<code>Intent.ACTION_DIAL</code>) for direct booking calls or calling queued customers.</li></ul>'
         }
       }
     };
 
     let currentLang = 'th';
-    let currentTheme = 'light';
+    let currentTheme = 'dark';
     let lastOpener = null;
 
     function updateControls() {
       const isDark = currentTheme === 'dark';
-      document.getElementById('icon-moon').style.display = isDark ? 'none' : 'block';
       document.getElementById('icon-sun').style.display = isDark ? 'block' : 'none';
+      document.getElementById('icon-moon').style.display = isDark ? 'none' : 'block';
       document.getElementById('mode-label').textContent = isDark ? i18n[currentLang].modeLight : i18n[currentLang].modeDark;
       document.getElementById('lang-toggle').textContent = currentLang === 'th' ? 'EN' : 'TH';
       const drawerOpen = document.getElementById('record-drawer').classList.contains('open');
@@ -1038,7 +1085,7 @@
       currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', currentTheme);
       updateControls();
-      try { localStorage.setItem('kitti_portfolio_theme', currentTheme); } catch (e) {}
+      try { localStorage.setItem('kitti_portfolio_dark_v2_theme', currentTheme); } catch (e) {}
     }
 
     function toggleLang() {
@@ -1057,10 +1104,10 @@
     }
 
     function filterWork(cat, btn) {
-      document.querySelectorAll('.filter-pill').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      document.querySelectorAll('.work-card').forEach(card => {
-        const match = cat === 'all' || card.getAttribute('data-cat') === cat;
-        card.classList.toggle('hidden-card', !match);
+      document.querySelectorAll('.filter-tab').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      document.querySelectorAll('.work-row').forEach(row => {
+        const match = cat === 'all' || row.getAttribute('data-cat') === cat;
+        row.classList.toggle('hidden-row', !match);
       });
     }
 
@@ -1073,11 +1120,6 @@
       updateControls();
     }
 
-    function getImgSrc(sel) {
-      const el = document.querySelector(sel);
-      return el ? el.src : '';
-    }
-
     function openModal(id, opener) {
       lastOpener = opener || document.activeElement;
       const dict = i18n[currentLang];
@@ -1085,33 +1127,29 @@
       const bodyEl = document.getElementById('modal-body');
 
       if (id === 'cctv' || id === 'barber') {
-        titleEl.textContent = modalData[id][currentLang].title;
-        bodyEl.innerHTML = modalData[id][currentLang].body;
+        titleEl.textContent = modalCopy[id][currentLang].title;
+        bodyEl.innerHTML = modalCopy[id][currentLang].body;
       } else if (id === 'iot') {
-        titleEl.textContent = dict.w3Title;
-        bodyEl.innerHTML = `<div class="modal-img-grid single"><figure class="modal-fig"><img src="${getImgSrc('[onclick*="iot"] img')}" alt="" /><figcaption>${dict.w3Sub}</figcaption></figure></div>`;
+        titleEl.textContent = '03 — ' + dict.w3Title;
+        bodyEl.innerHTML = `<div class="modal-img-grid single"><figure class="modal-fig"><img src="${document.getElementById('img-iot').src}" alt="" /><figcaption>${dict.w3Sub}</figcaption></figure></div>`;
       } else if (id === 'cert_ai') {
-        titleEl.textContent = dict.w4Title;
-        bodyEl.innerHTML = `<div class="modal-img-grid single"><figure class="modal-fig"><img src="${getImgSrc('[onclick*="cert_ai"] img')}" alt="" /><figcaption>${dict.w4Sub}</figcaption></figure></div>`;
+        titleEl.textContent = '04 — ' + dict.w4Title;
+        bodyEl.innerHTML = `<div class="modal-img-grid single"><figure class="modal-fig"><img src="${document.getElementById('img-cert-ai').src}" alt="" /><figcaption>${dict.w4Sub}</figcaption></figure></div>`;
       } else if (id === 'campus_all') {
-        titleEl.textContent = dict.w5Title;
-        const orientSrc = getImgSrc('[onclick*="campus_all"] img');
-        const gradSrc = document.getElementById('img-grad').src;
-        const socialSrc = document.getElementById('img-social').src;
-        const iotSrc = getImgSrc('[onclick*="iot"] img');
+        titleEl.textContent = '05 — ' + dict.w5Title;
         bodyEl.innerHTML = `<div class="modal-img-grid">
-          <figure class="modal-fig"><img src="${orientSrc}" alt="" /><figcaption>${currentLang==='th'?'กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ — ก.ค. 2568':'IT Department Orientation — Jul 2025'}</figcaption></figure>
-          <figure class="modal-fig"><img src="${iotSrc}" alt="" /><figcaption>${currentLang==='th'?'โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT — ห้องสมุด มรภ.เพชรบูรณ์':'Smart Tree IoT Project — PCRU Library'}</figcaption></figure>
-          <figure class="modal-fig"><img src="${gradSrc}" alt="" /><figcaption>${currentLang==='th'?'จัดเตรียมบูธงานบัณฑิตสาขา IT (#ITPCRU) — พ.ย. 2569':'IT Graduation Booth (#ITPCRU) — Nov 2026'}</figcaption></figure>
-          <figure class="modal-fig"><img src="${socialSrc}" alt="" /><figcaption>${currentLang==='th'?'กิจกรรมวิศวกรสังคม ผู้สร้างนวัตกรรมเพื่อสังคม — ส.ค. 2567':'Social Engineer Innovation Program — Aug 2024'}</figcaption></figure>
-        </div><p style="margin:0;font-size:14px;color:var(--text-secondary);">${currentLang==='th'?'รวมถึงการอบรมด้าน AI ในห้องปฏิบัติการคอมพิวเตอร์ (ก.ค. 2569), กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด (ส.ค. 2568) และกิจกรรมจิตอาสา "เราทำความ ดี ด้วยหัวใจ" ของหอพักนักศึกษา (ส.ค. 2568)':'Also includes AI Lab Workshop (Jul 2026), Campus Anti-Drug Campaign (Aug 2025), and Dormitory Volunteer "We Do Good with Our Hearts" (Aug 2025).'}</p>`;
+          <figure class="modal-fig"><img src="${document.getElementById('img-orient').src}" alt="" /><figcaption>${currentLang==='th'?'กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ — ก.ค. 2568':'IT Department Orientation — Jul 2025'}</figcaption></figure>
+          <figure class="modal-fig"><img src="${document.getElementById('img-iot').src}" alt="" /><figcaption>${currentLang==='th'?'โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT — ห้องสมุด มรภ.เพชรบูรณ์':'Smart Tree IoT Project — PCRU Library'}</figcaption></figure>
+          <figure class="modal-fig"><img src="${document.getElementById('img-grad').src}" alt="" /><figcaption>${currentLang==='th'?'จัดเตรียมบูธงานบัณฑิตสาขา IT (#ITPCRU) — พ.ย. 2569':'IT Graduation Booth (#ITPCRU) — Nov 2026'}</figcaption></figure>
+          <figure class="modal-fig"><img src="${document.getElementById('img-social').src}" alt="" /><figcaption>${currentLang==='th'?'กิจกรรมวิศวกรสังคม ผู้สร้างนวัตกรรมเพื่อสังคม — ส.ค. 2567':'Social Engineer Innovation Program — Aug 2024'}</figcaption></figure>
+        </div><p style="margin:0;font-size:13.5px;color:var(--text-secondary);">${currentLang==='th'?'รวมถึงการอบรมด้าน AI ในห้องปฏิบัติการคอมพิวเตอร์ (ก.ค. 2569), กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด (ส.ค. 2568) และกิจกรรมจิตอาสา "เราทำความ ดี ด้วยหัวใจ" ของหอพักนักศึกษา (ส.ค. 2568)':'Also includes AI Lab Workshop (Jul 2026), Campus Anti-Drug Campaign (Aug 2025), and Dormitory Volunteer "We Do Good with Our Hearts" (Aug 2025).'}</p>`;
       } else if (id === 'craft') {
-        titleEl.textContent = dict.w6Title;
-        const imgs = [...document.querySelectorAll('.craft-strip img')].map(i => i.src);
+        titleEl.textContent = '06 — ' + dict.w6Title;
+        const ids = ['img-b1', 'img-b2', 'img-b3', 'img-b4'];
         const caps = currentLang === 'th'
           ? ['ระดับ 1 (75 ชม.) • 19 มิ.ย. 2569 เลขที่ 17', 'ระดับ 2 (75 ชม.) • 24 ก.ค. 2569 เลขที่ 21', 'ระดับ 1 (75 ชม.) • 28 ส.ค. 2569 เลขที่ 24', 'ระดับ 2 (75 ชม.) • 2 ต.ค. 2569 เลขที่ 20']
           : ['Level 1 (75 hrs) • Jun 19, 2026 No. 17', 'Level 2 (75 hrs) • Jul 24, 2026 No. 21', 'Level 1 (75 hrs) • Aug 28, 2026 No. 24', 'Level 2 (75 hrs) • Oct 2, 2026 No. 20'];
-        bodyEl.innerHTML = `<div class="modal-img-grid">${imgs.map((s, idx) => `<figure class="modal-fig"><img src="${s}" alt="" /><figcaption>${caps[idx]}</figcaption></figure>`).join('')}</div><p style="margin:0;font-size:14px;color:var(--text-secondary);">${dict.w6Sub}</p>`;
+        bodyEl.innerHTML = `<div class="modal-img-grid">${ids.map((elId, idx) => `<figure class="modal-fig"><img src="${document.getElementById(elId).src}" alt="" /><figcaption>${caps[idx]}</figcaption></figure>`).join('')}</div><p style="margin:0;font-size:13.5px;color:var(--text-secondary);">${dict.w6Sub}</p>`;
       }
 
       const dlg = document.getElementById('detail-modal');
@@ -1160,7 +1198,7 @@
     }
 
     try {
-      const saved = localStorage.getItem('kitti_portfolio_theme');
+      const saved = localStorage.getItem('kitti_portfolio_dark_v2_theme');
       if (saved === 'dark' || saved === 'light') {
         currentTheme = saved;
         document.documentElement.setAttribute('data-theme', currentTheme);
