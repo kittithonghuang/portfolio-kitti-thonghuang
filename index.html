@@ -733,14 +733,15 @@
     }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 
-    /* ========= ARCHITECTURAL DETAIL & PHOTO MODAL ========= */
+    /* ========= ARCHITECTURAL DETAIL & PHOTO MODAL (EDITORIAL READABILITY) ========= */
     dialog.modal {
-      width: min(880px, calc(100vw - 32px));
-      max-height: calc(100vh - 40px);
-      padding: 0; border: 1px solid var(--border-strong); border-radius: 4px;
+      width: min(860px, calc(100vw - 32px));
+      max-height: calc(100vh - 36px);
+      padding: 0; border: 1px solid var(--border-strong); border-radius: 10px;
       background: var(--surface); color: var(--text);
       box-shadow: 0 28px 72px rgba(0, 0, 0, 0.55); overflow: hidden;
     }
+    html[data-theme="light"] dialog.modal { border-radius: 14px; border-color: #d6d3ca; }
     dialog.modal.modal-cv {
       width: min(860px, calc(100vw - 24px));
       max-height: calc(100vh - 20px);
@@ -777,50 +778,97 @@
     }
     dialog.modal::backdrop { background: var(--modal-backdrop); backdrop-filter: blur(5px); }
     .modal-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 16px 22px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      padding: 15px 24px; border-bottom: 1px solid var(--border);
+      background: var(--surface);
     }
-    .modal-title { font-size: 16px; font-weight: 700; }
+    .modal-title { font-size: 13.5px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; }
     .modal-close {
-      min-height: 34px; padding: 0 14px; border-radius: 2px;
+      min-height: 34px; padding: 0 14px; border-radius: 4px;
       background: transparent; border: 1px solid var(--border-strong); color: var(--text);
-      font-size: 12.5px; font-weight: 600;
+      font-size: 12.5px; font-weight: 600; flex-shrink: 0;
     }
     .modal-close:hover { border-color: var(--lime-text); color: var(--lime-text); }
-    .modal-body { padding: 22px; overflow-y: auto; max-height: calc(100vh - 112px); }
+    .modal-body { padding: 26px 28px 30px; overflow-y: auto; max-height: calc(100vh - 102px); }
+
+    /* Editorial Popup Content Hierarchy */
+    .m-header { margin-bottom: 18px; }
+    .m-h2 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 2.5vw, 25px);
+      line-height: 1.32; font-weight: 800; color: var(--text);
+      text-wrap: balance;
+    }
+    .m-org {
+      display: inline-flex; align-items: flex-start; gap: 8px;
+      font-size: 14.5px; font-weight: 600; color: var(--lime-text); line-height: 1.5;
+    }
+    .m-org svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 3px; }
+
+    .m-outcome {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 18px; border-radius: 8px; margin-bottom: 20px;
+      background: rgba(212, 255, 0, 0.07);
+      border: 1px solid rgba(212, 255, 0, 0.28);
+    }
+    html[data-theme="light"] .m-outcome {
+      background: #eef2ff; border-color: #c7d2fe;
+    }
+    .m-outcome svg { width: 18px; height: 18px; color: var(--lime-text); flex-shrink: 0; margin-top: 2px; }
+    .m-outcome-k { font-size: 12px; font-weight: 700; color: var(--lime-text); margin-bottom: 3px; letter-spacing: 0.02em; }
+    .m-outcome-v { font-size: 15.5px; font-weight: 800; color: var(--text); line-height: 1.4; }
+
+    .m-specs {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px;
+      padding: 16px 0; margin-bottom: 20px;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .m-spec-item { display: flex; align-items: flex-start; gap: 10px; }
+    .m-spec-item.full { grid-column: span 2; }
+    .m-spec-item svg { width: 16px; height: 16px; color: var(--lime-text); flex-shrink: 0; margin-top: 3px; }
+    .m-spec-k { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 2px; }
+    .m-spec-v { font-size: 14.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
+
+    .m-section-label {
+      font-size: 12.5px; font-weight: 700; color: var(--text-muted);
+      letter-spacing: 0.04em; margin: 0 0 8px;
+    }
+    .m-prose {
+      margin: 0 0 18px; font-size: 15px; line-height: 1.85; color: var(--text-secondary);
+    }
 
     .modal-diagram {
-      margin-bottom: 18px; border: 1px solid var(--border); border-radius: 2px; overflow: hidden;
+      margin-bottom: 20px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
       background: #0d0d0d;
     }
     .modal-img-grid {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px; margin-bottom: 16px; align-items: start;
+      gap: 14px; margin-bottom: 22px; align-items: start;
     }
     .modal-img-grid.single { grid-template-columns: 1fr; }
     .modal-fig {
       margin: 0; background: var(--bg); border: 1px solid var(--border);
-      border-radius: 2px; overflow: hidden;
+      border-radius: 8px; overflow: hidden;
     }
     .modal-fig img {
-      width: 100%; height: 240px; object-fit: contain; display: block;
+      width: 100%; height: 245px; object-fit: contain; display: block;
       background: var(--bg); padding: 8px;
     }
-    .modal-img-grid.single .modal-fig img { height: auto; max-height: 460px; padding: 10px; }
+    .modal-img-grid.single .modal-fig img { height: auto; max-height: 430px; padding: 10px; }
     .modal-fig figcaption {
-      padding: 9px 12px; font-size: 12.5px; font-weight: 600;
+      padding: 10px 14px; font-size: 13px; font-weight: 600; line-height: 1.45;
       color: var(--text-secondary); border-top: 1px solid var(--border); background: var(--surface);
     }
-    .modal-bullets { margin: 12px 0 0; padding-left: 20px; font-size: 14px; color: var(--text-secondary); }
-    .modal-bullets li { margin-bottom: 7px; }
-    .modal-bullets strong { color: var(--text); }
-    .modal-meta-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
-      margin: 14px 0; padding: 12px 14px; border-radius: 4px;
-      background: var(--bg); border: 1px solid var(--border); font-size: 13px;
+    .modal-bullets {
+      list-style: none; padding: 0; margin: 10px 0 0;
+      display: flex; flex-direction: column; gap: 10px;
     }
-    .modal-meta-k { color: var(--text-muted); font-size: 11.5px; font-weight: 600; margin-bottom: 2px; }
-    .modal-meta-v { color: var(--text); font-weight: 700; }
+    .modal-bullets li {
+      padding: 12px 15px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--border);
+      font-size: 14.5px; line-height: 1.72; color: var(--text-secondary);
+    }
+    .modal-bullets strong { color: var(--text); display: block; margin-bottom: 2px; font-size: 14.5px; }
 
     .toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 95;
@@ -846,8 +894,9 @@
       html[data-theme="light"] .work-row { padding: 18px 14px; }
       .row-cat, .row-year, html[data-theme="light"] .row-cat { display: none; }
       .cap-row { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
-      .about-grid, .record-drawer-grid, .course-grid, .modal-img-grid, .contact-text-grid, .act-gallery-grid, .modal-meta-grid { grid-template-columns: 1fr; gap: 16px; }
-      .contact-card.full, .act-card.featured { grid-column: span 1; }
+      .about-grid, .record-drawer-grid, .course-grid, .modal-img-grid, .contact-text-grid, .act-gallery-grid, .m-specs { grid-template-columns: 1fr; gap: 16px; }
+      .contact-card.full, .act-card.featured, .m-spec-item.full { grid-column: span 1; }
+      .modal-body { padding: 18px 18px 24px; }
       .act-card.featured .act-visual { aspect-ratio: 16 / 10; }
       section.block { padding: 56px 0; scroll-margin-top: 124px; }
       .contact-section { padding: 64px 0 56px; scroll-margin-top: 124px; }
@@ -1095,15 +1144,16 @@
           </button>
 
           <button type="button" class="act-card" onclick="openModal('iot', this)">
-            <div class="act-visual">
-              <img id="img-iot" src="assets/act_iot_project.jpg" alt="ติดตั้งอุปกรณ์โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT ณ ห้องสมุด มรภ.เพชรบูรณ์" class="cover-img" style="object-position:center 30%;" />
+            <div class="act-visual collage-2" style="grid-template-columns: 1fr 1fr;">
+              <div class="c-pane"><img id="img-iot-team" src="assets/act_iot_team.jpg" alt="ทีมนักศึกษาลงพื้นที่ติดตั้งระบบ Smart Office IoT ณ อบต.ดงมูลเหล็ก" style="object-position:center 45%;" /></div>
+              <div class="c-pane"><img id="img-iot" src="assets/act_iot_project.jpg" alt="ลงมือติดตั้งอุปกรณ์ระบบ Smart Office IoT หน้างานจริง" style="object-position:center 30%;" /></div>
             </div>
             <div class="act-card-foot">
               <div>
-                <div class="act-card-title" data-i18n="w3Title">โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT</div>
-                <div class="act-card-sub" data-i18n="w3Sub">ลงมือติดตั้งอุปกรณ์และเดินระบบหน้างาน ณ ห้องสมุด มรภ.เพชรบูรณ์</div>
+                <div class="act-card-title" data-i18n="w3Title">โครงการพัฒนาพื้นที่ต้นแบบระบบ IoT (Smart Office)</div>
+                <div class="act-card-sub" data-i18n="w3Sub">ควบคุมไฟฟ้าและเครื่องปรับอากาศผ่านอินเทอร์เน็ต ณ อบต.ดงมูลเหล็ก • 11–12 มิ.ย. 2568</div>
               </div>
-              <span class="act-card-tag" data-i18n="cAct">กิจกรรม</span>
+              <span class="act-card-tag" data-i18n="cIotTag">ติดตั้ง Smart Office จริง</span>
             </div>
           </button>
 
@@ -1269,13 +1319,13 @@
             <div>
               <h3 class="drawer-subhead" data-i18n="recActHead">ประวัติกิจกรรมและการอบรม (พ.ศ. 2567–2569)</h3>
               <ul class="act-timeline" data-i18n-html="actList">
-                <li><span><strong>โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT</strong> — ติดตั้งอุปกรณ์ ณ ห้องสมุด มรภ.เพชรบูรณ์</span><span class="dt">โครงการ IoT</span></li>
                 <li><span><strong>จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT (#ITPCRU)</strong></span><span class="dt mono">พ.ย. 2569</span></li>
                 <li><span><strong>โครงการอบรมเชิงปฏิบัติการ "Smart Communication &amp; AI" (อบต.ดงมูลเหล็ก)</strong> — นักศึกษาผู้ช่วยวิทยากร • ผู้เข้าอบรม 55 คน</span><span class="dt mono">13 ก.ค. 2569</span></li>
                 <li><span><strong>อบรมด้านปัญญาประดิษฐ์ (AI)</strong> — ห้องแล็บคอมพิวเตอร์ สาขา IT</span><span class="dt mono">ก.ค. 2569</span></li>
                 <li><span><strong>จิตอาสา "เราทำความ ดี ด้วยหัวใจ" (หอพักนักศึกษา)</strong> — ความสามัคคีและการทำงานเป็นทีม</span><span class="dt mono">ส.ค. 2568</span></li>
                 <li><span><strong>กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด</strong> — มรภ.เพชรบูรณ์</span><span class="dt mono">ส.ค. 2568</span></li>
                 <li><span><strong>กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (IT PCRU)</strong></span><span class="dt mono">ก.ค. 2568</span></li>
+                <li><span><strong>โครงการพัฒนาพื้นที่ต้นแบบระบบ IoT (Smart Office)</strong> — ติดตั้งระบบควบคุมไฟฟ้า–แอร์ ณ อบต.ดงมูลเหล็ก</span><span class="dt mono">11–12 มิ.ย. 2568</span></li>
               </ul>
             </div>
           </div>
@@ -1370,13 +1420,13 @@
         cProj: 'โปรเจกต์ IT', cAct: 'กิจกรรม', cCert: 'วุฒิบัตร', cCraft: 'วิชาชีพเสริม', statusDev: 'กำลังพัฒนา',
         wAiCommTitle: 'โครงการอบรมเชิงปฏิบัติการ "Smart Communication & AI สำหรับบุคลากรและผู้นำชุมชน"',
         wAiCommSub: 'นักศึกษาผู้ช่วยวิทยากร (MOU มรภ.เพชรบูรณ์ × อบต.ดงมูลเหล็ก) • ผู้เข้าอบรม 55 คน • 13 ก.ค. 2569',
-        cCommTag: 'ผู้ช่วยวิทยากร · 55 คน',
+        cCommTag: 'ผู้ช่วยวิทยากร · 55 คน', cIotTag: 'ติดตั้ง Smart Office จริง',
         w1Title: 'ระบบแจ้งซ่อมอุปกรณ์ไอทีและเฝ้าระวังกล้องวงจรปิด',
         w1Sub: 'Node.js v24, SQLite WAL, Docker และแจ้งเตือน Telegram Bot รับมือไฟตก–ไฟดับ',
         w2Title: 'แอปจองคิวร้านตัดผม (BarberQueueApp)',
         w2Sub: 'Android Studio, Java, SQLite, ปักหมุด Google Maps และปุ่มโทรด่วน',
-        w3Title: 'โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT',
-        w3Sub: 'ลงมือติดตั้งอุปกรณ์และเดินระบบหน้างาน ณ ห้องสมุด มรภ.เพชรบูรณ์',
+        w3Title: 'โครงการพัฒนาพื้นที่ต้นแบบระบบ IoT (Smart Office)',
+        w3Sub: 'ควบคุมไฟฟ้าและเครื่องปรับอากาศผ่านอินเทอร์เน็ต ณ อบต.ดงมูลเหล็ก • 11–12 มิ.ย. 2568',
         w4Title: 'วุฒิบัตรอบรมเชิงปฏิบัติการ AI',
         w4Sub: 'สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มรภ.เพชรบูรณ์ (20 มิ.ย. 2567)',
         w5Title: 'กิจกรรมสาขา IT และจิตอาสาหอพักนักศึกษา',
@@ -1412,7 +1462,7 @@
         c9: 'SCIT204 เทคโนโลยีการจัดการข้อมูล', c10: 'SCCS303 การวิเคราะห์และออกแบบระบบ',
         c11: 'GESC103 เทคโนโลยีสารสนเทศเพื่อชีวิต', c12: 'SCIT206 โปรแกรมสำหรับวิเคราะห์ข้อมูล',
         enrolledChips: '<span class="enrolled-item">SCCS406 อินเทอร์เน็ตของทุกสรรพสิ่ง (IoT)</span><span class="enrolled-item">SCIT205 พัฒนาแอปบนอุปกรณ์เคลื่อนที่</span><span class="enrolled-item">SCIT304 สถาปัตยกรรมเชิงบริการ &amp; Web Services</span><span class="enrolled-item">SCIT105 โครงงานวิจัย IT 1</span><span class="enrolled-item">SCIT108 เตรียมฝึกประสบการณ์วิชาชีพ IT</span><span class="enrolled-item">STAT112 สถิติและการวิจัยเบื้องต้น</span>',
-        actList: '<li><span><strong>โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT</strong> — ติดตั้งอุปกรณ์ ณ ห้องสมุด มรภ.เพชรบูรณ์</span><span class="dt">โครงการ IoT</span></li><li><span><strong>จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT (#ITPCRU)</strong></span><span class="dt mono">พ.ย. 2569</span></li><li><span><strong>โครงการอบรมเชิงปฏิบัติการ "Smart Communication &amp; AI" (อบต.ดงมูลเหล็ก)</strong> — นักศึกษาผู้ช่วยวิทยากร • ผู้เข้าอบรม 55 คน</span><span class="dt mono">13 ก.ค. 2569</span></li><li><span><strong>อบรมด้านปัญญาประดิษฐ์ (AI)</strong> — ห้องแล็บคอมพิวเตอร์ สาขา IT</span><span class="dt mono">ก.ค. 2569</span></li><li><span><strong>จิตอาสา "เราทำความ ดี ด้วยหัวใจ" (หอพักนักศึกษา)</strong> — ความสามัคคีและการทำงานเป็นทีม</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด</strong> — มรภ.เพชรบูรณ์</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (IT PCRU)</strong></span><span class="dt mono">ก.ค. 2568</span></li>',
+        actList: '<li><span><strong>จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT (#ITPCRU)</strong></span><span class="dt mono">พ.ย. 2569</span></li><li><span><strong>โครงการอบรมเชิงปฏิบัติการ "Smart Communication &amp; AI" (อบต.ดงมูลเหล็ก)</strong> — นักศึกษาผู้ช่วยวิทยากร • ผู้เข้าอบรม 55 คน</span><span class="dt mono">13 ก.ค. 2569</span></li><li><span><strong>อบรมด้านปัญญาประดิษฐ์ (AI)</strong> — ห้องแล็บคอมพิวเตอร์ สาขา IT</span><span class="dt mono">ก.ค. 2569</span></li><li><span><strong>จิตอาสา "เราทำความ ดี ด้วยหัวใจ" (หอพักนักศึกษา)</strong> — ความสามัคคีและการทำงานเป็นทีม</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด</strong> — มรภ.เพชรบูรณ์</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (IT PCRU)</strong></span><span class="dt mono">ก.ค. 2568</span></li><li><span><strong>โครงการพัฒนาพื้นที่ต้นแบบระบบ IoT (Smart Office)</strong> — ติดตั้งระบบควบคุมไฟฟ้า–แอร์ ณ อบต.ดงมูลเหล็ก</span><span class="dt mono">11–12 มิ.ย. 2568</span></li>',
         sec04Tag: '05 — ติดต่อ', contactHeading: 'พร้อมเริ่มฝึกงานสหกิจ<br/>ติดต่อคุยกันได้เลยครับ',
         copyBtn: 'คัดลอกอีเมล', copyAllBtn: 'คัดลอกข้อมูลติดต่อทั้งหมด', copyShort: 'คัดลอก',
         ctPhoneK: 'เบอร์โทรศัพท์', ctUniMailK: 'อีเมลมหาวิทยาลัย', ctAddrK: 'ที่อยู่',
@@ -1441,13 +1491,13 @@
         cProj: 'IT Project', cAct: 'Activity', cCert: 'Certificate', cCraft: 'Vocational', statusDev: 'In Development',
         wAiCommTitle: 'Workshop: "Smart Communication & AI for Local Staff & Community Leaders"',
         wAiCommSub: 'Student Teaching Assistant (PCRU × Dong Mun Lek SAO MOU) • 55 Participants • Jul 13, 2026',
-        cCommTag: 'TA · 55 Attendees',
+        cCommTag: 'TA · 55 Attendees', cIotTag: 'Smart Office Pilot',
         w1Title: 'CCTV & IT Support Helpdesk',
         w1Sub: 'Node.js v24, SQLite WAL, Docker & Telegram Bot alerts with brownout protection',
         w2Title: 'BarberQueueApp (Android)',
         w2Sub: 'Android Studio, Java, SQLite, Google Maps Pin & Click-to-Dial',
-        w3Title: 'Smart Tree Area Development Project (IoT)',
-        w3Sub: 'On-site hardware installation at Phetchabun Rajabhat University Library',
+        w3Title: 'Smart Office IoT Pilot Project (Lighting & AC Control)',
+        w3Sub: 'On-site Internet-connected IoT deployment at Dong Mun Lek SAO • Jun 11–12, 2025',
         w4Title: 'AI Workshop Official Certificate',
         w4Sub: 'Academic Resource & IT Center, PCRU (June 20, 2024)',
         w5Title: 'IT Department & Dormitory Volunteer Activities',
@@ -1483,7 +1533,7 @@
         c9: 'SCIT204 Data Management Technology', c10: 'SCCS303 Systems Analysis & Design',
         c11: 'GESC103 IT for Life', c12: 'SCIT206 Programming for Data Analytics',
         enrolledChips: '<span class="enrolled-item">SCCS406 Internet of Things (IoT)</span><span class="enrolled-item">SCIT205 Mobile Application Development</span><span class="enrolled-item">SCIT304 SOA &amp; Web Services</span><span class="enrolled-item">SCIT105 IT Research Project 1</span><span class="enrolled-item">SCIT108 IT Internship Preparation</span><span class="enrolled-item">STAT112 Introductory Statistics &amp; Research</span>',
-        actList: '<li><span><strong>Smart Tree Area Development Project (IoT)</strong> — On-site setup at PCRU Library</span><span class="dt">IoT Project</span></li><li><span><strong>IT Graduation Booth Coordinator (#ITPCRU)</strong></span><span class="dt mono">Nov 2026</span></li><li><span><strong>"Smart Communication &amp; AI" Community Workshop (Dong Mun Lek SAO)</strong> — Student Teaching Assistant • 55 participants</span><span class="dt mono">Jul 13, 2026</span></li><li><span><strong>AI Practical Lab Workshop</strong> — IT Computer Lab, PCRU</span><span class="dt mono">Jul 2026</span></li><li><span><strong>Dormitory Volunteer "We Do Good with Our Hearts"</strong> — Teamwork &amp; student unity</span><span class="dt mono">Aug 2025</span></li><li><span><strong>Campus Anti-Drug Awareness Campaign</strong> — PCRU</span><span class="dt mono">Aug 2025</span></li><li><span><strong>IT Department Orientation Staff (IT PCRU)</strong></span><span class="dt mono">Jul 2025</span></li>',
+        actList: '<li><span><strong>IT Graduation Booth Coordinator (#ITPCRU)</strong></span><span class="dt mono">Nov 2026</span></li><li><span><strong>"Smart Communication &amp; AI" Community Workshop (Dong Mun Lek SAO)</strong> — Student Teaching Assistant • 55 participants</span><span class="dt mono">Jul 13, 2026</span></li><li><span><strong>AI Practical Lab Workshop</strong> — IT Computer Lab, PCRU</span><span class="dt mono">Jul 2026</span></li><li><span><strong>Dormitory Volunteer "We Do Good with Our Hearts"</strong> — Teamwork &amp; student unity</span><span class="dt mono">Aug 2025</span></li><li><span><strong>Campus Anti-Drug Awareness Campaign</strong> — PCRU</span><span class="dt mono">Aug 2025</span></li><li><span><strong>IT Department Orientation Staff (IT PCRU)</strong></span><span class="dt mono">Jul 2025</span></li><li><span><strong>Smart Office IoT Pilot Project (Dong Mun Lek SAO)</strong> — On-site lighting &amp; AC IoT installation</span><span class="dt mono">Jun 11–12, 2025</span></li>',
         sec04Tag: '05 — CONTACT', contactHeading: 'Ready for a Co&#8209;op<br/>Internship — Let’s talk',
         copyBtn: 'Copy email', copyAllBtn: 'Copy all contacts', copyShort: 'Copy',
         ctPhoneK: 'Phone', ctUniMailK: 'University Email', ctAddrK: 'Address',
@@ -1622,47 +1672,165 @@
       updateControls();
     }
 
+    const mIcons = {
+      org: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9h.01M9 13h.01M9 17h.01"/></svg>',
+      spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3z"/></svg>',
+      role: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+      date: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+      loc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>'
+    };
+
+    function renderEditorialModal({ media = '', heading, org, statusHtml = '', outcomeLabel, outcome, specs = [], detailLabel, prose = '', bulletsHtml = '' }) {
+      const specsHtml = specs.length ? `<div class="m-specs">${specs.map(s => `<div class="m-spec-item${s.full ? ' full' : ''}">${mIcons[s.icon] || ''}<div><div class="m-spec-k">${s.k}</div><div class="m-spec-v">${s.v}</div></div></div>`).join('')}</div>` : '';
+      return `${media}
+        <div class="m-header">
+          ${statusHtml}
+          <h3 class="m-h2 display">${heading}</h3>
+          ${org ? `<div class="m-org">${mIcons.org}<span>${org}</span></div>` : ''}
+        </div>
+        ${outcome ? `<div class="m-outcome">${mIcons.spark}<div><div class="m-outcome-k">${outcomeLabel}</div><div class="m-outcome-v">${outcome}</div></div></div>` : ''}
+        ${specsHtml}
+        ${detailLabel ? `<div class="m-section-label">${detailLabel}</div>` : ''}
+        ${prose ? `<p class="m-prose">${prose}</p>` : ''}
+        ${bulletsHtml}`;
+    }
+
     function openModal(id, opener) {
       lastOpener = opener || document.activeElement;
       const dict = i18n[currentLang];
+      const isTh = currentLang === 'th';
       const titleEl = document.getElementById('modal-title');
       const bodyEl = document.getElementById('modal-body');
 
-      if (id === 'cctv' || id === 'barber') {
-        titleEl.textContent = modalCopy[id][currentLang].title;
-        bodyEl.innerHTML = modalCopy[id][currentLang].body;
+      if (id === 'cctv') {
+        titleEl.textContent = isTh ? '01 — รายละเอียดโปรเจกต์ IT' : '01 — IT Project Details';
+        bodyEl.innerHTML = renderEditorialModal({
+          media: cctvSvg,
+          statusHtml: `<div style="margin-bottom:10px;"><span class="dev-status-badge" style="margin-top:0;"><span class="dev-status-dot"></span>${isTh ? 'สถานะ: กำลังพัฒนา (In Development)' : 'Status: In Development'}</span></div>`,
+          heading: isTh ? 'ระบบแจ้งซ่อมอุปกรณ์ไอทีและเฝ้าระวังกล้องวงจรปิด (CCTV & IT Support Helpdesk)' : 'CCTV & IT Support Helpdesk',
+          org: 'Node.js v24 · SQLite WAL · Docker · Telegram Bot',
+          outcomeLabel: isTh ? 'เป้าหมายหลักของระบบ' : 'Core Objective',
+          outcome: isTh ? 'ลดแจ้งเตือนรัวตอนไฟตก และรวมเหตุไฟดับทั้งโซนเป็นใบแจ้งซ่อมวิกฤต 1 ฉบับอัตโนมัติ' : 'Eliminates brownout alert storms & correlates zone-wide outages into 1 incident ticket',
+          specs: [
+            { icon: 'role', k: isTh ? 'บทบาท' : 'Role', v: isTh ? 'ออกแบบสถาปัตยกรรมและพัฒนา Full-Stack' : 'System Design & Full-Stack Development' },
+            { icon: 'date', k: isTh ? 'สถานะ / ปี' : 'Status / Year', v: isTh ? 'กำลังพัฒนา • 2569' : 'In Development • 2026' }
+          ],
+          detailLabel: isTh ? 'รายละเอียดฟีเจอร์สำคัญ' : 'Key Technical Features',
+          prose: isTh
+            ? 'เว็บแดชบอร์ดภาษาไทยสำหรับทีม IT Support ใช้รับใบแจ้งซ่อม ติดตามสถานะกล้อง IP และสวิตช์เครือข่าย พร้อมส่งแจ้งเตือนผ่าน Telegram Bot ฟรีโดยไม่เสียค่าบริการรายเดือน'
+            : 'Thai IT operations dashboard for repair ticketing, real-time TCP health checks on IP cameras/switches, and zero-cost Telegram Bot alert notifications.',
+          bulletsHtml: isTh
+            ? '<ul class="modal-bullets"><li><strong>รับมือไฟตกชั่วคราว (Brownout Debounce)</strong>พักสถานะเป็นเฝ้าระวังเมื่อหลุด 1 รอบ เพื่อลดการแจ้งเตือนซ้ำซ้อนจากไฟกระชาก</li><li><strong>ตรวจจับไฟดับทั้งโซน (Zone Outage Correlation)</strong>รวมอุปกรณ์ที่ออฟไลน์พร้อมกันในโซนเดียวเป็นใบงานวิกฤต 1 ฉบับ พร้อมแนวทางเช็ก UPS และเบรกเกอร์</li><li><strong>ความเสถียรระดับใช้งานจริง</strong>ใช้ฐานข้อมูล SQLite โหมด WAL ป้องกันไฟล์เสียหาย พร้อม Dockerfile และ docker-compose ตั้งค่ารีสตาร์ทอัตโนมัติ</li></ul>'
+            : '<ul class="modal-bullets"><li><strong>Brownout Debounce Guard</strong>Flags single-cycle drops as warning state to prevent false alert storms during power fluctuations.</li><li><strong>Zone Outage Correlation</strong>Consolidates simultaneous zone failures into one critical incident with an automated UPS/breaker checklist.</li><li><strong>Production Resilience</strong>Crash-safe SQLite WAL database paired with Docker auto-restart configuration.</li></ul>'
+        });
+      } else if (id === 'barber') {
+        titleEl.textContent = isTh ? '02 — รายละเอียดโปรเจกต์ Android' : '02 — Android Project Details';
+        bodyEl.innerHTML = renderEditorialModal({
+          media: barberSvg,
+          statusHtml: `<div style="margin-bottom:10px;"><span class="dev-status-badge" style="margin-top:0;"><span class="dev-status-dot"></span>${isTh ? 'สถานะ: กำลังพัฒนา (In Development)' : 'Status: In Development'}</span></div>`,
+          heading: isTh ? 'แอปจองคิวร้านตัดผมพร้อมปักหมุด Google Maps (BarberQueueApp)' : 'BarberQueueApp — Android Queue Booking & Google Maps Pin',
+          org: 'Android Studio · Java 17 · SQLite · Google Maps Intent',
+          outcomeLabel: isTh ? 'แรงบันดาลใจและเป้าหมาย' : 'Inspiration & Goal',
+          outcome: isTh ? 'ต่อยอดจากประสบการณ์ฝึกตัดผมชาย 300 ชม. เพื่อลดเวลารอคิวและนำทางเข้าร้านได้ทันที' : 'Inspired directly by 300 hours of barbering training to eliminate wait times & simplify shop navigation',
+          specs: [
+            { icon: 'role', k: isTh ? 'บทบาท' : 'Role', v: isTh ? 'ออกแบบ UX/UI และพัฒนาแอป Android' : 'UX/UI Design & Native Android Development' },
+            { icon: 'date', k: isTh ? 'สถานะ / ปี' : 'Status / Year', v: isTh ? 'กำลังพัฒนา • 2569' : 'In Development • 2026' }
+          ],
+          detailLabel: isTh ? 'รายละเอียดฟีเจอร์สำคัญ' : 'Key App Features',
+          prose: isTh
+            ? 'แอปพลิเคชัน Android พัฒนาด้วย Java 17 และฐานข้อมูล SQLite ออกแบบให้ใช้งานง่ายทั้งฝั่งลูกค้าและเจ้าของร้าน โดยไม่ต้องเสียค่า API รายเดือน'
+            : 'Native Android Studio application built with Java 17 and local SQLite storage, engineered for simplicity on both customer and barber-shop workflows with zero API fees.',
+          bulletsHtml: isTh
+            ? '<ul class="modal-bullets"><li><strong>ครบ 4 หน้าจอใช้งานจริง</strong>หน้าจองคิวพร้อมปิดเวลาที่ถูกจองอัตโนมัติ, บัตรคิวของฉัน, หน้าจัดการคิวสำหรับร้าน (เรียกคิวถัดไป) และหน้าแก้ไขพิกัดร้าน</li><li><strong>ปักหมุดและนำทาง Google Maps ฟรี</strong>บันทึกพิกัด GPS ลง SQLite เปิดหมุดและนำทางผ่าน Google Maps Intent ได้ทันที</li><li><strong>ปุ่มโทรด่วน (Click-to-Dial)</strong>กดโทรหาช่างเพื่อจองทันที หรือให้ร้านโทรตามลูกค้าเมื่อถึงคิว (<code>Intent.ACTION_DIAL</code>)</li></ul>'
+            : '<ul class="modal-bullets"><li><strong>4 Complete Screens</strong>Booking with auto-locked booked slots, My Queue card, Admin Queue Board (Call Next), and Shop Pin Editor.</li><li><strong>Free Google Maps Pin & Navigation</strong>Saves GPS coordinates in SQLite and launches pins/directions via native Android Intent with zero API billing.</li><li><strong>One-Tap Click-to-Dial</strong>Instant phone actions (<code>Intent.ACTION_DIAL</code>) for direct bookings or calling queued customers.</li></ul>'
+        });
       } else if (id === 'ai_community') {
-        titleEl.textContent = dict.wAiCommTitle;
-        const isTh = currentLang === 'th';
-        bodyEl.innerHTML = `<div class="modal-img-grid single"><figure class="modal-fig"><img src="${document.getElementById('img-ai-comm').src}" alt="" /><figcaption>${isTh ? 'ภาพรวมโครงการอบรมเชิงปฏิบัติการ "Smart Communication & AI" ณ อบต.ดงมูลเหล็ก (13 ก.ค. 2569)' : '"Smart Communication & AI" Community Workshop at Dong Mun Lek SAO (Jul 13, 2026)'}</figcaption></figure></div>
-          <div class="modal-meta-grid">
-            <div><div class="modal-meta-k">${isTh ? 'บทบาท' : 'Role'}</div><div class="modal-meta-v">${isTh ? 'นักศึกษาผู้ช่วยวิทยากร / สนับสนุนกิจกรรม' : 'Student Teaching Assistant / Event Support'}</div></div>
-            <div><div class="modal-meta-k">${isTh ? 'ช่วงเวลา' : 'Date'}</div><div class="modal-meta-v">${isTh ? '13 กรกฎาคม 2569' : 'July 13, 2026'}</div></div>
-            <div><div class="modal-meta-k">${isTh ? 'สถานที่' : 'Location'}</div><div class="modal-meta-v">${isTh ? 'อบต.ดงมูลเหล็ก อ.เมืองเพชรบูรณ์ จ.เพชรบูรณ์' : 'Dong Mun Lek SAO, Mueang Phetchabun'}</div></div>
-            <div><div class="modal-meta-k">${isTh ? 'ผลลัพธ์ / ความสำเร็จ' : 'Outcome'}</div><div class="modal-meta-v">${isTh ? 'ร่วมบริการวิชาการชุมชน • ผู้เข้าอบรม 55 คน' : 'Community Academic Service • 55 Participants'}</div></div>
-          </div>
-          <p style="margin:0;font-size:14px;color:var(--text-secondary);line-height:1.72;">${isTh
-            ? 'ร่วมปฏิบัติหน้าที่ในทีมนักศึกษาสนับสนุนคณาจารย์วิทยากร โครงการอบรมเชิงปฏิบัติการ เรื่อง “Smart Communication & AI : บุคลิกภาพดี สื่อสารเด่น นำเสนอเป็น ด้วย AI สำหรับบุคลากรและผู้นำชุมชน” ซึ่งเป็นความร่วมมือภายใต้บันทึกข้อตกลง (MOU) ระหว่างมหาวิทยาลัยราชภัฏเพชรบูรณ์และองค์การบริหารส่วนตำบลดงมูลเหล็ก โดยมีผู้เข้าร่วมจำนวน 55 คน ประกอบด้วยผู้นำชุมชน ผู้ใหญ่บ้าน สมาชิกสภา อบต. และบุคลากรท้องถิ่น เพื่อยกระดับทักษะดิจิทัลและการประยุกต์ใช้ AI ในการทำงานและการให้บริการประชาชน'
-            : 'Served on the student support team assisting university instructors during the "Smart Communication & AI" hands-on workshop under the MOU collaboration between Phetchabun Rajabhat University and Dong Mun Lek Subdistrict Administrative Organization (SAO). Supported 55 participants — including village headmen, council members, community leaders, and local staff — in building practical digital communication and AI skills for public service.'}</p>`;
+        titleEl.textContent = isTh ? 'รายละเอียดกิจกรรมบริการวิชาการ' : 'Community Academic Service Details';
+        bodyEl.innerHTML = renderEditorialModal({
+          media: `<div class="modal-img-grid single"><figure class="modal-fig"><img src="${document.getElementById('img-ai-comm').src}" alt="" /><figcaption>${isTh ? 'ภาพรวมโครงการอบรมเชิงปฏิบัติการ "Smart Communication & AI" ณ อบต.ดงมูลเหล็ก' : '"Smart Communication & AI" Workshop at Dong Mun Lek SAO'}</figcaption></figure></div>`,
+          heading: isTh ? 'โครงการอบรมเชิงปฏิบัติการ "Smart Communication & AI สำหรับบุคลากรและผู้นำชุมชน"' : 'Workshop: "Smart Communication & AI for Local Staff & Community Leaders"',
+          org: isTh ? 'มหาวิทยาลัยราชภัฏเพชรบูรณ์ ร่วมกับ องค์การบริหารส่วนตำบลดงมูลเหล็ก (MOU)' : 'Phetchabun Rajabhat University × Dong Mun Lek SAO (MOU)',
+          outcomeLabel: isTh ? 'ผลลัพธ์ / ความสำเร็จ' : 'Outcome / Achievement',
+          outcome: isTh ? 'ร่วมบริการวิชาการชุมชน • ผู้เข้าอบรม 55 คน' : 'Community Academic Service • 55 Participants',
+          specs: [
+            { icon: 'role', k: isTh ? 'บทบาท' : 'Role', v: isTh ? 'นักศึกษาผู้ช่วยวิทยากร / สนับสนุนกิจกรรม' : 'Student Teaching Assistant / Event Support' },
+            { icon: 'date', k: isTh ? 'ช่วงเวลา' : 'Date', v: isTh ? '13 กรกฎาคม 2569' : 'July 13, 2026' },
+            { icon: 'loc', full: true, k: isTh ? 'สถานที่' : 'Location', v: isTh ? 'องค์การบริหารส่วนตำบลดงมูลเหล็ก อ.เมืองเพชรบูรณ์ จ.เพชรบูรณ์' : 'Dong Mun Lek SAO, Mueang Phetchabun, Phetchabun' }
+          ],
+          detailLabel: isTh ? 'รายละเอียดโครงการ' : 'Project Details',
+          prose: isTh
+            ? 'ร่วมปฏิบัติหน้าที่ในทีมนักศึกษาสนับสนุนคณาจารย์วิทยากร โครงการอบรมเชิงปฏิบัติการ เรื่อง “Smart Communication & AI : บุคลิกภาพดี สื่อสารเด่น นำเสนอเป็น ด้วย AI สำหรับบุคลากรและผู้นำชุมชน” ซึ่งเป็นความร่วมมือภายใต้บันทึกข้อตกลง (MOU) ระหว่างมหาวิทยาลัยราชภัฏเพชรบูรณ์และ อบต.ดงมูลเหล็ก โดยมีผู้เข้าร่วมจำนวน 55 คน ประกอบด้วยผู้นำชุมชน ผู้ใหญ่บ้าน สมาชิกสภา อบต. และบุคลากรท้องถิ่น เพื่อยกระดับทักษะดิจิทัลและการประยุกต์ใช้ AI ในการทำงานและการให้บริการประชาชน'
+            : 'Served on the student support team assisting university instructors during the "Smart Communication & AI" hands-on workshop under the MOU collaboration between Phetchabun Rajabhat University and Dong Mun Lek Subdistrict Administrative Organization (SAO). Supported 55 participants — including village headmen, council members, community leaders, and local staff — in applying digital communication and AI tools to public service.'
+        });
       } else if (id === 'iot') {
-        titleEl.textContent = '03 — ' + dict.w3Title;
-        bodyEl.innerHTML = `<div class="modal-img-grid single"><figure class="modal-fig"><img src="${document.getElementById('img-iot').src}" alt="" /><figcaption>${dict.w3Sub}</figcaption></figure></div>`;
+        titleEl.textContent = isTh ? 'รายละเอียดโครงการลงพื้นที่ติดตั้งระบบ IoT' : 'On-Site IoT Pilot Project Details';
+        bodyEl.innerHTML = renderEditorialModal({
+          media: `<div class="modal-img-grid">
+            <figure class="modal-fig"><img src="${document.getElementById('img-iot-team').src}" alt="" /><figcaption>${isTh ? 'ทีมนักศึกษาและเจ้าหน้าที่ลงพื้นที่ ณ อบต.ดงมูลเหล็ก' : 'Student & IT staff deployment team at Dong Mun Lek SAO'}</figcaption></figure>
+            <figure class="modal-fig"><img src="${document.getElementById('img-iot').src}" alt="" /><figcaption>${isTh ? 'ลงมือติดตั้งอุปกรณ์ระบบ Smart Office IoT หน้างานจริง' : 'Hands-on Smart Office IoT hardware installation'}</figcaption></figure>
+          </div>`,
+          heading: isTh ? 'โครงการพัฒนาพื้นที่ต้นแบบระบบ IoT เพื่อควบคุมไฟฟ้าและเครื่องปรับอากาศ (Smart Office)' : 'Smart Office IoT Pilot Project — Lighting & Air-Conditioning Control',
+          org: isTh ? 'สำนักวิทยบริการฯ และคณะวิทยาศาสตร์และเทคโนโลยี มรภ.เพชรบูรณ์ ร่วมกับ อบต.ดงมูลเหล็ก' : 'Academic Resource & IT Center and Faculty of Science & Technology (PCRU) × Dong Mun Lek SAO',
+          outcomeLabel: isTh ? 'ผลลัพธ์ / ความสำเร็จ' : 'Outcome / Achievement',
+          outcome: isTh ? 'ติดตั้งระบบต้นแบบ Smart Office IoT ใช้งานได้จริง' : 'Live Smart Office IoT Pilot System Deployed',
+          specs: [
+            { icon: 'role', k: isTh ? 'บทบาท' : 'Role', v: isTh ? 'ทีมนักศึกษาลงพื้นที่ติดตั้งระบบ IoT' : 'On-site IoT Installation Student Team' },
+            { icon: 'date', k: isTh ? 'ช่วงเวลา' : 'Date', v: isTh ? '11–12 มิถุนายน 2568' : 'June 11–12, 2025' },
+            { icon: 'loc', full: true, k: isTh ? 'สถานที่' : 'Location', v: isTh ? 'องค์การบริหารส่วนตำบลดงมูลเหล็ก อ.เมืองเพชรบูรณ์ จ.เพชรบูรณ์' : 'Dong Mun Lek SAO, Mueang Phetchabun, Phetchabun' }
+          ],
+          detailLabel: isTh ? 'รายละเอียดโครงการ' : 'Project Details',
+          prose: isTh
+            ? 'ลงพื้นที่ดำเนินโครงการพัฒนาพื้นที่ต้นแบบระบบ Internet of Things (IoT) เพื่อควบคุมการใช้ไฟฟ้าและเครื่องปรับอากาศ ณ องค์การบริหารส่วนตำบลดงมูลเหล็ก ร่วมกับบุคลากรงานบริการคอมพิวเตอร์ สำนักวิทยบริการและเทคโนโลยีสารสนเทศ และนักศึกษาคณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏเพชรบูรณ์ โดยติดตั้งระบบที่สามารถควบคุมการเปิด–ปิดไฟฟ้าและเครื่องปรับอากาศผ่านเครือข่ายอินเทอร์เน็ต เพื่อเพิ่มประสิทธิภาพการจัดการพลังงาน ลดค่าใช้จ่ายด้านไฟฟ้าในหน่วยงานภาครัฐ และฝึกปฏิบัติจริงจากสถานการณ์หน้างาน'
+            : 'Joined Computer Services staff from the Academic Resource & IT Center and Faculty of Science & Technology students (PCRU) to deploy an Internet of Things (IoT) pilot system at Dong Mun Lek SAO. Installed Internet-controlled lighting and air-conditioning switches to improve energy efficiency, lower public-sector electricity costs, and gain real-world on-site technical experience.'
+        });
       } else if (id === 'cert_ai') {
-        titleEl.textContent = '04 — ' + dict.w4Title;
-        bodyEl.innerHTML = `<div class="modal-img-grid single"><figure class="modal-fig"><img src="${document.getElementById('img-cert-ai').src}" alt="" /><figcaption>${dict.w4Sub}</figcaption></figure></div>`;
+        titleEl.textContent = isTh ? 'วุฒิบัตรการอบรมเชิงปฏิบัติการ' : 'Official Training Certificate';
+        bodyEl.innerHTML = renderEditorialModal({
+          media: `<div class="modal-img-grid single"><figure class="modal-fig"><img src="${document.getElementById('img-cert-ai').src}" alt="" /><figcaption>${dict.w4Sub}</figcaption></figure></div>`,
+          heading: isTh ? 'วุฒิบัตรอบรมเชิงปฏิบัติการ "การใช้ปัญญาประดิษฐ์ AI เป็นผู้ช่วยเขียนบทความวิชาการอย่างสร้างสรรค์"' : 'Official Certificate: AI Workshop for Creative Academic Writing',
+          org: isTh ? 'สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏเพชรบูรณ์' : 'Academic Resource & IT Center, Phetchabun Rajabhat University',
+          specs: [
+            { icon: 'role', k: isTh ? 'ประเภท' : 'Type', v: isTh ? 'ผู้ผ่านการอบรมเชิงปฏิบัติการ' : 'Workshop Participant (Certified)' },
+            { icon: 'date', k: isTh ? 'วันที่ออกวุฒิบัตร' : 'Date Issued', v: isTh ? '20 มิถุนายน 2567' : 'June 20, 2024' }
+          ]
+        });
       } else if (id === 'campus_all') {
-        titleEl.textContent = dict.w5Title;
-        bodyEl.innerHTML = `<div class="modal-img-grid">
-          <figure class="modal-fig"><img src="${document.getElementById('img-orient').src}" alt="" /><figcaption>${currentLang==='th'?'กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ — ก.ค. 2568':'IT Department Orientation — Jul 2025'}</figcaption></figure>
-          <figure class="modal-fig"><img src="${document.getElementById('img-grad').src}" alt="" /><figcaption>${currentLang==='th'?'จัดเตรียมบูธงานบัณฑิตสาขา IT (#ITPCRU) — พ.ย. 2569':'IT Graduation Booth (#ITPCRU) — Nov 2026'}</figcaption></figure>
-        </div><p style="margin:0;font-size:13.5px;color:var(--text-secondary);">${currentLang==='th'?'รวมถึงการอบรมด้าน AI ในห้องปฏิบัติการคอมพิวเตอร์ (ก.ค. 2569), กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด (ส.ค. 2568) และกิจกรรมจิตอาสา "เราทำความ ดี ด้วยหัวใจ" ของหอพักนักศึกษา (ส.ค. 2568)':'Also includes AI Lab Workshop (Jul 2026), Campus Anti-Drug Campaign (Aug 2025), and Dormitory Volunteer "We Do Good with Our Hearts" (Aug 2025).'}</p>`;
+        titleEl.textContent = isTh ? 'กิจกรรมสาขาและจิตอาสา' : 'Campus & Volunteer Activities';
+        bodyEl.innerHTML = renderEditorialModal({
+          media: `<div class="modal-img-grid">
+            <figure class="modal-fig"><img src="${document.getElementById('img-orient').src}" alt="" /><figcaption>${isTh ? 'กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ — ก.ค. 2568' : 'IT Department Orientation — Jul 2025'}</figcaption></figure>
+            <figure class="modal-fig"><img src="${document.getElementById('img-grad').src}" alt="" /><figcaption>${isTh ? 'จัดเตรียมบูธงานบัณฑิตสาขา IT (#ITPCRU) — พ.ย. 2569' : 'IT Graduation Booth (#ITPCRU) — Nov 2026'}</figcaption></figure>
+          </div>`,
+          heading: dict.w5Title,
+          org: isTh ? 'สาขาวิชาเทคโนโลยีสารสนเทศ และหอพักนักศึกษา มหาวิทยาลัยราชภัฏเพชรบูรณ์' : 'IT Department & Student Dormitory, Phetchabun Rajabhat University',
+          outcomeLabel: isTh ? 'ทักษะที่ได้จากการร่วมกิจกรรม' : 'Teamwork & Leadership Impact',
+          outcome: isTh ? 'การทำงานเป็นทีม ความสามัคคีในหอพัก และการประสานงานจัดกิจกรรมจริง' : 'Cross-team coordination, dormitory unity, and hands-on campus event execution',
+          detailLabel: isTh ? 'กิจกรรมที่เข้าร่วมทั้งหมด' : 'Included Activities',
+          prose: isTh
+            ? 'ร่วมจัดและดูแลกิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (ก.ค. 2568), จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT #ITPCRU (พ.ย. 2569), อบรมด้าน AI ในห้องปฏิบัติการคอมพิวเตอร์ (ก.ค. 2569), กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด (ส.ค. 2568) และกิจกรรมจิตอาสา "เราทำความ ดี ด้วยหัวใจ" ของหอพักนักศึกษา (ส.ค. 2568)'
+            : 'Participated in IT Department Orientation (Jul 2025), #ITPCRU Graduation Booth setup (Nov 2026), AI Computer Lab Workshop (Jul 2026), Campus Anti-Drug Campaign (Aug 2025), and Dormitory Volunteer "We Do Good with Our Hearts" (Aug 2025).'
+        });
       } else if (id === 'craft') {
-        titleEl.textContent = '06 — ' + dict.w6Title;
+        titleEl.textContent = isTh ? 'ประกาศนียบัตรวิชาชีพเสริม (300 ชม.)' : 'Vocational Training Certificates (300 Hours)';
         const ids = ['img-b1', 'img-b2', 'img-b3', 'img-b4'];
-        const caps = currentLang === 'th'
+        const caps = isTh
           ? ['ระดับ 1 (75 ชม.) • 19 มิ.ย. 2569 เลขที่ 17', 'ระดับ 2 (75 ชม.) • 24 ก.ค. 2569 เลขที่ 21', 'ระดับ 1 (75 ชม.) • 28 ส.ค. 2569 เลขที่ 24', 'ระดับ 2 (75 ชม.) • 2 ต.ค. 2569 เลขที่ 20']
           : ['Level 1 (75 hrs) • Jun 19, 2026 No. 17', 'Level 2 (75 hrs) • Jul 24, 2026 No. 21', 'Level 1 (75 hrs) • Aug 28, 2026 No. 24', 'Level 2 (75 hrs) • Oct 2, 2026 No. 20'];
-        bodyEl.innerHTML = `<div class="modal-img-grid">${ids.map((elId, idx) => `<figure class="modal-fig"><img src="${document.getElementById(elId).src}" alt="" /><figcaption>${caps[idx]}</figcaption></figure>`).join('')}</div><p style="margin:0;font-size:13.5px;color:var(--text-secondary);">${dict.w6Sub}</p>`;
+        bodyEl.innerHTML = renderEditorialModal({
+          media: `<div class="modal-img-grid">${ids.map((elId, idx) => `<figure class="modal-fig"><img src="${document.getElementById(elId).src}" alt="" /><figcaption>${caps[idx]}</figcaption></figure>`).join('')}</div>`,
+          heading: isTh ? 'หลักสูตรวิชาชีพระยะสั้น: ตัดผมชาย ระดับ 1–2 (ครบ 4 ประกาศนียบัตร)' : 'Vocational Short Courses: Men’s Barbering Levels 1–2 (4 Certificates)',
+          org: isTh ? 'วิทยาลัยสารพัดช่างเพชรบูรณ์ (สำนักงานคณะกรรมการการอาชีวศึกษา)' : 'Phetchabun Polytechnic College (Office of the Vocational Education Commission)',
+          outcomeLabel: isTh ? 'ผลลัพธ์ / ความสำเร็จ' : 'Outcome / Achievement',
+          outcome: isTh ? 'สำเร็จการฝึกอบรมครบ 4 รอบ รวม 300 ชั่วโมง พร้อมต่อยอดเป็นแอป BarberQueueApp' : 'Completed 4 certified rounds totaling 300 hours — directly inspiring BarberQueueApp',
+          specs: [
+            { icon: 'role', k: isTh ? 'ชั่วโมงฝึกปฏิบัติ' : 'Training Hours', v: isTh ? '300 ชั่วโมง (4 รอบ × 75 ชม.)' : '300 Hours (4 × 75 hrs)' },
+            { icon: 'date', k: isTh ? 'ช่วงเวลา' : 'Period', v: isTh ? 'มิ.ย. – ต.ค. 2569' : 'Jun – Oct 2026' }
+          ],
+          detailLabel: isTh ? 'ความเชื่อมโยงกับงาน IT Support' : 'Connection to IT Support',
+          prose: isTh
+            ? 'จัดสรรเวลานอกตารางเรียน ป.ตรี เพื่อฝึกฝนทักษะงานบริการและความละเอียดรอบคอบครบทั้งการตัดผมชายระดับ 1–2 และการฝึกปฏิบัติตัด–ย้อมผม (ส.ค. 2569) จากปัญหาคิวหน้าร้านที่พบจริงจึงนำมาพัฒนาต่อยอดเป็นแอปพลิเคชัน Android จองคิว BarberQueueApp'
+            : 'Balanced vocational service training outside university classes across Men’s Barbering Levels 1–2 and hair cutting–coloring practice (Aug 2026), cultivating patience, precision, and customer care — and turning real shop queueing pain points into the BarberQueueApp Android project.'
+        });
       }
 
       const dlg = document.getElementById('detail-modal');
