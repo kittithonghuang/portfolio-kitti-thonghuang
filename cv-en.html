@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Kitti Thonghuang | IT Support</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-family: 'Segoe UI', 'IBM Plex Sans', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .toolbar {
+      max-width: 794px;
+      margin: 0 auto 14px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .toolbar a, .toolbar button {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .toolbar button.primary {
+      background: #1b365d;
+      color: #ffffff;
+      border-color: #1b365d;
+    }
+    .cv-sheet {
+      width: 100%;
+      max-width: 794px;
+      min-height: 1122px;
+      margin: 0 auto;
+      background: #ffffff;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.14);
+      overflow: hidden;
+    }
+    .cv-header {
+      background: #1b365d;
+      color: #ffffff;
+      padding: 22px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .photo-box {
+      width: 96px;
+      height: 114px;
+      border-radius: 6px;
+      border: 2px solid rgba(255,255,255,0.9);
+      background: #e2e8f0;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .cv-header h1 { margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: 0.02em; }
+    .cv-header .subname { font-size: 13px; opacity: 0.82; margin-top: 2px; }
+    .cv-header .role-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.32);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .cv-header .lead { margin: 8px 0 0; font-size: 12px; line-height: 1.55; opacity: 0.92; }
+    .cv-body { display: grid; grid-template-columns: 33% 67%; }
+    .sidebar { background: #f8fafc; border-right: 1px solid #cbd5e1; padding: 20px 18px; }
+    .main { padding: 20px 24px; }
+    section { margin-bottom: 18px; }
+    section:last-child { margin-bottom: 0; }
+    h2 {
+      margin: 0 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid #1b365d;
+      color: #1b365d;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .contact-list { list-style: none; padding: 0; margin: 0; font-size: 12px; }
+    .contact-list li { margin-bottom: 6px; display: flex; gap: 6px; word-break: break-word; }
+    .contact-list strong { min-width: 58px; color: #0f172a; }
+    .skill-group { margin-bottom: 12px; }
+    .skill-group-title { font-size: 12px; font-weight: 700; color: #1e293b; margin-bottom: 5px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      background: #eef2f6;
+      color: #1b365d;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 2px 7.5px;
+      font-size: 11.5px;
+    }
+    .bullet-list { margin: 4px 0 0; padding-left: 16px; font-size: 12px; line-height: 1.55; color: #334155; }
+    .bullet-list li { margin-bottom: 3px; }
+    .entry { padding-left: 11px; border-left: 2px solid #1b365d; margin-bottom: 12px; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .entry-title { font-size: 12.8px; font-weight: 700; color: #0f172a; margin: 0; }
+    .entry-date { font-size: 11px; color: #475569; font-weight: 600; }
+    .entry-sub { font-size: 12px; color: #475569; margin: 2px 0 0; }
+    .course-box {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 5px;
+    }
+    .course-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 11.8px; color: #334155; }
+    .act-list { list-style: none; padding: 0; margin: 0; font-size: 12px; line-height: 1.55; color: #334155; }
+    .act-list li { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; }
+    .act-date { font-size: 11px; color: #64748b; white-space: nowrap; }
+    @page { size: A4; margin: 0; }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .toolbar { display: none !important; }
+      .cv-sheet { max-width: 210mm; width: 210mm; min-height: 297mm; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>English CV (1-Page A4)</strong> — Kitti Thonghuang</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="index.html">← Back to Portfolio</a>
+      <a href="cv-th.html">ดูฉบับภาษาไทย (TH)</a>
+      <button type="button" class="primary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <article class="cv-sheet">
+    <header class="cv-header">
+      <div class="photo-box"><img src="profile_suit_web.jpg" alt="Kitti Thonghuang Profile Photo" /></div>
+      <div>
+        <h1>KITTI THONGHUANG</h1>
+        <div class="subname">นายกิตติ ทองห่วง</div>
+        <div class="role-pill">Target Role: IT Support / Technical Support Specialist</div>
+        <p class="lead">3rd-year Information Technology student at Phetchabun Rajabhat University (GPAX 2.83) with strong grades in Computer Network Management (A), Information System Security (A), and Computer OS &amp; Maintenance (B+). Hands-on builder of IT Helpdesk and Android applications.</p>
+      </div>
+    </header>
+
+    <div class="cv-body">
+      <aside class="sidebar">
+        <section>
+          <h2>CONTACT</h2>
+          <ul class="contact-list">
+            <li><strong>Phone:</strong> <span>092-612-9196</span></li>
+            <li><strong>Email:</strong> <span>09669700ft@gmail.com</span></li>
+            <li><strong>GitHub:</strong> <span>github.com/09669700ft-sys</span></li>
+            <li><strong>Location:</strong> <span>Nong Phai, Phetchabun, Thailand</span></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>TECHNICAL SKILLS</h2>
+          <div class="skill-group">
+            <div class="skill-group-title">IT Support, OS &amp; Infrastructure</div>
+            <div class="tags">
+              <span class="tag">Linux</span><span class="tag">Ubuntu Server</span><span class="tag">Docker</span>
+              <span class="tag">VMware</span><span class="tag">Networking</span><span class="tag">PC Maintenance</span><span class="tag">InfoSec</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-title">Programming, Web &amp; Automation</div>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">Node.js</span><span class="tag">JavaScript</span>
+              <span class="tag">Java</span><span class="tag">PHP</span><span class="tag">C</span>
+              <span class="tag">HTML / CSS</span><span class="tag">Google Apps Script</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-title">Databases, Mobile &amp; Tools</div>
+            <div class="tags">
+              <span class="tag">SQL / MySQL</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span>
+              <span class="tag">MongoDB</span><span class="tag">Android Studio</span><span class="tag">Power BI</span>
+              <span class="tag">UX/UI &amp; Figma</span><span class="tag">MS Office</span>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>CORE STRENGTHS</h2>
+          <ul class="bullet-list">
+            <li>Systematic hardware, network, and software troubleshooting</li>
+            <li>Service-minded user support with clear communication</li>
+            <li>Collaborative teamwork and fast learner of new IT systems</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>LANGUAGES</h2>
+          <ul class="bullet-list">
+            <li><strong>Thai:</strong> Native</li>
+            <li><strong>English:</strong> Technical documentation &amp; basic communication</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section>
+          <h2>EDUCATION</h2>
+          <div class="entry-head">
+            <h3 class="entry-title">Phetchabun Rajabhat University</h3>
+            <span class="entry-date" style="color:#1b365d;">2024 – Present</span>
+          </div>
+          <div class="entry-sub" style="color:#1e293b;font-weight:600;">B.Sc. in Information Technology, Faculty of Science and Technology | Year 3 (87 Credits) | GPAX 2.83</div>
+          <div class="course-box">
+            <div style="font-size:12px;font-weight:700;color:#1b365d;margin-bottom:4px;">Key IT Support Coursework</div>
+            <div class="course-grid">
+              <div>• Computer Network Management <strong style="color:#1b365d;">(A)</strong></div>
+              <div>• Information System Security <strong style="color:#1b365d;">(A)</strong></div>
+              <div>• Computer OS &amp; Maintenance <strong style="color:#1b365d;">(B+)</strong></div>
+              <div>• Data Comm. / Cloud Computing <strong style="color:#1b365d;">(B+)</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>IT PROJECTS</h2>
+          <div class="entry">
+            <div class="entry-head">
+              <h3 class="entry-title">CCTV &amp; IT Support Helpdesk System (Monitoring &amp; Ticketing)</h3>
+              <span class="entry-date">Node.js • SQLite • Docker • Telegram Bot</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Built a responsive IT ticketing &amp; CCTV monitoring web dashboard with collapsible sidebar navigation, ticket status workflow, and automated Telegram Bot alerts.</li>
+              <li>Implemented brownout debounce to prevent false alarms, zone-level power-outage correlation for consolidated critical alerts, Docker auto-restart, and crash-safe SQLite (WAL).</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-head">
+              <h3 class="entry-title">BarberQueueApp — Mobile Queue Booking &amp; Google Maps Pinning</h3>
+              <span class="entry-date">Android Studio • Java • SQLite • Google Maps</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Developed a 4-screen Android app (Booking, My Queue, Admin Queue Management, Shop GPS Pinning) backed by SQLite with duplicate time-slot prevention.</li>
+              <li>Integrated free Google Maps pin viewing, turn-by-turn navigation, and click-to-dial calling (Intent.ACTION_DIAL) for both customers and staff.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>CERTIFICATION</h2>
+          <div class="entry">
+            <div class="entry-head">
+              <h3 class="entry-title">Workshop Certificate: "Using Artificial Intelligence (AI) as a Creative Academic Writing Assistant"</h3>
+              <span class="entry-date">Jun 20, 2024</span>
+            </div>
+            <div class="entry-sub">Academic Resource and Information Technology Center, Phetchabun Rajabhat University</div>
+          </div>
+        </section>
+
+        <section>
+          <h2>TRAINING &amp; UNIVERSITY ACTIVITIES</h2>
+          <ul class="act-list">
+            <li><span>• <strong>AI Practical Lab Workshop</strong> — Hands-on AI tooling practice in IT computer lab, Phetchabun Rajabhat University</span><span class="act-date">Jul 2026</span></li>
+            <li><span>• <strong>IT Graduation Event Booth Coordinator (#ITPCRU)</strong> — Event setup and on-site coordination for IT department</span><span class="act-date">Nov 2026</span></li>
+            <li><span>• <strong>IT Department Orientation Staff (IT PCRU)</strong> — Co-organized freshman welcome activities and team coordination</span><span class="act-date">Jul 2025</span></li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </article>
+</body>
+</html>
