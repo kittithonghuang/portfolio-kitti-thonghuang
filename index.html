@@ -159,7 +159,7 @@
     h1 {
       margin: 0 0 54px;
       font-size: clamp(42px, 7.2vw, 88px);
-      line-height: 1.04;
+      line-height: 1.14;
       font-weight: 800;
       max-width: 14.5ch;
       text-wrap: balance;
@@ -395,7 +395,7 @@
     .contact-headline {
       margin: 18px 0 38px;
       font-size: clamp(40px, 6.2vw, 76px);
-      line-height: 1.06;
+      line-height: 1.14;
       font-weight: 800;
       max-width: 15ch;
       text-wrap: balance;
@@ -507,8 +507,8 @@
       .row-cat, .row-year { display: none; }
       .cap-row { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
       .about-grid, .record-drawer-grid, .course-grid, .modal-img-grid { grid-template-columns: 1fr; gap: 28px; }
-      section.block { padding: 56px 0; }
-      .contact-section { padding: 64px 0 56px; }
+      section.block { padding: 56px 0; scroll-margin-top: 124px; }
+      .contact-section { padding: 64px 0 56px; scroll-margin-top: 124px; }
     }
     @media (max-width: 520px) {
       .nav-wrap { padding: 0 14px; gap: 8px; }
@@ -1188,7 +1188,7 @@
           if (entry.isIntersecting) {
             const id = '#' + entry.target.id;
             navAnchors.forEach(a => {
-              if (a.getAttribute('href') === id) a.setAttribute('aria-current', 'page');
+              if (id !== '#top' && a.getAttribute('href') === id) a.setAttribute('aria-current', 'page');
               else a.removeAttribute('aria-current');
             });
           }
