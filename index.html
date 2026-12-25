@@ -211,18 +211,26 @@
       border-color: var(--lime-text); color: var(--lime-text);
     }
 
-    /* ========= HERO (STARK BRUTALIST DISPLAY — EXACT MATCH TO REFERENCE) ========= */
-    .hero { padding: 54px 0 88px; }
+    /* ========= HERO (STARK BRUTALIST DISPLAY + EMPLOYEE ID CARD BADGE) ========= */
+    .hero { padding: 48px 0 80px; }
     .hero-top-strip {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
       font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--text-muted); margin-bottom: 34px;
+      color: var(--text-muted); margin-bottom: 30px;
     }
     .hero-disciplines { display: flex; gap: 16px; }
 
+    .hero-main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 292px;
+      gap: 44px;
+      align-items: center;
+      margin-bottom: 44px;
+    }
+
     h1 {
-      margin: 0 0 54px;
-      font-size: clamp(42px, 7.2vw, 88px);
+      margin: 0 0 28px;
+      font-size: clamp(40px, 6.4vw, 80px);
       line-height: 1.14;
       font-weight: 800;
       max-width: 14.5ch;
@@ -230,19 +238,119 @@
     }
     .lime { color: var(--lime-text); }
 
+    /* Employee ID Badge Card */
+    .id-card-wrap {
+      display: flex; flex-direction: column; align-items: center;
+      position: relative;
+    }
+    .id-lanyard {
+      width: 34px; height: 26px;
+      background: linear-gradient(180deg, #27272c 0%, #3d3d45 100%);
+      border: 1px solid var(--border-strong); border-bottom: none;
+      border-radius: 3px 3px 0 0;
+      position: relative; z-index: 2;
+    }
+    html[data-theme="light"] .id-lanyard {
+      background: linear-gradient(180deg, #1e293b 0%, #334155 100%);
+      border-color: #1e293b;
+    }
+    .id-clip {
+      width: 48px; height: 14px;
+      background: linear-gradient(180deg, #9ca3af 0%, #52525b 100%);
+      border-radius: 4px; margin-top: -2px; margin-bottom: -10px;
+      position: relative; z-index: 3;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    }
+    .id-card {
+      width: 288px; max-width: 100%;
+      background: #131316;
+      border: 1px solid #32323a;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(212, 255, 0, 0.14);
+      transform: rotate(-1.2deg);
+      transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 260ms ease;
+      position: relative; z-index: 1;
+    }
+    .id-card:hover {
+      transform: rotate(0deg) translateY(-5px);
+      box-shadow: 0 30px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(212, 255, 0, 0.45);
+    }
+    html[data-theme="light"] .id-card {
+      background: #ffffff;
+      border: 1px solid #d5d2c9;
+      box-shadow: 0 22px 48px rgba(17, 17, 17, 0.12), 0 2px 8px rgba(17, 17, 17, 0.06);
+    }
+    html[data-theme="light"] .id-card:hover {
+      box-shadow: 0 28px 58px rgba(17, 17, 17, 0.16), 0 0 0 1px #2b4ee6;
+    }
+    .id-head {
+      background: #d4ff00; color: #0a0a0a;
+      padding: 18px 16px 11px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      position: relative;
+    }
+    html[data-theme="light"] .id-head { background: #2b4ee6; color: #ffffff; }
+    .id-slot {
+      width: 44px; height: 7px; border-radius: 999px;
+      background: #0a0a0a; opacity: 0.85;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+    }
+    html[data-theme="light"] .id-slot { background: #f5f4f0; opacity: 1; box-shadow: inset 0 1px 2px rgba(0,0,0,0.25); }
+    .id-head-row {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .id-body { padding: 14px 16px 12px; }
+    .id-photo-frame {
+      width: 100%; aspect-ratio: 4 / 4.25;
+      border-radius: 8px; overflow: hidden;
+      background: #1d1d22; border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    html[data-theme="light"] .id-photo-frame { background: #eceae3; border-color: #dfddd6; }
+    .id-photo-frame img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 10%; display: block;
+    }
+    .id-name {
+      font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.25; margin-bottom: 2px;
+    }
+    .id-role { font-size: 12.5px; color: var(--text-secondary); font-weight: 600; margin-bottom: 10px; }
+    .id-badges {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-top: 9px; border-top: 1px dashed var(--border-strong);
+      font-size: 11px; font-weight: 700;
+    }
+    .id-live {
+      display: inline-flex; align-items: center; gap: 6px; color: var(--lime-text);
+    }
+    .id-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--lime-text); display: inline-block;
+    }
+    .id-gpa { color: var(--text-secondary); }
+    .id-foot {
+      padding: 9px 16px 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    html[data-theme="light"] .id-foot { background: #f8f7f3; }
+    .id-serial { font-size: 10px; color: var(--text-muted); letter-spacing: 0.08em; white-space: nowrap; }
+    .id-barcode { height: 22px; width: 126px; display: block; color: var(--text); opacity: 0.78; }
+
     .hero-meta-grid {
       border-top: 1px solid var(--border);
-      padding-top: 28px;
+      padding-top: 24px;
       display: grid;
-      grid-template-columns: 1.25fr 1.15fr 0.85fr;
-      gap: 32px;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 28px;
       align-items: start;
     }
     .hero-lead {
-      margin: 0 0 20px;
-      font-size: 14.5px;
+      margin: 0 0 24px;
+      font-size: 15px;
       color: var(--text-secondary);
-      max-width: 440px;
+      max-width: 520px;
       line-height: 1.72;
     }
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
@@ -697,8 +805,10 @@
     @media (max-width: 900px) {
       .nav-links { display: none; }
       .mobile-nav { display: flex; }
-      .hero { padding: 38px 0 56px; }
-      .hero-meta-grid { grid-template-columns: 1fr; gap: 20px; }
+      .hero { padding: 34px 0 56px; }
+      .hero-main-grid { grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }
+      .id-card { transform: none; }
+      .hero-meta-grid { grid-template-columns: 1fr; gap: 18px; }
       .sec-head-grid { grid-template-columns: 1fr; gap: 8px; margin-bottom: 28px; }
       .work-row {
         grid-template-columns: 44px minmax(0, 1fr) 24px;
@@ -774,10 +884,9 @@
           </div>
         </div>
 
-        <h1 class="display" data-i18n-html="heroTitle">ดูแลระบบไอทีให้<br/><span class="lime">ทำงานราบรื่น</span><br/>และพร้อมใช้จริง</h1>
-
-        <div class="hero-meta-grid">
+        <div class="hero-main-grid">
           <div>
+            <h1 class="display" data-i18n-html="heroTitle">ดูแลระบบไอทีให้<br/><span class="lime">ทำงานราบรื่น</span><br/>และพร้อมใช้จริง</h1>
             <p class="hero-lead" data-i18n="heroLead">
               ผมกำลังศึกษาชั้นปีที่ 3 สาขาวิชาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏเพชรบูรณ์ พร้อมฝึกงานสหกิจศึกษาด้าน IT Support เริ่มจากการรับฟังปัญหาของผู้ใช้ ตรวจสอบต้นตออย่างเป็นระบบ และสร้างเครื่องมือลดงานซ้ำซ้อนหน้างานจริง
             </p>
@@ -790,21 +899,63 @@
             </div>
           </div>
 
-          <div>
-            <div class="meta-k" data-i18n="meta1K">ผู้สมัครสหกิจศึกษา</div>
-            <div class="hero-profile-row">
-              <img src="profile_suit_web.jpg" alt="นายกิตติ ทองห่วง" class="hero-avatar" />
-              <div>
-                <div class="meta-v" data-i18n="meta1V">นายกิตติ ทองห่วง</div>
-                <div class="meta-sub mono" data-i18n="meta1Sub">IT Support • ปี 3 (GPAX 2.83)</div>
+          <!-- Employee ID Card Style Portrait -->
+          <div class="id-card-wrap" aria-label="Employee ID Card">
+            <div class="id-lanyard" aria-hidden="true"></div>
+            <div class="id-clip" aria-hidden="true"></div>
+            <div class="id-card">
+              <div class="id-head">
+                <div class="id-slot" aria-hidden="true"></div>
+                <div class="id-head-row mono">
+                  <span>IT SUPPORT · CO-OP</span>
+                  <span>PCRU</span>
+                </div>
+              </div>
+              <div class="id-body">
+                <div class="id-photo-frame">
+                  <img src="profile_suit_web.jpg" alt="บัตรประจำตัว นายกิตติ ทองห่วง" />
+                </div>
+                <div class="id-name display" data-i18n="meta1V">นายกิตติ ทองห่วง</div>
+                <div class="id-role" data-i18n="idRole">นักศึกษาฝึกงานสหกิจศึกษา • IT Support</div>
+                <div class="id-badges mono">
+                  <span class="id-live"><span class="id-dot" aria-hidden="true"></span><span data-i18n="idReady">READY FOR CO-OP</span></span>
+                  <span class="id-gpa">GPAX 2.83</span>
+                </div>
+              </div>
+              <div class="id-foot">
+                <span class="id-serial mono">ID 671102057103</span>
+                <svg class="id-barcode" viewBox="0 0 120 22" fill="currentColor" aria-hidden="true">
+                  <rect x="0" y="0" width="3" height="22"/><rect x="5" y="0" width="1.5" height="22"/><rect x="9" y="0" width="4" height="22"/>
+                  <rect x="16" y="0" width="2" height="22"/><rect x="20" y="0" width="1.5" height="22"/><rect x="24" y="0" width="3.5" height="22"/>
+                  <rect x="30" y="0" width="1.5" height="22"/><rect x="34" y="0" width="2.5" height="22"/><rect x="39" y="0" width="4" height="22"/>
+                  <rect x="46" y="0" width="1.5" height="22"/><rect x="50" y="0" width="3" height="22"/><rect x="56" y="0" width="2" height="22"/>
+                  <rect x="61" y="0" width="1.5" height="22"/><rect x="65" y="0" width="4" height="22"/><rect x="72" y="0" width="2" height="22"/>
+                  <rect x="77" y="0" width="3" height="22"/><rect x="83" y="0" width="1.5" height="22"/><rect x="87" y="0" width="2.5" height="22"/>
+                  <rect x="92" y="0" width="4" height="22"/><rect x="99" y="0" width="1.5" height="22"/><rect x="103" y="0" width="3" height="22"/>
+                  <rect x="109" y="0" width="2" height="22"/><rect x="114" y="0" width="1.5" height="22"/><rect x="117" y="0" width="3" height="22"/>
+                </svg>
               </div>
             </div>
           </div>
+        </div>
+
+        <div class="hero-meta-grid">
+          <div>
+            <div class="meta-k" data-i18n="meta1K">การศึกษา</div>
+            <div class="meta-v" data-i18n="metaEduV">วท.บ. เทคโนโลยีสารสนเทศ ปี 3</div>
+            <div class="meta-sub mono" data-i18n="meta1Sub">มรภ.เพชรบูรณ์ • 87 หน่วยกิต (GPAX 2.83)</div>
+          </div>
 
           <div>
-            <div class="meta-k" data-i18n="meta2K">ที่ตั้ง / สถานะ</div>
+            <div class="meta-k" data-i18n="meta2K">ที่ตั้ง</div>
             <div class="meta-v" data-i18n="meta2V">อ.หนองไผ่ จ.เพชรบูรณ์</div>
-            <div class="meta-sub" data-i18n="meta2Sub">พร้อมฝึกงานสหกิจศึกษา (Co-op)</div>
+            <div class="meta-sub" data-i18n="metaLocSub">พร้อมเดินทางและเริ่มงานตามกำหนดสหกิจ</div>
+          </div>
+
+          <div>
+            <div class="meta-k" data-i18n="meta3K">สถานะ</div>
+            <div class="meta-v" data-i18n="meta2Sub">พร้อมฝึกงานสหกิจศึกษา (Co-op)</div>
+            <div class="meta-sub" data-i18n="metaRoleSub">ตำแหน่ง IT Support / Technical Support</div>
           </div>
         </div>
       </div>
@@ -1163,8 +1314,10 @@
         heroTitle: 'ดูแลระบบไอทีให้<br/><span class="lime">ทำงานราบรื่น</span><br/>และพร้อมใช้จริง',
         heroLead: 'ผมกำลังศึกษาชั้นปีที่ 3 สาขาวิชาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏเพชรบูรณ์ พร้อมฝึกงานสหกิจศึกษาด้าน IT Support เริ่มจากการรับฟังปัญหาของผู้ใช้ ตรวจสอบต้นตออย่างเป็นระบบ และสร้างเครื่องมือลดงานซ้ำซ้อนหน้างานจริง',
         heroJump: 'ดูผลงาน', heroCv: 'ดูเรซูเม่ 1 หน้า (TH / EN)',
-        meta1K: 'ผู้สมัครสหกิจศึกษา', meta1V: 'นายกิตติ ทองห่วง', meta1Sub: 'IT Support • ปี 3 (GPAX 2.83)',
-        meta2K: 'ที่ตั้ง / สถานะ', meta2V: 'อ.หนองไผ่ จ.เพชรบูรณ์', meta2Sub: 'พร้อมฝึกงานสหกิจศึกษา (Co-op)',
+        meta1K: 'การศึกษา', meta1V: 'นายกิตติ ทองห่วง', metaEduV: 'วท.บ. เทคโนโลยีสารสนเทศ ปี 3', meta1Sub: 'มรภ.เพชรบูรณ์ • 87 หน่วยกิต (GPAX 2.83)',
+        meta2K: 'ที่ตั้ง', meta2V: 'อ.หนองไผ่ จ.เพชรบูรณ์', metaLocSub: 'พร้อมเดินทางและเริ่มงานตามกำหนดสหกิจ',
+        meta3K: 'สถานะ', meta2Sub: 'พร้อมฝึกงานสหกิจศึกษา (Co-op)', metaRoleSub: 'ตำแหน่ง IT Support / Technical Support',
+        idRole: 'นักศึกษาฝึกงานสหกิจศึกษา • IT Support', idReady: 'READY FOR CO-OP',
         sec01Tag: '01 — ผลงาน', sec01Title: 'ผลงาน โปรเจกต์ และวุฒิบัตร',
         projHint: 'คลิกแต่ละรายการเพื่อดูแผนภาพระบบและภาพวุฒิบัตรขนาดใหญ่',
         secActTag: '02 — กิจกรรม', secActTitle: 'กิจกรรมในมหาวิทยาลัยและจิตอาสา',
@@ -1229,8 +1382,10 @@
         heroTitle: 'Keeping IT systems<br/><span class="lime">reliable &amp; ready</span><br/>every single day',
         heroLead: '3rd-year Information Technology student at Phetchabun Rajabhat University, seeking an IT Support Co-op Internship. I start by listening closely to users, diagnosing root causes systematically, and building practical tools to reduce repetitive work.',
         heroJump: 'View projects', heroCv: 'View 1-Page Resume (TH / EN)',
-        meta1K: 'Co-op Applicant', meta1V: 'Kitti Thonghuang', meta1Sub: 'IT Support • Year 3 (GPAX 2.83)',
-        meta2K: 'Location / Status', meta2V: 'Nong Phai, Phetchabun', meta2Sub: 'Open for Co-op Internship',
+        meta1K: 'Education', meta1V: 'Kitti Thonghuang', metaEduV: 'B.Sc. Information Technology Year 3', meta1Sub: 'PCRU • 87 Credits (GPAX 2.83)',
+        meta2K: 'Location', meta2V: 'Nong Phai, Phetchabun', metaLocSub: 'Ready to relocate for Co-op period',
+        meta3K: 'Availability', meta2Sub: 'Open for Co-op Internship', metaRoleSub: 'Target: IT Support / Technical Support',
+        idRole: 'Co-op Internship Candidate • IT Support', idReady: 'READY FOR CO-OP',
         sec01Tag: '01 — WORK', sec01Title: 'Projects & Certificates',
         projHint: 'Click any item to inspect system architecture or full certificates',
         secActTag: '02 — ACTIVITIES', secActTitle: 'Campus Activities & Volunteer',
