@@ -31,23 +31,78 @@
     }
 
     html[data-theme="light"] {
-      --bg: #f6f6f3;
-      --grid-line: rgba(10, 10, 10, 0.045);
+      --bg: #f5f4f0;
+      --grid-line: transparent;
       --surface: #ffffff;
-      --surface-hover: #ecece6;
-      --border: #dcdcd5;
-      --border-strong: #b6b6ae;
-      --text: #0c0c0c;
-      --text-secondary: #484844;
-      --text-muted: #6c6c66;
-      --lime: #5a7a00;
-      --lime-text: #4c6900;
-      --lime-btn-bg: #d4ff00;
-      --lime-btn-ink: #0a0a0a;
-      --nav-bg: rgba(246, 246, 243, 0.92);
-      --modal-backdrop: rgba(12, 12, 12, 0.72);
-      --focus: #4c6900;
+      --surface-hover: #f7f6f2;
+      --border: #dfddd6;
+      --border-strong: #c5c2b8;
+      --text: #111111;
+      --text-secondary: #3f3e3a;
+      --text-muted: #5c5a54;
+      --lime: #2b4ee6;
+      --lime-text: #2b4ee6;
+      --lime-btn-bg: #111111;
+      --lime-btn-ink: #ffffff;
+      --nav-bg: rgba(245, 244, 240, 0.94);
+      --modal-backdrop: rgba(12, 12, 15, 0.76);
+      --focus: #2b4ee6;
     }
+
+    /* ========= LIGHT MODE SWISS-EDITORIAL OVERRIDES (MATCHING WARM-STONE + COBALT REFERENCE) ========= */
+    html[data-theme="light"] body { background-image: none; }
+    html[data-theme="light"] .brand-square { background: #2b4ee6; border: none; border-radius: 50%; width: 8px; height: 8px; }
+    html[data-theme="light"] .nav-cta,
+    html[data-theme="light"] .ctrl-btn,
+    html[data-theme="light"] .copy-btn,
+    html[data-theme="light"] .modal-close,
+    html[data-theme="light"] .mobile-nav a { border-radius: 999px; }
+    html[data-theme="light"] .nav-cta:hover { opacity: 0.88; }
+    html[data-theme="light"] .filter-bar { border-bottom: none; margin-bottom: 18px; }
+    html[data-theme="light"] .filter-tabs { gap: 8px; }
+    html[data-theme="light"] .filter-tab {
+      padding: 6px 15px; border-radius: 999px; margin-bottom: 0;
+      border: 1px solid #c5c2b8; color: #3f3e3a; background: transparent;
+    }
+    html[data-theme="light"] .filter-tab:hover { border-color: #111111; color: #111111; }
+    html[data-theme="light"] .filter-tab[aria-pressed="true"] {
+      background: #111111; color: #ffffff; border-color: #111111;
+    }
+    html[data-theme="light"] .filter-hint { padding-bottom: 0; }
+    html[data-theme="light"] .work-ledger {
+      background: #ffffff; border: 1px solid #dfddd6; border-radius: 10px;
+      overflow: hidden; box-shadow: 0 2px 10px rgba(17, 17, 17, 0.04);
+    }
+    html[data-theme="light"] .work-row { padding: 24px 22px; }
+    html[data-theme="light"] .work-row:last-child { border-bottom: none; }
+    html[data-theme="light"] .row-cat {
+      display: inline-block; width: fit-content; padding: 4px 11px; border-radius: 999px;
+      border: 1px solid #dfddd6; background: #f5f4f0; color: #3f3e3a; font-size: 12px; font-weight: 600;
+    }
+    html[data-theme="light"] #about {
+      background: #111111;
+      color: #f5f4f0;
+      --bg: #0b0b0d;
+      --surface: #1b1b1e;
+      --surface-hover: #242429;
+      --border: #2c2c30;
+      --border-strong: #494952;
+      --text: #ffffff;
+      --text-secondary: #d4d3ce;
+      --text-muted: #9e9d98;
+      --lime-text: #6e8eff;
+      --lime-btn-bg: #2b4ee6;
+      --lime-btn-ink: #ffffff;
+    }
+    html[data-theme="light"] #about .about-portrait { border-radius: 10px; }
+    html[data-theme="light"] #about .about-portrait img { border-radius: 6px; }
+    html[data-theme="light"] #about .record-btn { border-radius: 999px; }
+    html[data-theme="light"] .big-email { color: #2b4ee6; border-bottom-color: #2b4ee6; }
+    html[data-theme="light"] .big-email:hover { color: #1d3cc4; border-bottom-color: #1d3cc4; }
+    html[data-theme="light"] .mobile-nav a[aria-current="page"] {
+      background: #111111; color: #ffffff; border-color: #111111;
+    }
+    html[data-theme="light"] .toast { background: #111111; color: #ffffff; border-radius: 999px; }
 
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; color-scheme: dark; }
@@ -504,7 +559,8 @@
         grid-template-columns: 44px minmax(0, 1fr) 24px;
         gap: 10px; padding: 20px 6px;
       }
-      .row-cat, .row-year { display: none; }
+      html[data-theme="light"] .work-row { padding: 18px 14px; }
+      .row-cat, .row-year, html[data-theme="light"] .row-cat { display: none; }
       .cap-row { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
       .about-grid, .record-drawer-grid, .course-grid, .modal-img-grid { grid-template-columns: 1fr; gap: 28px; }
       section.block { padding: 56px 0; scroll-margin-top: 124px; }
