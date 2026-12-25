@@ -234,7 +234,7 @@
       border-top: 1px solid var(--border);
       padding-top: 28px;
       display: grid;
-      grid-template-columns: 1.45fr 1fr 0.9fr;
+      grid-template-columns: 1.25fr 1.15fr 0.85fr;
       gap: 32px;
       align-items: start;
     }
@@ -269,10 +269,11 @@
     .meta-k { font-size: 11.5px; color: var(--text-muted); margin-bottom: 6px; letter-spacing: 0.04em; }
     .meta-v { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.45; }
     .meta-sub { font-size: 12.5px; color: var(--text-secondary); margin-top: 3px; }
-    .hero-profile-row { display: flex; align-items: center; gap: 12px; }
+    .hero-profile-row { display: flex; align-items: center; gap: 16px; }
     .hero-avatar {
-      width: 44px; height: 44px; border-radius: 2px; object-fit: cover; object-position: top;
+      width: 92px; height: 114px; border-radius: 4px; object-fit: cover; object-position: center 12%;
       border: 1px solid var(--border-strong); background: var(--surface); flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
 
     /* ========= SHARED ASYMMETRIC SECTION HEADER (01 — ผลงาน | ผลงานล่าสุด) ========= */
@@ -479,13 +480,13 @@
       text-wrap: balance;
     }
     .about-portrait {
-      display: inline-flex; align-items: center; gap: 16px;
-      padding: 12px 16px 12px 12px; border-radius: 2px;
+      display: inline-flex; align-items: center; gap: 20px;
+      padding: 14px 20px 14px 14px; border-radius: 4px;
       background: var(--surface); border: 1px solid var(--border);
     }
     .about-portrait img {
-      width: 68px; height: 68px; border-radius: 2px;
-      object-fit: cover; object-position: top; display: block;
+      width: 118px; height: 146px; border-radius: 4px;
+      object-fit: cover; object-position: center 12%; display: block; flex-shrink: 0;
     }
     .about-prose {
       margin: 0 0 18px;
@@ -950,7 +951,6 @@
                 <span class="skill-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="9" width="3" height="3" fill="#2496ed"/><rect x="9" y="9" width="3" height="3" fill="#2496ed"/><rect x="13" y="9" width="3" height="3" fill="#2496ed"/><rect x="9" y="5" width="3" height="3" fill="#2496ed"/><rect x="13" y="5" width="3" height="3" fill="#2496ed"/><path d="M2 13.5h17.2c1.1 0 2.1-.6 2.6-1.5.5 1.3.2 3-.8 4.4-1.3 1.9-4 3.1-7.4 3.1-5.8 0-10.3-2.3-11.6-6z" fill="#2496ed"/></svg>Docker</span>
                 <span class="skill-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="11" height="11" rx="2" fill="none" stroke="#0091da" stroke-width="2.2"/><rect x="10" y="10" width="11" height="11" rx="2" fill="none" stroke="#f38b00" stroke-width="2.2"/></svg>VMware</span>
                 <span class="skill-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.6" fill="#38bdf8"/><circle cx="5" cy="18" r="2.6" fill="#38bdf8"/><circle cx="19" cy="18" r="2.6" fill="#38bdf8"/><path d="M12 7.6V12m0 0L6.8 16m5.2-4l5.2 4" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round"/></svg>Networking</span>
-                <span class="skill-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5L4.5 5.8v5.5c0 4.9 3.2 9.4 7.5 10.7 4.3-1.3 7.5-5.8 7.5-10.7V5.8L12 2.5z" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 12.2l2 2 3.8-4.2" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>InfoSec</span>
                 <span class="skill-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9L4 17l3 3 4.8-4.8a4.5 4.5 0 0 0 5.9-5.9l-2.6 2.6-2.2-2.2 1.8-3.4z" fill="none" stroke="#a78bfa" stroke-width="1.9" stroke-linejoin="round"/></svg>PC Maintenance</span>
               </div>
             </div>
@@ -1027,7 +1027,7 @@
 
             <ul class="spec-list">
               <li><span class="spec-k" data-i18n="sp1k">การศึกษา</span><span class="spec-v" data-i18n="sp1v">วท.บ. เทคโนโลยีสารสนเทศ ปี 3 มรภ.เพชรบูรณ์</span></li>
-              <li><span class="spec-k" data-i18n="sp2k">วิชาเด่น</span><span class="spec-v" data-i18n="sp2v">เครือข่าย (A), InfoSec (A), สื่อดิจิทัล (A), OS &amp; ซ่อมบำรุง (B+), คลาวด์ (B+), UX/UI (B+)</span></li>
+              <li><span class="spec-k" data-i18n="sp2k">วิชาเด่น</span><span class="spec-v" data-i18n="sp2v">เครือข่าย (A), ความปลอดภัยสารสนเทศ (A), สื่อดิจิทัล (A), OS &amp; ซ่อมบำรุง (B+), คลาวด์ (B+), UX/UI (B+)</span></li>
               <li><span class="spec-k" data-i18n="sp3k">เครื่องมือ</span><span class="spec-v">Linux, Docker, VMware, Node.js, Python, Java, SQLite, Power BI, Figma</span></li>
               <li><span class="spec-k" data-i18n="sp4k">ภาษา</span><span class="spec-v" data-i18n="sp4v">ไทย (ดีมาก), อังกฤษ (อ่านเอกสารเทคนิคและสื่อสารพื้นฐานได้)</span></li>
               <li><span class="spec-k" data-i18n="sp5k">ที่อยู่</span><span class="spec-v" data-i18n="sp5v">37 หมู่ 3 ต.ห้วยโป่ง อ.หนองไผ่ จ.เพชรบูรณ์</span></li>
@@ -1197,7 +1197,7 @@
         aboutP1: 'การทำงานของผมเริ่มจากการรับฟังผู้ใช้งานให้เข้าใจข้อจำกัดหน้างานจริง แล้วค่อยไล่ตรวจสอบต้นตอทีละขั้น ทั้งด้านฮาร์ดแวร์ ซอฟต์แวร์ และระบบเครือข่าย ก่อนลงมือแก้ไขและวางระบบป้องกันไม่ให้เกิดปัญหาซ้ำ',
         aboutP2: 'นอกเวลาเรียน ผมจัดสรรเวลาเข้าอบรมวิชาชีพตัดผมชายจนครบ 300 ชั่วโมง (4 ประกาศนียบัตร) และร่วมกิจกรรมจิตอาสาของหอพักนักศึกษา ช่วยฝึกความใจเย็น ความละเอียดรอบคอบ และนำประสบการณ์จริงมาต่อยอดเป็นแอปจองคิว BarberQueueApp',
         sp1k: 'การศึกษา', sp1v: 'วท.บ. เทคโนโลยีสารสนเทศ ปี 3 มรภ.เพชรบูรณ์',
-        sp2k: 'วิชาเด่น', sp2v: 'เครือข่าย (A), InfoSec (A), สื่อดิจิทัล (A), OS & ซ่อมบำรุง (B+), คลาวด์ (B+), UX/UI (B+)',
+        sp2k: 'วิชาเด่น', sp2v: 'เครือข่าย (A), ความปลอดภัยสารสนเทศ (A), สื่อดิจิทัล (A), OS & ซ่อมบำรุง (B+), คลาวด์ (B+), UX/UI (B+)',
         sp3k: 'เครื่องมือ', sp4k: 'ภาษา', sp4v: 'ไทย (ดีมาก), อังกฤษ (อ่านเอกสารเทคนิคและสื่อสารพื้นฐานได้)',
         sp5k: 'ที่อยู่', sp5v: '37 หมู่ 3 ต.ห้วยโป่ง อ.หนองไผ่ จ.เพชรบูรณ์',
         recordBtnOpen: 'ดูบันทึกผลการเรียน 12 วิชาเด่น และประวัติกิจกรรมทั้งหมด',
@@ -1263,7 +1263,7 @@
         aboutP1: 'My work starts with listening closely to end users to understand real constraints, then diagnosing issues step by step across hardware, software, and networking so problems stay fixed.',
         aboutP2: 'Outside university classes, I completed 300 hours of men’s barbering vocational training (4 certificates) and dormitory volunteer activities — cultivating patience, precision, and teamwork that directly inspired BarberQueueApp.',
         sp1k: 'Education', sp1v: 'B.Sc. Information Technology Year 3, PCRU',
-        sp2k: 'Top Courses', sp2v: 'Networking (A), InfoSec (A), Digital Media (A), OS & Maintenance (B+), Cloud (B+), UX/UI (B+)',
+        sp2k: 'Top Courses', sp2v: 'Networking (A), Information Security (A), Digital Media (A), OS & Maintenance (B+), Cloud (B+), UX/UI (B+)',
         sp3k: 'Core Tools', sp4k: 'Languages', sp4v: 'Thai (Native), English (Technical Docs & Basic)',
         sp5k: 'Address', sp5v: '37 Moo 3, Huai Pong, Nong Phai, Phetchabun',
         recordBtnOpen: 'View full 12 top courses & complete activity record',
