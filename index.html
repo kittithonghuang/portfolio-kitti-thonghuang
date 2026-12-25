@@ -1130,7 +1130,7 @@
         </div>
 
         <div class="act-gallery-grid">
-          <button type="button" class="act-card featured" onclick="openModal('ai_community', this)">
+          <button type="button" class="act-card" onclick="openModal('ai_community', this)">
             <div class="act-visual">
               <img id="img-ai-comm" src="assets/act_ai_community.jpg" alt="โครงการอบรมเชิงปฏิบัติการ Smart Communication &amp; AI ณ อบต.ดงมูลเหล็ก" class="cover-img" style="object-position:center 76%;" />
             </div>
@@ -1180,6 +1180,19 @@
                 <div class="act-card-sub" data-i18n="wIotWsSub">ผู้เข้าร่วมอบรมเชิงปฏิบัติการ (ARIT PCRU) • ห้อง IT105 • 1 เม.ย. 2568</div>
               </div>
               <span class="act-card-tag" data-i18n="cIotWsTag">อบรมเชิงปฏิบัติการ · IoT</span>
+            </div>
+          </button>
+
+          <button type="button" class="act-card" onclick="openModal('digital_volunteer', this)">
+            <div class="act-visual">
+              <img id="img-dig-vol" src="assets/act_digital_volunteer.jpg" alt="การพัฒนาทักษะด้านดิจิทัลสู่การเป็นจิตอาสาดิจิทัลเพื่อชุมชน รู้เท่าทันภัยมิจฉาชีพออนไลน์" class="cover-img" style="object-position:center 46%;" />
+            </div>
+            <div class="act-card-foot">
+              <div>
+                <div class="act-card-title" data-i18n="wDigVolTitle">จิตอาสาดิจิทัล: รู้เท่าทันภัยมิจฉาชีพออนไลน์</div>
+                <div class="act-card-sub" data-i18n="wDigVolSub">นักศึกษาจิตอาสาดิจิทัล (ARIT PCRU) • โครงการชุมชนดิจิทัล • 8 ก.ค. 2567</div>
+              </div>
+              <span class="act-card-tag" data-i18n="cDigVolTag">จิตอาสาดิจิทัล</span>
             </div>
           </button>
 
@@ -1353,6 +1366,7 @@
                 <li><span><strong>โครงการพัฒนาพื้นที่ต้นแบบระบบ IoT (Smart Office)</strong> — ติดตั้งระบบควบคุมไฟฟ้า–แอร์ ณ อบต.ดงมูลเหล็ก</span><span class="dt mono">11–12 มิ.ย. 2568</span></li>
                 <li><span><strong>โครงการอบรมเชิงปฏิบัติการ "PDPA ปกป้องข้อมูลส่วนบุคคล และป้องกันภัยไซเบอร์"</strong> — ผู้ช่วยวิทยากร ณ บ้านทะเลทอง ต.สะเดียง</span><span class="dt mono">20 พ.ค. 2568</span></li>
                 <li><span><strong>อบรมเชิงปฏิบัติการ "เทคโนโลยี IoT เพื่อการจัดการพลังงานและระบบอัตโนมัติ"</strong> — ห้องปฏิบัติการ IT105 (ARIT PCRU)</span><span class="dt mono">1 เม.ย. 2568</span></li>
+                <li><span><strong>พัฒนาทักษะสู่การเป็นจิตอาสาดิจิทัลเพื่อชุมชน ("รู้เท่าทันภัยมิจฉาชีพออนไลน์")</strong> — ARIT PCRU</span><span class="dt mono">8 ก.ค. 2567</span></li>
               </ul>
             </div>
           </div>
@@ -1454,6 +1468,9 @@
         wIotWsTitle: 'อบรมเทคโนโลยี IoT เพื่อการจัดการพลังงานและอัตโนมัติ',
         wIotWsSub: 'ผู้เข้าร่วมอบรมเชิงปฏิบัติการ (ARIT PCRU) • ห้อง IT105 • 1 เม.ย. 2568',
         cIotWsTag: 'อบรมเชิงปฏิบัติการ · IoT',
+        wDigVolTitle: 'จิตอาสาดิจิทัล: รู้เท่าทันภัยมิจฉาชีพออนไลน์',
+        wDigVolSub: 'นักศึกษาจิตอาสาดิจิทัล (ARIT PCRU) • โครงการชุมชนดิจิทัล • 8 ก.ค. 2567',
+        cDigVolTag: 'จิตอาสาดิจิทัล',
         w1Title: 'ระบบแจ้งซ่อมอุปกรณ์ไอทีและเฝ้าระวังกล้องวงจรปิด',
         w1Sub: 'Node.js v24, SQLite WAL, Docker และแจ้งเตือน Telegram Bot รับมือไฟตก–ไฟดับ',
         w2Title: 'แอปจองคิวร้านตัดผม (BarberQueueApp)',
@@ -1495,7 +1512,7 @@
         c9: 'SCIT204 เทคโนโลยีการจัดการข้อมูล', c10: 'SCCS303 การวิเคราะห์และออกแบบระบบ',
         c11: 'GESC103 เทคโนโลยีสารสนเทศเพื่อชีวิต', c12: 'SCIT206 โปรแกรมสำหรับวิเคราะห์ข้อมูล',
         enrolledChips: '<span class="enrolled-item">SCCS406 อินเทอร์เน็ตของทุกสรรพสิ่ง (IoT)</span><span class="enrolled-item">SCIT205 พัฒนาแอปบนอุปกรณ์เคลื่อนที่</span><span class="enrolled-item">SCIT304 สถาปัตยกรรมเชิงบริการ &amp; Web Services</span><span class="enrolled-item">SCIT105 โครงงานวิจัย IT 1</span><span class="enrolled-item">SCIT108 เตรียมฝึกประสบการณ์วิชาชีพ IT</span><span class="enrolled-item">STAT112 สถิติและการวิจัยเบื้องต้น</span>',
-        actList: '<li><span><strong>จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT (#ITPCRU)</strong></span><span class="dt mono">พ.ย. 2569</span></li><li><span><strong>โครงการอบรมเชิงปฏิบัติการ "Smart Communication &amp; AI" (อบต.ดงมูลเหล็ก)</strong> — นักศึกษาผู้ช่วยวิทยากร • ผู้เข้าอบรม 55 คน</span><span class="dt mono">13 ก.ค. 2569</span></li><li><span><strong>อบรมด้านปัญญาประดิษฐ์ (AI)</strong> — ห้องแล็บคอมพิวเตอร์ สาขา IT</span><span class="dt mono">ก.ค. 2569</span></li><li><span><strong>จิตอาสา "เราทำความ ดี ด้วยหัวใจ" (หอพักนักศึกษา)</strong> — ความสามัคคีและการทำงานเป็นทีม</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด</strong> — มรภ.เพชรบูรณ์</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (IT PCRU)</strong></span><span class="dt mono">ก.ค. 2568</span></li><li><span><strong>โครงการพัฒนาพื้นที่ต้นแบบระบบ IoT (Smart Office)</strong> — ติดตั้งระบบควบคุมไฟฟ้า–แอร์ ณ อบต.ดงมูลเหล็ก</span><span class="dt mono">11–12 มิ.ย. 2568</span></li><li><span><strong>โครงการอบรมเชิงปฏิบัติการ "PDPA ปกป้องข้อมูลส่วนบุคคล และป้องกันภัยไซเบอร์"</strong> — ผู้ช่วยวิทยากร ณ บ้านทะเลทอง ต.สะเดียง</span><span class="dt mono">20 พ.ค. 2568</span></li><li><span><strong>อบรมเชิงปฏิบัติการ "เทคโนโลยี IoT เพื่อการจัดการพลังงานและระบบอัตโนมัติ"</strong> — ห้องปฏิบัติการ IT105 (ARIT PCRU)</span><span class="dt mono">1 เม.ย. 2568</span></li>',
+        actList: '<li><span><strong>จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT (#ITPCRU)</strong></span><span class="dt mono">พ.ย. 2569</span></li><li><span><strong>โครงการอบรมเชิงปฏิบัติการ "Smart Communication &amp; AI" (อบต.ดงมูลเหล็ก)</strong> — นักศึกษาผู้ช่วยวิทยากร • ผู้เข้าอบรม 55 คน</span><span class="dt mono">13 ก.ค. 2569</span></li><li><span><strong>อบรมด้านปัญญาประดิษฐ์ (AI)</strong> — ห้องแล็บคอมพิวเตอร์ สาขา IT</span><span class="dt mono">ก.ค. 2569</span></li><li><span><strong>จิตอาสา "เราทำความ ดี ด้วยหัวใจ" (หอพักนักศึกษา)</strong> — ความสามัคคีและการทำงานเป็นทีม</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด</strong> — มรภ.เพชรบูรณ์</span><span class="dt mono">ส.ค. 2568</span></li><li><span><strong>กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (IT PCRU)</strong></span><span class="dt mono">ก.ค. 2568</span></li><li><span><strong>โครงการพัฒนาพื้นที่ต้นแบบระบบ IoT (Smart Office)</strong> — ติดตั้งระบบควบคุมไฟฟ้า–แอร์ ณ อบต.ดงมูลเหล็ก</span><span class="dt mono">11–12 มิ.ย. 2568</span></li><li><span><strong>โครงการอบรมเชิงปฏิบัติการ "PDPA ปกป้องข้อมูลส่วนบุคคล และป้องกันภัยไซเบอร์"</strong> — ผู้ช่วยวิทยากร ณ บ้านทะเลทอง ต.สะเดียง</span><span class="dt mono">20 พ.ค. 2568</span></li><li><span><strong>อบรมเชิงปฏิบัติการ "เทคโนโลยี IoT เพื่อการจัดการพลังงานและระบบอัตโนมัติ"</strong> — ห้องปฏิบัติการ IT105 (ARIT PCRU)</span><span class="dt mono">1 เม.ย. 2568</span></li><li><span><strong>พัฒนาทักษะสู่การเป็นจิตอาสาดิจิทัลเพื่อชุมชน ("รู้เท่าทันภัยมิจฉาชีพออนไลน์")</strong> — ARIT PCRU</span><span class="dt mono">8 ก.ค. 2567</span></li>',
         sec04Tag: '05 — ติดต่อ', contactHeading: 'พร้อมเริ่มฝึกงานสหกิจ<br/>ติดต่อคุยกันได้เลยครับ',
         copyBtn: 'คัดลอกอีเมล', copyAllBtn: 'คัดลอกข้อมูลติดต่อทั้งหมด', copyShort: 'คัดลอก',
         ctPhoneK: 'เบอร์โทรศัพท์', ctUniMailK: 'อีเมลมหาวิทยาลัย', ctAddrK: 'ที่อยู่',
@@ -1531,6 +1548,9 @@
         wIotWsTitle: 'IoT Energy & Automation Workshop',
         wIotWsSub: 'Workshop Participant (ARIT PCRU) • IT105 Lab • Apr 1, 2025',
         cIotWsTag: 'IoT Workshop',
+        wDigVolTitle: 'Digital Volunteer: Online Scam Prevention',
+        wDigVolSub: 'Student Digital Volunteer (ARIT PCRU) • Digital Community • Jul 8, 2024',
+        cDigVolTag: 'Digital Volunteer',
         w1Title: 'CCTV & IT Support Helpdesk',
         w1Sub: 'Node.js v24, SQLite WAL, Docker & Telegram Bot alerts with brownout protection',
         w2Title: 'BarberQueueApp (Android)',
@@ -1572,7 +1592,7 @@
         c9: 'SCIT204 Data Management Technology', c10: 'SCCS303 Systems Analysis & Design',
         c11: 'GESC103 IT for Life', c12: 'SCIT206 Programming for Data Analytics',
         enrolledChips: '<span class="enrolled-item">SCCS406 Internet of Things (IoT)</span><span class="enrolled-item">SCIT205 Mobile Application Development</span><span class="enrolled-item">SCIT304 SOA &amp; Web Services</span><span class="enrolled-item">SCIT105 IT Research Project 1</span><span class="enrolled-item">SCIT108 IT Internship Preparation</span><span class="enrolled-item">STAT112 Introductory Statistics &amp; Research</span>',
-        actList: '<li><span><strong>IT Graduation Booth Coordinator (#ITPCRU)</strong></span><span class="dt mono">Nov 2026</span></li><li><span><strong>"Smart Communication &amp; AI" Community Workshop (Dong Mun Lek SAO)</strong> — Student Teaching Assistant • 55 participants</span><span class="dt mono">Jul 13, 2026</span></li><li><span><strong>AI Practical Lab Workshop</strong> — IT Computer Lab, PCRU</span><span class="dt mono">Jul 2026</span></li><li><span><strong>Dormitory Volunteer "We Do Good with Our Hearts"</strong> — Teamwork &amp; student unity</span><span class="dt mono">Aug 2025</span></li><li><span><strong>Campus Anti-Drug Awareness Campaign</strong> — PCRU</span><span class="dt mono">Aug 2025</span></li><li><span><strong>IT Department Orientation Staff (IT PCRU)</strong></span><span class="dt mono">Jul 2025</span></li><li><span><strong>Smart Office IoT Pilot Project (Dong Mun Lek SAO)</strong> — On-site lighting &amp; AC IoT installation</span><span class="dt mono">Jun 11–12, 2025</span></li><li><span><strong>"PDPA &amp; Cyber Threat Awareness" Workshop (Sadiang SAO)</strong> — Student Teaching Assistant, Ban Thale Thong</span><span class="dt mono">May 20, 2025</span></li><li><span><strong>IoT for Energy Management &amp; Automation Workshop</strong> — IT105 Lab (ARIT PCRU)</span><span class="dt mono">Apr 1, 2025</span></li>',
+        actList: '<li><span><strong>IT Graduation Booth Coordinator (#ITPCRU)</strong></span><span class="dt mono">Nov 2026</span></li><li><span><strong>"Smart Communication &amp; AI" Community Workshop (Dong Mun Lek SAO)</strong> — Student Teaching Assistant • 55 participants</span><span class="dt mono">Jul 13, 2026</span></li><li><span><strong>AI Practical Lab Workshop</strong> — IT Computer Lab, PCRU</span><span class="dt mono">Jul 2026</span></li><li><span><strong>Dormitory Volunteer "We Do Good with Our Hearts"</strong> — Teamwork &amp; student unity</span><span class="dt mono">Aug 2025</span></li><li><span><strong>Campus Anti-Drug Awareness Campaign</strong> — PCRU</span><span class="dt mono">Aug 2025</span></li><li><span><strong>IT Department Orientation Staff (IT PCRU)</strong></span><span class="dt mono">Jul 2025</span></li><li><span><strong>Smart Office IoT Pilot Project (Dong Mun Lek SAO)</strong> — On-site lighting &amp; AC IoT installation</span><span class="dt mono">Jun 11–12, 2025</span></li><li><span><strong>"PDPA &amp; Cyber Threat Awareness" Workshop (Sadiang SAO)</strong> — Student Teaching Assistant, Ban Thale Thong</span><span class="dt mono">May 20, 2025</span></li><li><span><strong>IoT for Energy Management &amp; Automation Workshop</strong> — IT105 Lab (ARIT PCRU)</span><span class="dt mono">Apr 1, 2025</span></li><li><span><strong>Digital Volunteer Training ("Online Scam Prevention")</strong> — ARIT PCRU</span><span class="dt mono">Jul 8, 2024</span></li>',
         sec04Tag: '05 — CONTACT', contactHeading: 'Ready for a Co&#8209;op<br/>Internship — Let’s talk',
         copyBtn: 'Copy email', copyAllBtn: 'Copy all contacts', copyShort: 'Copy',
         ctPhoneK: 'Phone', ctUniMailK: 'University Email', ctAddrK: 'Address',
@@ -1857,6 +1877,24 @@
           prose: isTh
             ? 'เข้าร่วมการอบรมเชิงปฏิบัติการเรื่อง “เทคโนโลยี IoT เพื่อการจัดการพลังงานและระบบอัตโนมัติ พร้อมขยายผลสู่ชุมชน: แหล่งเรียนรู้อาคารบรรณราชนครินทร์” จัดโดยงานบริการคอมพิวเตอร์และเทคโนโลยีสารสนเทศ สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏเพชรบูรณ์ ณ ห้องปฏิบัติการฝึกอบรม IT105 เพื่อเรียนรู้การพัฒนาพื้นที่ต้นแบบ IoT สำหรับควบคุมระบบไฟฟ้า เครื่องปรับอากาศ และระบบรดน้ำอัตโนมัติ ช่วยเพิ่มประสิทธิภาพการใช้พลังงาน ลดการสูญเสียทรัพยากร และเตรียมความพร้อมสำหรับการขยายผลสู่ชุมชนในพื้นที่'
             : 'Completed the practical workshop "IoT Technology for Energy Management & Automation for Community Outreach: Bannaratchanakarin Learning Center" hosted by ARIT PCRU at Lab IT105, learning to build IoT prototypes for controlling lighting, air conditioning, and automated irrigation to optimize energy use and prepare for real community deployment.'
+        });
+      } else if (id === 'digital_volunteer') {
+        titleEl.textContent = isTh ? 'รายละเอียดโครงการจิตอาสาดิจิทัลเพื่อชุมชน' : 'Community Digital Volunteer Details';
+        bodyEl.innerHTML = renderEditorialModal({
+          media: `<div class="modal-img-grid single"><figure class="modal-fig"><img src="${document.getElementById('img-dig-vol').src}" alt="" /><figcaption>${isTh ? 'การพัฒนาทักษะด้านดิจิทัลสู่การเป็นจิตอาสาดิจิทัลเพื่อชุมชน ณ ARIT PCRU (8 ก.ค. 2567)' : 'Digital Volunteer Training at ARIT PCRU (Jul 8, 2024)'}</figcaption></figure></div>`,
+          heading: isTh ? 'การพัฒนาทักษะด้านดิจิทัลสู่การเป็นจิตอาสาดิจิทัลเพื่อชุมชน ("รู้เท่าทันภัยมิจฉาชีพออนไลน์")' : 'Digital Skills Training for Community Digital Volunteers ("Online Scam Prevention")',
+          org: isTh ? 'สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏเพชรบูรณ์ (ARIT PCRU)' : 'Academic Resource & IT Center, Phetchabun Rajabhat University (ARIT PCRU)',
+          outcomeLabel: isTh ? 'ผลลัพธ์ / การต่อยอด' : 'Outcome & Impact',
+          outcome: isTh ? 'ผ่านการฝึกอบรมเป็นนักศึกษาจิตอาสาดิจิทัล พร้อมถ่ายทอดความรู้ป้องกันภัย SMS, Email, LINE, Facebook และโทรศัพท์สู่ชุมชน' : 'Trained as a Student Digital Volunteer to educate communities against SMS, Email, LINE, Facebook & phone scams',
+          specs: [
+            { icon: 'role', k: isTh ? 'บทบาท' : 'Role', v: isTh ? 'นักศึกษาจิตอาสาดิจิทัล' : 'Student Digital Volunteer' },
+            { icon: 'date', k: isTh ? 'ช่วงเวลา' : 'Date', v: isTh ? '8 กรกฎาคม 2567' : 'July 8, 2024' },
+            { icon: 'loc', full: true, k: isTh ? 'สถานที่' : 'Location', v: isTh ? 'สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏเพชรบูรณ์' : 'Academic Resource & IT Center, Phetchabun Rajabhat University' }
+          ],
+          detailLabel: isTh ? 'รายละเอียดโครงการ' : 'Project Details',
+          prose: isTh
+            ? 'เข้าร่วมการอบรมพัฒนาทักษะด้านดิจิทัลสู่การเป็นจิตอาสาดิจิทัลเพื่อชุมชน หัวข้อ “รู้เท่าทันและวิธีป้องกันภัยจากมิจฉาชีพออนไลน์” ภายใต้โครงการชุมชนดิจิทัล (Digital Community) เพื่อรองรับสังคมศตวรรษที่ 21 จัดโดยสำนักวิทยบริการและเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏเพชรบูรณ์ เพื่อเพิ่มพูนทักษะการรับมือและป้องกันภัยจากมิจฉาชีพออนไลน์ผ่านช่องทาง SMS, Email, LINE, Facebook Page และโทรศัพท์ พร้อมเป็นกำลังสำคัญในการถ่ายทอดความรู้ด้านความปลอดภัยไซเบอร์สู่ประชาชนในชุมชน'
+            : 'Completed the Digital Community training program "Recognizing & Preventing Online Scams" organized by ARIT PCRU, developing practical skills to detect and prevent online fraud across SMS, Email, LINE, Facebook Pages, and phone calls, and preparing to share cybersecurity awareness directly with local communities.'
         });
       } else if (id === 'cert_ai') {
         titleEl.textContent = isTh ? 'วุฒิบัตรการอบรมเชิงปฏิบัติการ' : 'Official Training Certificate';
