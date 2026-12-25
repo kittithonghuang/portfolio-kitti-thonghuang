@@ -727,10 +727,18 @@
       background: var(--surface); color: var(--text);
       box-shadow: 0 28px 72px rgba(0, 0, 0, 0.55); overflow: hidden;
     }
-    dialog.modal.modal-cv { width: min(940px, calc(100vw - 28px)); }
+    dialog.modal.modal-cv {
+      width: min(860px, calc(100vw - 24px));
+      max-height: calc(100vh - 20px);
+    }
+    dialog.modal.modal-cv .modal-body {
+      padding: 12px 16px 14px;
+      max-height: calc(100vh - 76px);
+      overflow: hidden;
+    }
     .cv-toolbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 14px;
+      gap: 10px; margin-bottom: 10px;
     }
     .cv-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
     .cv-tab {
@@ -750,8 +758,8 @@
     }
     .cv-action:hover { border-color: var(--lime-text); color: var(--lime-text); }
     .cv-frame {
-      width: 100%; height: 68vh; min-height: 460px;
-      border: 1px solid var(--border); border-radius: 4px; background: #e2e8f0; display: block;
+      width: 100%; height: calc(100vh - 150px); min-height: 540px;
+      border: 1px solid var(--border); border-radius: 4px; background: #ffffff; display: block;
     }
     dialog.modal::backdrop { background: var(--modal-backdrop); backdrop-filter: blur(5px); }
     .modal-head {
@@ -1372,7 +1380,7 @@
         addrInline: '37 หมู่ 3 ต.ห้วยโป่ง อ.หนองไผ่ จ.เพชรบูรณ์',
         cvModalTitle: 'เรซูเม่ฉบับ 1 หน้า A4 — นายกิตติ ทองห่วง',
         cvTabTh: 'ฉบับภาษาไทย (TH)', cvTabEn: 'English Version (EN)',
-        cvOpenFull: 'เปิดเต็มหน้าต่าง ↗', cvPrintBtn: 'พิมพ์ / PDF',
+        cvOpenFull: 'เปิดเต็มหน้าต่าง ↗', cvFitBtn: 'ดูเต็มหน้า A4', cvFullBtn: 'ขนาดอ่านชัด 100%', cvPrintBtn: 'พิมพ์ / PDF',
         footerNote: 'ออกแบบด้วยความตั้งใจ • พอร์ตโฟลิโอสหกิจศึกษา IT Support', closeBtn: 'ปิด (ESC)',
         modeDark: 'โหมดมืด', modeLight: 'โหมดสว่าง', toastPrefix: 'คัดลอกแล้ว: '
       },
@@ -1440,7 +1448,7 @@
         addrInline: '37 Moo 3, Huai Pong, Nong Phai, Phetchabun',
         cvModalTitle: '1-Page A4 Resume — Kitti Thonghuang',
         cvTabTh: 'Thai Version (TH)', cvTabEn: 'English Version (EN)',
-        cvOpenFull: 'Open full page ↗', cvPrintBtn: 'Print / PDF',
+        cvOpenFull: 'Open full page ↗', cvFitBtn: 'Fit full A4', cvFullBtn: '100% Width', cvPrintBtn: 'Print / PDF',
         footerNote: 'Crafted with care • IT Support Co-op Portfolio', closeBtn: 'Close (ESC)',
         modeDark: 'Dark', modeLight: 'Light', toastPrefix: 'Copied: '
       }
@@ -1612,6 +1620,39 @@
     }
 
     let currentCvLang = 'th';
+    let cvFitMode = false;
+    function applyCvFit() {
+      const frame = document.getElementById('cv-preview-frame');
+      const fitBtn = document.getElementById('cv-fit-btn');
+      if (fitBtn) fitBtn.textContent = cvFitMode ? i18n[currentLang].cvFullBtn : i18n[currentLang].cvFitBtn;
+      if (!frame || !frame.contentDocument || !frame.contentDocument.body) return;
+      const doc = frame.contentDocument;
+      const sheet = doc.querySelector('.cv-sheet');
+      if (!sheet) return;
+      if (cvFitMode) {
+        const availH = Math.max(360, frame.clientHeight - 16);
+        const availW = Math.max(300, frame.clientWidth - 16);
+        const scale = Math.min(availH / sheet.scrollHeight, availW / 794, 1);
+        doc.body.style.background = '#e2e8f0';
+        doc.body.style.padding = '8px 0';
+        doc.body.style.overflow = 'hidden';
+        sheet.style.width = '794px';
+        sheet.style.maxWidth = '794px';
+        sheet.style.transformOrigin = 'top center';
+        sheet.style.transform = `scale(${scale.toFixed(3)})`;
+      } else {
+        doc.body.style.background = '#ffffff';
+        doc.body.style.padding = '0';
+        doc.body.style.overflow = '';
+        sheet.style.width = '100%';
+        sheet.style.maxWidth = '100%';
+        sheet.style.transform = '';
+      }
+    }
+    function toggleCvFit() {
+      cvFitMode = !cvFitMode;
+      applyCvFit();
+    }
     function loadCvFrame(lang) {
       currentCvLang = lang;
       const frame = document.getElementById('cv-preview-frame');
@@ -1619,6 +1660,7 @@
       document.querySelectorAll('.cv-tab').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-cv') === lang)));
       const file = lang === 'en' ? 'cv-en.html' : 'cv-th.html';
       if (fullLink) fullLink.setAttribute('href', file);
+      frame.onload = () => applyCvFit();
       if (window.__EMBEDDED_CV__ && window.__EMBEDDED_CV__[lang]) {
         frame.removeAttribute('src');
         frame.srcdoc = window.__EMBEDDED_CV__[lang];
@@ -1631,7 +1673,12 @@
     function printCvFrame() {
       const frame = document.getElementById('cv-preview-frame');
       if (frame && frame.contentWindow) {
-        try { frame.contentWindow.focus(); frame.contentWindow.print(); } catch (e) { window.open(currentCvLang === 'en' ? 'cv-en.html' : 'cv-th.html', '_blank'); }
+        try {
+          const prevFit = cvFitMode;
+          if (prevFit) { cvFitMode = false; applyCvFit(); }
+          frame.contentWindow.focus(); frame.contentWindow.print();
+          if (prevFit) { setTimeout(() => { cvFitMode = true; applyCvFit(); }, 300); }
+        } catch (e) { window.open(currentCvLang === 'en' ? 'cv-en.html' : 'cv-th.html', '_blank'); }
       }
     }
 
@@ -1640,6 +1687,7 @@
       const dict = i18n[currentLang];
       const initLang = langOverride || currentLang;
       const isEmbedded = Boolean(window.__EMBEDDED_CV__);
+      cvFitMode = false;
       document.getElementById('modal-title').textContent = dict.cvModalTitle;
       document.getElementById('modal-body').innerHTML = `<div class="cv-toolbar">
         <div class="cv-tabs" role="group" aria-label="Resume Language">
@@ -1647,6 +1695,7 @@
           <button type="button" class="cv-tab" data-cv="en" aria-pressed="${initLang==='en'}" onclick="loadCvFrame('en')">${dict.cvTabEn}</button>
         </div>
         <div class="cv-actions">
+          <button type="button" id="cv-fit-btn" class="cv-action" onclick="toggleCvFit()">${dict.cvFitBtn}</button>
           ${isEmbedded ? '' : `<a id="cv-open-full" class="cv-action" href="${initLang==='en'?'cv-en.html':'cv-th.html'}" target="_blank" rel="noreferrer">${dict.cvOpenFull}</a>`}
           <button type="button" class="cv-action" onclick="printCvFrame()">${dict.cvPrintBtn}</button>
         </div>
