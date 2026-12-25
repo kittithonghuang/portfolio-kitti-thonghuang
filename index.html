@@ -809,20 +809,26 @@
       </div>
     </section>
 
-    <!-- ========= 01 — IT PROJECTS LEDGER ========= -->
+    <!-- ========= 01 — IT PROJECTS & CERTIFICATES ========= -->
     <section id="work" class="block">
       <div class="container">
         <div class="sec-head-grid">
           <div class="sec-tag mono" data-i18n="sec01Tag">01 — ผลงาน</div>
-          <h2 class="sec-title display" data-i18n="sec01Title">ผลงานและโปรเจกต์ด้านไอที</h2>
+          <h2 class="sec-title display" data-i18n="sec01Title">ผลงาน โปรเจกต์ และวุฒิบัตร</h2>
         </div>
 
         <div class="filter-bar">
-          <span class="filter-hint" data-i18n="projHint">โปรเจกต์พัฒนาจริงพร้อมใช้งาน • คลิกแต่ละรายการเพื่อดูแผนภาพระบบและรายละเอียด</span>
+          <div class="filter-tabs" role="group" aria-label="Filter projects and certificates">
+            <button type="button" class="filter-tab" aria-pressed="true" onclick="filterWork('all', this)" data-i18n="fAll">ทั้งหมด</button>
+            <button type="button" class="filter-tab" aria-pressed="false" onclick="filterWork('project', this)" data-i18n="fProj">โปรเจกต์ IT</button>
+            <button type="button" class="filter-tab" aria-pressed="false" onclick="filterWork('cert', this)" data-i18n="fCert">วุฒิบัตร</button>
+            <button type="button" class="filter-tab" aria-pressed="false" onclick="filterWork('craft', this)" data-i18n="fCraft">วิชาชีพเสริม</button>
+          </div>
+          <span class="filter-hint" data-i18n="projHint">คลิกแต่ละรายการเพื่อดูแผนภาพระบบและภาพวุฒิบัตรขนาดใหญ่</span>
         </div>
 
-        <div class="work-ledger">
-          <button type="button" class="work-row" onclick="openModal('cctv', this)">
+        <div id="proj-ledger" class="work-ledger">
+          <button type="button" class="work-row" data-wcat="project" onclick="openModal('cctv', this)">
             <span class="row-num mono">01</span>
             <div class="row-main">
               <div class="row-title display" data-i18n="w1Title">ระบบแจ้งซ่อมอุปกรณ์ไอทีและเฝ้าระวังกล้องวงจรปิด</div>
@@ -833,7 +839,7 @@
             <span class="row-arrow" aria-hidden="true">↗</span>
           </button>
 
-          <button type="button" class="work-row" onclick="openModal('barber', this)">
+          <button type="button" class="work-row" data-wcat="project" onclick="openModal('barber', this)">
             <span class="row-num mono">02</span>
             <div class="row-main">
               <div class="row-title display" data-i18n="w2Title">แอปจองคิวร้านตัดผม (BarberQueueApp)</div>
@@ -844,42 +850,9 @@
             <span class="row-arrow" aria-hidden="true">↗</span>
           </button>
         </div>
-      </div>
-    </section>
 
-    <!-- ========= 02 — ACTIVITIES, CERTIFICATES & VOCATIONAL CRAFT PHOTO GALLERY ========= -->
-    <section id="activities" class="block">
-      <div class="container">
-        <div class="sec-head-grid">
-          <div class="sec-tag mono" data-i18n="secActTag">02 — กิจกรรม</div>
-          <h2 class="sec-title display" data-i18n="secActTitle">กิจกรรม วุฒิบัตร และวิชาชีพเสริม</h2>
-        </div>
-
-        <div class="filter-bar">
-          <div class="filter-tabs" role="group" aria-label="Filter activities">
-            <button type="button" class="filter-tab" aria-pressed="true" onclick="filterActivities('all', this)" data-i18n="fAll">ทั้งหมด</button>
-            <button type="button" class="filter-tab" aria-pressed="false" onclick="filterActivities('activity', this)" data-i18n="fAct">กิจกรรม</button>
-            <button type="button" class="filter-tab" aria-pressed="false" onclick="filterActivities('cert', this)" data-i18n="fCert">วุฒิบัตร</button>
-            <button type="button" class="filter-tab" aria-pressed="false" onclick="filterActivities('craft', this)" data-i18n="fCraft">วิชาชีพเสริม</button>
-          </div>
-          <span class="filter-hint" data-i18n="filterHint">คลิกที่ภาพเพื่อขยายดูรายละเอียดครบชุด</span>
-        </div>
-
-        <div class="act-gallery-grid">
-          <button type="button" class="act-card" data-acat="activity" onclick="openModal('iot', this)">
-            <div class="act-visual">
-              <img id="img-iot" src="assets/act_iot_project.jpg" alt="ติดตั้งอุปกรณ์โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT ณ ห้องสมุด มรภ.เพชรบูรณ์" class="cover-img" style="object-position:center 30%;" />
-            </div>
-            <div class="act-card-foot">
-              <div>
-                <div class="act-card-title" data-i18n="w3Title">โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT</div>
-                <div class="act-card-sub" data-i18n="w3Sub">ลงมือติดตั้งอุปกรณ์และเดินระบบหน้างาน ณ ห้องสมุด มรภ.เพชรบูรณ์</div>
-              </div>
-              <span class="act-card-tag" data-i18n="cAct">กิจกรรม</span>
-            </div>
-          </button>
-
-          <button type="button" class="act-card" data-acat="cert" onclick="openModal('cert_ai', this)">
+        <div id="cert-grid" class="act-gallery-grid">
+          <button type="button" class="act-card" data-wcat="cert" onclick="openModal('cert_ai', this)">
             <div class="act-visual cert-mat">
               <img id="img-cert-ai" src="assets/cert_ai.jpg" alt="วุฒิบัตรอบรมเชิงปฏิบัติการ AI มรภ.เพชรบูรณ์" />
             </div>
@@ -892,22 +865,7 @@
             </div>
           </button>
 
-          <button type="button" class="act-card" data-acat="activity" onclick="openModal('campus_all', this)">
-            <div class="act-visual collage-3">
-              <div class="c-main"><img id="img-orient" src="assets/act_it_orient.jpg" alt="กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ IT PCRU" style="object-position:center 45%;" /></div>
-              <div class="c-sub"><img id="img-grad" src="assets/act_it_grad.jpg" alt="จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT #ITPCRU" style="object-position:center 42%;" /></div>
-              <div class="c-sub"><img id="img-social" src="assets/act_social_eng.jpg" alt="กิจกรรมวิศวกรสังคม มรภ.เพชรบูรณ์" style="object-position:center 35%;" /></div>
-            </div>
-            <div class="act-card-foot">
-              <div>
-                <div class="act-card-title" data-i18n="w5Title">กิจกรรมสาขา IT และจิตอาสาหอพักนักศึกษา</div>
-                <div class="act-card-sub" data-i18n="w5Sub">รับน้อง IT PCRU, บูธบัณฑิต #ITPCRU, อบรม AI, จิตอาสา และวิศวกรสังคม</div>
-              </div>
-              <span class="act-card-tag" data-i18n="cAct">กิจกรรม</span>
-            </div>
-          </button>
-
-          <button type="button" class="act-card" data-acat="craft" onclick="openModal('craft', this)">
+          <button type="button" class="act-card" data-wcat="craft" onclick="openModal('craft', this)">
             <div class="act-visual collage-4">
               <div class="cert-mini"><img id="img-b1" src="assets/cert_barber_1.jpg" alt="ประกาศนียบัตรตัดผมชาย ระดับ 1 เลขที่ 17" /></div>
               <div class="cert-mini"><img id="img-b2" src="assets/cert_barber_2.jpg" alt="ประกาศนียบัตรตัดผมชาย ระดับ 2 เลขที่ 21" /></div>
@@ -920,6 +878,50 @@
                 <div class="act-card-sub" data-i18n="w6Sub">วิทยาลัยสารพัดช่างเพชรบูรณ์ (ครบ 4 ประกาศนียบัตร) และฝึกปฏิบัติการตัด–ย้อมผม</div>
               </div>
               <span class="act-card-tag" data-i18n="cCraft">วิชาชีพเสริม</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========= 02 — CAMPUS ACTIVITIES PHOTO GALLERY ========= -->
+    <section id="activities" class="block">
+      <div class="container">
+        <div class="sec-head-grid">
+          <div class="sec-tag mono" data-i18n="secActTag">02 — กิจกรรม</div>
+          <h2 class="sec-title display" data-i18n="secActTitle">กิจกรรมในมหาวิทยาลัยและจิตอาสา</h2>
+        </div>
+
+        <div class="filter-bar">
+          <span class="filter-hint" data-i18n="filterHint">ภาพถ่ายกิจกรรมจริง • คลิกที่ภาพเพื่อขยายดูรายละเอียดครบชุด</span>
+        </div>
+
+        <div class="act-gallery-grid">
+          <button type="button" class="act-card" onclick="openModal('iot', this)">
+            <div class="act-visual">
+              <img id="img-iot" src="assets/act_iot_project.jpg" alt="ติดตั้งอุปกรณ์โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT ณ ห้องสมุด มรภ.เพชรบูรณ์" class="cover-img" style="object-position:center 30%;" />
+            </div>
+            <div class="act-card-foot">
+              <div>
+                <div class="act-card-title" data-i18n="w3Title">โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT</div>
+                <div class="act-card-sub" data-i18n="w3Sub">ลงมือติดตั้งอุปกรณ์และเดินระบบหน้างาน ณ ห้องสมุด มรภ.เพชรบูรณ์</div>
+              </div>
+              <span class="act-card-tag" data-i18n="cAct">กิจกรรม</span>
+            </div>
+          </button>
+
+          <button type="button" class="act-card" onclick="openModal('campus_all', this)">
+            <div class="act-visual collage-3">
+              <div class="c-main"><img id="img-orient" src="assets/act_it_orient.jpg" alt="กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ IT PCRU" style="object-position:center 45%;" /></div>
+              <div class="c-sub"><img id="img-grad" src="assets/act_it_grad.jpg" alt="จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT #ITPCRU" style="object-position:center 42%;" /></div>
+              <div class="c-sub"><img id="img-social" src="assets/act_social_eng.jpg" alt="กิจกรรมวิศวกรสังคม มรภ.เพชรบูรณ์" style="object-position:center 35%;" /></div>
+            </div>
+            <div class="act-card-foot">
+              <div>
+                <div class="act-card-title" data-i18n="w5Title">กิจกรรมสาขา IT และจิตอาสาหอพักนักศึกษา</div>
+                <div class="act-card-sub" data-i18n="w5Sub">รับน้อง IT PCRU, บูธบัณฑิต #ITPCRU, อบรม AI, จิตอาสา และวิศวกรสังคม</div>
+              </div>
+              <span class="act-card-tag" data-i18n="cAct">กิจกรรม</span>
             </div>
           </button>
         </div>
@@ -968,7 +970,8 @@
                 <span class="skill-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#f7df1e"/><text x="13" y="17.5" text-anchor="middle" fill="#111111" font-size="10.5" font-weight="800" font-family="sans-serif">JS</text></svg>JavaScript</span>
                 <span class="skill-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="6.5" fill="#777bb4"/><text x="12" y="14.6" text-anchor="middle" fill="#ffffff" font-size="7.8" font-weight="800" font-family="sans-serif">php</text></svg>PHP</span>
                 <span class="skill-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#2563eb"/><text x="12" y="15.8" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="sans-serif">C</text></svg>C</span>
-                <span class="skill-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l1.5 16.5L12 21.5l6.5-2L20 3H4z" fill="#e34f26"/><path d="M12 4.5v15.4l5.2-1.6L18.4 4.5H12z" fill="#264de4"/><path d="M8.5 10l-2 2 2 2M15.5 10l2 2-2 2" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>HTML / CSS</span>
+                <span class="skill-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l1.5 16.5L12 21.5l6.5-2L20 3H4z" fill="#e34f26"/><path d="M8 8.2h8l-.3 2.5H10.5l.2 2.2h4.7l-.5 4.2-2.9.9-2.9-.9-.2-2h2.1l.1 1 1 .3 1-.3.2-1.7H8.6L8 8.2z" fill="#ffffff"/></svg>HTML</span>
+                <span class="skill-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l1.5 16.5L12 21.5l6.5-2L20 3H4z" fill="#264de4"/><path d="M8 8.2h8l-.3 2.4h-5.2l.2 2.1h4.8l-.5 4.3-3 .9-3-.9-.2-2.1h2.1l.1 1.1 1 .3 1-.3.2-1.7H8.7L8 8.2z" fill="#ffffff"/></svg>CSS</span>
                 <span class="skill-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14a7 7 0 0 1 14 0v2H5v-2z" fill="#3ddc84"/><path d="M8.2 7.5L6.5 4.8M15.8 7.5l1.7-2.7" stroke="#3ddc84" stroke-width="1.8" stroke-linecap="round"/><circle cx="9.3" cy="12" r="1" fill="#0a0a0a"/><circle cx="14.7" cy="12" r="1" fill="#0a0a0a"/></svg>Android Studio</span>
               </div>
             </div>
@@ -1162,11 +1165,11 @@
         heroJump: 'ดูผลงาน', heroCv: 'ดูเรซูเม่ 1 หน้า (TH / EN)',
         meta1K: 'ผู้สมัครสหกิจศึกษา', meta1V: 'นายกิตติ ทองห่วง', meta1Sub: 'IT Support • ปี 3 (GPAX 2.83)',
         meta2K: 'ที่ตั้ง / สถานะ', meta2V: 'อ.หนองไผ่ จ.เพชรบูรณ์', meta2Sub: 'พร้อมฝึกงานสหกิจศึกษา (Co-op)',
-        sec01Tag: '01 — ผลงาน', sec01Title: 'ผลงานและโปรเจกต์ด้านไอที',
-        projHint: 'โปรเจกต์พัฒนาจริงพร้อมใช้งาน • คลิกแต่ละรายการเพื่อดูแผนภาพระบบและรายละเอียด',
-        secActTag: '02 — กิจกรรม', secActTitle: 'กิจกรรม วุฒิบัตร และวิชาชีพเสริม',
-        fAll: 'ทั้งหมด', fAct: 'กิจกรรม', fCert: 'วุฒิบัตร', fCraft: 'วิชาชีพเสริม',
-        filterHint: 'คลิกที่ภาพเพื่อขยายดูรายละเอียดครบชุด',
+        sec01Tag: '01 — ผลงาน', sec01Title: 'ผลงาน โปรเจกต์ และวุฒิบัตร',
+        projHint: 'คลิกแต่ละรายการเพื่อดูแผนภาพระบบและภาพวุฒิบัตรขนาดใหญ่',
+        secActTag: '02 — กิจกรรม', secActTitle: 'กิจกรรมในมหาวิทยาลัยและจิตอาสา',
+        fAll: 'ทั้งหมด', fProj: 'โปรเจกต์ IT', fCert: 'วุฒิบัตร', fCraft: 'วิชาชีพเสริม',
+        filterHint: 'ภาพถ่ายกิจกรรมจริง • คลิกที่ภาพเพื่อขยายดูรายละเอียดครบชุด',
         cProj: 'โปรเจกต์ IT', cAct: 'กิจกรรม', cCert: 'วุฒิบัตร', cCraft: 'วิชาชีพเสริม',
         w1Title: 'ระบบแจ้งซ่อมอุปกรณ์ไอทีและเฝ้าระวังกล้องวงจรปิด',
         w1Sub: 'Node.js v24, SQLite WAL, Docker และแจ้งเตือน Telegram Bot รับมือไฟตก–ไฟดับ',
@@ -1228,11 +1231,11 @@
         heroJump: 'View projects', heroCv: 'View 1-Page Resume (TH / EN)',
         meta1K: 'Co-op Applicant', meta1V: 'Kitti Thonghuang', meta1Sub: 'IT Support • Year 3 (GPAX 2.83)',
         meta2K: 'Location / Status', meta2V: 'Nong Phai, Phetchabun', meta2Sub: 'Open for Co-op Internship',
-        sec01Tag: '01 — PROJECTS', sec01Title: 'IT & Software Projects',
-        projHint: 'Hands-on working projects • Click any row to inspect architecture & specs',
-        secActTag: '02 — ACTIVITIES', secActTitle: 'Activities, Certificates & Craft',
-        fAll: 'All', fAct: 'Activities', fCert: 'Certificates', fCraft: 'Vocational Craft',
-        filterHint: 'Click any photo card to expand full gallery',
+        sec01Tag: '01 — WORK', sec01Title: 'Projects & Certificates',
+        projHint: 'Click any item to inspect system architecture or full certificates',
+        secActTag: '02 — ACTIVITIES', secActTitle: 'Campus Activities & Volunteer',
+        fAll: 'All', fProj: 'IT Projects', fCert: 'Certificates', fCraft: 'Vocational Craft',
+        filterHint: 'Real campus photos • Click any photo card to expand full gallery',
         cProj: 'IT Project', cAct: 'Activity', cCert: 'Certificate', cCraft: 'Vocational',
         w1Title: 'CCTV & IT Support Helpdesk',
         w1Sub: 'Node.js v24, SQLite WAL, Docker & Telegram Bot alerts with brownout protection',
@@ -1394,10 +1397,13 @@
       updateControls();
     }
 
-    function filterActivities(cat, btn) {
+    function filterWork(cat, btn) {
       document.querySelectorAll('.filter-tab').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      document.querySelectorAll('.act-card').forEach(card => {
-        const match = cat === 'all' || card.getAttribute('data-acat') === cat;
+      const showProj = cat === 'all' || cat === 'project';
+      const ledger = document.getElementById('proj-ledger');
+      if (ledger) ledger.style.display = showProj ? '' : 'none';
+      document.querySelectorAll('#cert-grid .act-card').forEach(card => {
+        const match = cat === 'all' || card.getAttribute('data-wcat') === cat;
         card.classList.toggle('hidden-act', !match);
       });
     }
