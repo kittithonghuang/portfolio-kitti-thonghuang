@@ -73,7 +73,6 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
-      transition: background-color 220ms ease, color 220ms ease;
     }
 
     :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
@@ -163,9 +162,9 @@
       border-top: 1px solid var(--border);
       padding-top: 22px;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: 1.35fr 0.85fr 1fr;
       gap: 20px;
-      max-width: 780px;
+      max-width: 860px;
     }
     .meta-col-title { font-size: 13.5px; font-weight: 800; color: var(--text); margin-bottom: 2px; }
     .meta-col-sub { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
@@ -389,7 +388,7 @@
       margin: 0 0 26px;
       font-size: clamp(34px, 5vw, 56px);
       line-height: 1.1; font-weight: 800; letter-spacing: -0.025em;
-      max-width: 15ch; text-wrap: balance;
+      max-width: 20ch; text-wrap: balance;
     }
     .big-email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 24px; }
     .big-email {
@@ -440,14 +439,15 @@
     }
     .modal-close:hover { border-color: var(--text); }
     .modal-body { padding: 22px; overflow-y: auto; max-height: calc(100vh - 116px); }
-    .modal-img-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .modal-img-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; align-items: start; }
     .modal-img-grid.single { grid-template-columns: 1fr; }
     .modal-fig {
       margin: 0; background: var(--surface-soft); border: 1px solid var(--border);
       border-radius: 8px; overflow: hidden;
     }
-    .modal-fig img { width: 100%; max-height: 460px; object-fit: contain; display: block; background: #141416; }
-    .modal-fig figcaption { padding: 9px 12px; font-size: 13px; font-weight: 700; color: var(--text-secondary); }
+    .modal-fig img { width: 100%; height: 240px; object-fit: contain; display: block; background: var(--surface-soft); padding: 8px; }
+    .modal-img-grid.single .modal-fig img { height: auto; max-height: 460px; padding: 10px; }
+    .modal-fig figcaption { padding: 9px 12px; font-size: 13px; font-weight: 700; color: var(--text-secondary); border-top: 1px solid var(--border); background: var(--surface); }
     .modal-bullets { margin: 12px 0 0; padding-left: 20px; font-size: 14.5px; color: var(--text-secondary); }
     .modal-bullets li { margin-bottom: 7px; }
 
@@ -661,10 +661,10 @@
             </div>
           </button>
 
-          <!-- CARD 5: RIGHT HALF (REAL UNIVERSITY ACTIVITIES GALLERY — #ITPCRU + ALL) -->
+          <!-- CARD 5: RIGHT HALF (REAL UNIVERSITY ACTIVITIES GALLERY — IT PCRU GROUP + ALL) -->
           <button type="button" class="work-card" data-cat="campus" onclick="openModal('campus_all', this)">
             <div class="work-visual" style="background:#e6e2f5;">
-              <img src="assets/act_it_grad.jpg" alt="กิจกรรมจัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT" class="full-photo" />
+              <img src="assets/act_it_orient.jpg" alt="กิจกรรมสาขาวิชาเทคโนโลยีสารสนเทศ มรภ.เพชรบูรณ์" class="full-photo" style="object-position: center 45%;" />
             </div>
             <div class="work-footer">
               <div>
@@ -873,7 +873,7 @@
 
   <!-- Hidden image bank for campus gallery modal -->
   <div style="display:none;" aria-hidden="true">
-    <img id="img-orient" src="assets/act_it_orient.jpg" alt="" />
+    <img id="img-grad" src="assets/act_it_grad.jpg" alt="" />
     <img id="img-social" src="assets/act_social_eng.jpg" alt="" />
   </div>
 
@@ -990,7 +990,7 @@
         c11: 'GESC103 IT for Life', c12: 'SCIT206 Programming for Data Analytics',
         enrolledChips: '<span class="enrolled-chip">SCCS406 Internet of Things (IoT)</span><span class="enrolled-chip">SCIT205 Mobile Application Development</span><span class="enrolled-chip">SCIT304 SOA &amp; Web Services</span><span class="enrolled-chip">SCIT105 IT Research Project 1</span><span class="enrolled-chip">SCIT108 IT Internship Preparation</span><span class="enrolled-chip">STAT112 Introductory Statistics &amp; Research</span>',
         actList: '<li><span><strong>Smart Tree Area Development Project (IoT)</strong> — On-site setup at PCRU Library</span><span class="dt">IoT Project</span></li><li><span><strong>IT Graduation Booth Coordinator (#ITPCRU)</strong></span><span class="dt num">Nov 2026</span></li><li><span><strong>AI Practical Lab Workshop</strong> — IT Computer Lab, PCRU</span><span class="dt num">Jul 2026</span></li><li><span><strong>Dormitory Volunteer "We Do Good with Our Hearts"</strong> — Teamwork &amp; student unity</span><span class="dt num">Aug 2025</span></li><li><span><strong>Campus Anti-Drug Awareness Campaign</strong> — PCRU</span><span class="dt num">Aug 2025</span></li><li><span><strong>IT Department Orientation Staff (IT PCRU)</strong></span><span class="dt num">Jul 2025</span></li><li><span><strong>Social Engineer Innovation Program</strong> — PCRU</span><span class="dt num">Aug 2024</span></li>',
-        contactLabel: 'Contact', contactHeading: 'Ready for a Co-op Internship<br/>Let’s get in touch',
+        contactLabel: 'Contact', contactHeading: 'Ready for a Co&#8209;op Internship<br/>Let’s get in touch',
         copyBtn: 'Copy email', telLink: 'Tel. 092-612-9196', addrInline: '37 Moo 3, Huai Pong, Nong Phai, Phetchabun',
         footerNote: 'Crafted with care • IT Support Co-op Portfolio', closeBtn: 'Close (ESC)',
         modeDark: 'Dark', modeLight: 'Light', toastPrefix: 'Copied: '
@@ -1095,14 +1095,14 @@
         bodyEl.innerHTML = `<div class="modal-img-grid single"><figure class="modal-fig"><img src="${getImgSrc('[onclick*="cert_ai"] img')}" alt="" /><figcaption>${dict.w4Sub}</figcaption></figure></div>`;
       } else if (id === 'campus_all') {
         titleEl.textContent = dict.w5Title;
-        const gradSrc = getImgSrc('[onclick*="campus_all"] img');
-        const orientSrc = document.getElementById('img-orient').src;
+        const orientSrc = getImgSrc('[onclick*="campus_all"] img');
+        const gradSrc = document.getElementById('img-grad').src;
         const socialSrc = document.getElementById('img-social').src;
         const iotSrc = getImgSrc('[onclick*="iot"] img');
         bodyEl.innerHTML = `<div class="modal-img-grid">
-          <figure class="modal-fig"><img src="${gradSrc}" alt="" /><figcaption>${currentLang==='th'?'จัดเตรียมบูธงานบัณฑิตสาขา IT (#ITPCRU) — พ.ย. 2569':'IT Graduation Booth (#ITPCRU) — Nov 2026'}</figcaption></figure>
-          <figure class="modal-fig"><img src="${iotSrc}" alt="" /><figcaption>${currentLang==='th'?'โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT — ห้องสมุด มรภ.เพชรบูรณ์':'Smart Tree IoT Project — PCRU Library'}</figcaption></figure>
           <figure class="modal-fig"><img src="${orientSrc}" alt="" /><figcaption>${currentLang==='th'?'กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ — ก.ค. 2568':'IT Department Orientation — Jul 2025'}</figcaption></figure>
+          <figure class="modal-fig"><img src="${iotSrc}" alt="" /><figcaption>${currentLang==='th'?'โครงการพัฒนาพื้นที่ต้นไม้แบบระบบ IoT — ห้องสมุด มรภ.เพชรบูรณ์':'Smart Tree IoT Project — PCRU Library'}</figcaption></figure>
+          <figure class="modal-fig"><img src="${gradSrc}" alt="" /><figcaption>${currentLang==='th'?'จัดเตรียมบูธงานบัณฑิตสาขา IT (#ITPCRU) — พ.ย. 2569':'IT Graduation Booth (#ITPCRU) — Nov 2026'}</figcaption></figure>
           <figure class="modal-fig"><img src="${socialSrc}" alt="" /><figcaption>${currentLang==='th'?'กิจกรรมวิศวกรสังคม ผู้สร้างนวัตกรรมเพื่อสังคม — ส.ค. 2567':'Social Engineer Innovation Program — Aug 2024'}</figcaption></figure>
         </div><p style="margin:0;font-size:14px;color:var(--text-secondary);">${currentLang==='th'?'รวมถึงการอบรมด้าน AI ในห้องปฏิบัติการคอมพิวเตอร์ (ก.ค. 2569), กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด (ส.ค. 2568) และกิจกรรมจิตอาสา "เราทำความ ดี ด้วยหัวใจ" ของหอพักนักศึกษา (ส.ค. 2568)':'Also includes AI Lab Workshop (Jul 2026), Campus Anti-Drug Campaign (Aug 2025), and Dormitory Volunteer "We Do Good with Our Hearts" (Aug 2025).'}</p>`;
       } else if (id === 'craft') {
