@@ -1171,14 +1171,13 @@
           </button>
 
           <button type="button" class="act-card" onclick="openModal('campus_all', this)">
-            <div class="act-visual collage-2">
-              <div class="c-pane"><img id="img-grad" src="assets/act_it_grad.jpg" alt="จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT #ITPCRU" style="object-position:center 32%;" /></div>
-              <div class="c-pane"><img id="img-orient" src="assets/act_it_orient.jpg" alt="กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ IT PCRU" style="object-position:center 45%;" /></div>
+            <div class="act-visual">
+              <img id="img-orient" src="assets/act_it_orient.jpg" alt="กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ IT PCRU" class="cover-img" style="object-position:center 45%;" />
             </div>
             <div class="act-card-foot">
               <div>
                 <div class="act-card-title" data-i18n="w5Title">กิจกรรมสาขา IT และจิตอาสาหอพักนักศึกษา</div>
-                <div class="act-card-sub" data-i18n="w5Sub">รับน้อง IT PCRU, บูธบัณฑิต #ITPCRU, อบรม AI และจิตอาสาหอพักนักศึกษา</div>
+                <div class="act-card-sub" data-i18n="w5Sub">รับน้อง IT PCRU, อบรม AI ในห้องแล็บ และจิตอาสาหอพักนักศึกษา</div>
               </div>
               <span class="act-card-tag" data-i18n="cAct">กิจกรรม</span>
             </div>
@@ -1447,7 +1446,7 @@
         w4Title: 'วุฒิบัตรอบรมเชิงปฏิบัติการ AI',
         w4Sub: 'สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มรภ.เพชรบูรณ์ (20 มิ.ย. 2567)',
         w5Title: 'กิจกรรมสาขา IT และจิตอาสาหอพักนักศึกษา',
-        w5Sub: 'รับน้อง IT PCRU, บูธบัณฑิต #ITPCRU, อบรม AI และจิตอาสาหอพักนักศึกษา',
+        w5Sub: 'รับน้อง IT PCRU, อบรม AI ในห้องแล็บ และจิตอาสาหอพักนักศึกษา',
         w6Title: 'วิชาชีพเสริม: ตัดผมชาย ระดับ 1–2 (300 ชั่วโมง)',
         w6Sub: 'วิทยาลัยสารพัดช่างเพชรบูรณ์ (ครบ 4 ประกาศนียบัตร) และฝึกปฏิบัติการตัด–ย้อมผม',
         sec02Tag: '03 — ความสามารถ', sec02Title: 'ผมช่วยทีม IT Support ทำอะไรได้บ้าง',
@@ -1521,7 +1520,7 @@
         w4Title: 'AI Workshop Official Certificate',
         w4Sub: 'Academic Resource & IT Center, PCRU (June 20, 2024)',
         w5Title: 'IT Department & Dormitory Volunteer Activities',
-        w5Sub: 'IT PCRU Orientation, #ITPCRU Graduation Booth, AI Lab & Dormitory Volunteer',
+        w5Sub: 'IT PCRU Orientation, AI Lab Workshop & Dormitory Volunteer',
         w6Title: 'Vocational Craft: Men’s Barbering Levels 1–2 (300 Hours)',
         w6Sub: 'Phetchabun Polytechnic College (4 Certificates) & Hair Cutting–Coloring Workshop',
         sec02Tag: '03 — CAPABILITIES', sec02Title: 'How I Can Support Your IT Team',
@@ -1835,9 +1834,8 @@
       } else if (id === 'campus_all') {
         titleEl.textContent = isTh ? 'กิจกรรมสาขาและจิตอาสา' : 'Campus & Volunteer Activities';
         bodyEl.innerHTML = renderEditorialModal({
-          media: `<div class="modal-img-grid">
-            <figure class="modal-fig"><img src="${document.getElementById('img-orient').src}" alt="" /><figcaption>${isTh ? 'กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ — ก.ค. 2568' : 'IT Department Orientation — Jul 2025'}</figcaption></figure>
-            <figure class="modal-fig"><img src="${document.getElementById('img-grad').src}" alt="" /><figcaption>${isTh ? 'จัดเตรียมบูธงานบัณฑิตสาขา IT (#ITPCRU) — พ.ย. 2569' : 'IT Graduation Booth (#ITPCRU) — Nov 2026'}</figcaption></figure>
+          media: `<div class="modal-img-grid single">
+            <figure class="modal-fig"><img src="${document.getElementById('img-orient').src}" alt="" /><figcaption>${isTh ? 'กิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (IT PCRU) — ก.ค. 2568' : 'IT Department Orientation (IT PCRU) — Jul 2025'}</figcaption></figure>
           </div>`,
           heading: dict.w5Title,
           org: isTh ? 'สาขาวิชาเทคโนโลยีสารสนเทศ และหอพักนักศึกษา มหาวิทยาลัยราชภัฏเพชรบูรณ์' : 'IT Department & Student Dormitory, Phetchabun Rajabhat University',
@@ -1845,8 +1843,8 @@
           outcome: isTh ? 'การทำงานเป็นทีม ความสามัคคีในหอพัก และการประสานงานจัดกิจกรรมจริง' : 'Cross-team coordination, dormitory unity, and hands-on campus event execution',
           detailLabel: isTh ? 'กิจกรรมที่เข้าร่วมทั้งหมด' : 'Included Activities',
           prose: isTh
-            ? 'ร่วมจัดและดูแลกิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (ก.ค. 2568), จัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT #ITPCRU (พ.ย. 2569), อบรมด้าน AI ในห้องปฏิบัติการคอมพิวเตอร์ (ก.ค. 2569), กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด (ส.ค. 2568) และกิจกรรมจิตอาสา "เราทำความ ดี ด้วยหัวใจ" ของหอพักนักศึกษา (ส.ค. 2568)'
-            : 'Participated in IT Department Orientation (Jul 2025), #ITPCRU Graduation Booth setup (Nov 2026), AI Computer Lab Workshop (Jul 2026), Campus Anti-Drug Campaign (Aug 2025), and Dormitory Volunteer "We Do Good with Our Hearts" (Aug 2025).'
+            ? 'ร่วมจัดและดูแลกิจกรรมรับน้องสาขาวิชาเทคโนโลยีสารสนเทศ (ก.ค. 2568), อบรมด้าน AI ในห้องปฏิบัติการคอมพิวเตอร์ (ก.ค. 2569), กิจกรรมเดินรณรงค์ต่อต้านยาเสพติด (ส.ค. 2568), ร่วมประสานงานจัดเตรียมบูธงานแสดงความยินดีบัณฑิตสาขา IT (พ.ย. 2569) และกิจกรรมจิตอาสา "เราทำความ ดี ด้วยหัวใจ" ของหอพักนักศึกษา (ส.ค. 2568)'
+            : 'Participated in IT Department Orientation (Jul 2025), AI Computer Lab Workshop (Jul 2026), Campus Anti-Drug Campaign (Aug 2025), #ITPCRU Graduation Booth coordination (Nov 2026), and Dormitory Volunteer "We Do Good with Our Hearts" (Aug 2025).'
         });
       } else if (id === 'craft') {
         titleEl.textContent = isTh ? 'ประกาศนียบัตรวิชาชีพเสริม (300 ชม.)' : 'Vocational Training Certificates (300 Hours)';
