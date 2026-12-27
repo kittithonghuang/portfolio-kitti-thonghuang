@@ -466,6 +466,19 @@
     html[data-theme="light"] .dev-status-badge {
       border-radius: 999px; background: #fef3c7; color: #b45309; border-color: #f59e0b;
     }
+    .live-status-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 9px; padding: 3px 10px; border-radius: 2px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em;
+      background: rgba(34, 197, 94, 0.14); color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.42);
+    }
+    .live-status-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #22c55e; display: inline-block;
+    }
+    html[data-theme="light"] .live-status-badge {
+      border-radius: 999px; background: #dcfce7; color: #15803d; border-color: #22c55e;
+    }
 
     /* ========= 02 — ACTIVITIES & CERTIFICATES PHOTO GALLERY ========= */
     .act-gallery-grid {
@@ -1082,6 +1095,18 @@
             <span class="row-year mono">2026</span>
             <span class="row-arrow" aria-hidden="true">↗</span>
           </button>
+
+          <button type="button" class="work-row" data-wcat="project" onclick="openModal('cctv_monitor', this)">
+            <span class="row-num mono">03</span>
+            <div class="row-main">
+              <div class="row-title display" data-i18n="w03Title">ระบบจัดการกล้องวงจรปิด เราเตอร์ และ AI ตรวจจับคน (CCTV &amp; Router Monitor)</div>
+              <div class="row-sub" data-i18n="w03Sub">Python, YOLO11n AI, ONVIF/RTSP, Windows &amp; Linux Server, Tailscale VPN และแอป Android (สแกน QR)</div>
+              <span class="live-status-badge"><span class="live-status-dot" aria-hidden="true"></span><span data-i18n="statusLive">เผยแพร่บน GitHub (v1.0.0)</span></span>
+            </div>
+            <span class="row-cat" data-i18n="cProj">โปรเจกต์ IT</span>
+            <span class="row-year mono">2026</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </button>
         </div>
 
         <div id="cert-grid" class="act-gallery-grid">
@@ -1458,7 +1483,7 @@
         secActTag: '02 — กิจกรรม', secActTitle: 'กิจกรรมในมหาวิทยาลัยและจิตอาสา',
         fAll: 'ทั้งหมด', fProj: 'โปรเจกต์ IT', fCert: 'วุฒิบัตร', fCraft: 'วิชาชีพเสริม',
         filterHint: 'ภาพถ่ายกิจกรรมจริง • คลิกที่ภาพเพื่อขยายดูรายละเอียดครบชุด',
-        cProj: 'โปรเจกต์ IT', cAct: 'กิจกรรม', cCert: 'วุฒิบัตร', cCraft: 'วิชาชีพเสริม', statusDev: 'กำลังพัฒนา',
+        cProj: 'โปรเจกต์ IT', cAct: 'กิจกรรม', cCert: 'วุฒิบัตร', cCraft: 'วิชาชีพเสริม', statusDev: 'กำลังพัฒนา', statusLive: 'เผยแพร่บน GitHub (v1.0.0)',
         wAiCommTitle: 'โครงการอบรม Smart Communication & AI',
         wAiCommSub: 'ผู้ช่วยวิทยากร (MOU มรภ.เพชรบูรณ์ × อบต.ดงมูลเหล็ก) • 55 คน • 13 ก.ค. 2569',
         cCommTag: 'ผู้ช่วยวิทยากร · 55 คน', cIotTag: 'ติดตั้ง Smart Office จริง',
@@ -1475,6 +1500,8 @@
         w1Sub: 'Node.js v24, SQLite WAL, Docker และแจ้งเตือน Telegram Bot รับมือไฟตก–ไฟดับ',
         w2Title: 'แอปจองคิวร้านตัดผม (BarberQueueApp)',
         w2Sub: 'Android Studio, Java, SQLite, ปักหมุด Google Maps และปุ่มโทรด่วน',
+        w03Title: 'ระบบจัดการกล้องวงจรปิด เราเตอร์ และ AI ตรวจจับคน (CCTV & Router Monitor)',
+        w03Sub: 'Python, YOLO11n AI, ONVIF/RTSP, Windows & Linux Server, Tailscale VPN และแอป Android (สแกน QR)',
         w3Title: 'โครงการต้นแบบระบบ IoT (Smart Office)',
         w3Sub: 'ควบคุมไฟฟ้า–แอร์ผ่านอินเทอร์เน็ต ณ อบต.ดงมูลเหล็ก • 11–12 มิ.ย. 2568',
         w4Title: 'วุฒิบัตรอบรมเชิงปฏิบัติการ AI',
@@ -1538,7 +1565,7 @@
         secActTag: '02 — ACTIVITIES', secActTitle: 'Campus Activities & Volunteer',
         fAll: 'All', fProj: 'IT Projects', fCert: 'Certificates', fCraft: 'Vocational Craft',
         filterHint: 'Real campus photos • Click any photo card to expand full gallery',
-        cProj: 'IT Project', cAct: 'Activity', cCert: 'Certificate', cCraft: 'Vocational', statusDev: 'In Development',
+        cProj: 'IT Project', cAct: 'Activity', cCert: 'Certificate', cCraft: 'Vocational', statusDev: 'In Development', statusLive: 'Published on GitHub (v1.0.0)',
         wAiCommTitle: 'Smart Communication & AI Workshop',
         wAiCommSub: 'Student TA (PCRU × Dong Mun Lek SAO MOU) • 55 Attendees • Jul 13, 2026',
         cCommTag: 'TA · 55 Attendees', cIotTag: 'Smart Office Pilot',
@@ -1555,6 +1582,8 @@
         w1Sub: 'Node.js v24, SQLite WAL, Docker & Telegram Bot alerts with brownout protection',
         w2Title: 'BarberQueueApp (Android)',
         w2Sub: 'Android Studio, Java, SQLite, Google Maps Pin & Click-to-Dial',
+        w03Title: 'CCTV & Router Monitor (AI Detection & Multi-Platform Suite)',
+        w03Sub: 'Python, YOLO11n AI, ONVIF/RTSP, Windows & Linux Server, Tailscale VPN & Android App (QR Sync)',
         w3Title: 'Smart Office IoT Pilot Project',
         w3Sub: 'Internet-controlled lighting & AC at Dong Mun Lek SAO • Jun 11–12, 2025',
         w4Title: 'AI Workshop Official Certificate',
@@ -1650,6 +1679,30 @@
       <text x="650" y="102" fill="#ffffff" font-size="13.5" font-weight="700" font-family="sans-serif">GPS Coordinates</text>
       <text x="650" y="132" fill="#a3a3a3" font-size="12" font-family="sans-serif">Java 17 • Android Studio</text>
       <text x="650" y="160" fill="#888" font-size="11" font-family="monospace">Zero Maps API Cost</text>
+    </svg></div>`;
+
+    const cctvMonitorSvg = `<div class="modal-diagram"><svg viewBox="0 0 820 260" width="100%" aria-hidden="true" style="display:block;">
+      <rect width="820" height="260" fill="#0d0d0d"/>
+      <rect x="28" y="28" width="220" height="204" rx="4" fill="#171717" stroke="#2c2c2c"/>
+      <text x="48" y="60" fill="#d4ff00" font-size="12" font-weight="700" font-family="monospace">01 / IP CAMERAS + LAN</text>
+      <circle cx="56" cy="96" r="5" fill="#4ade80"/><text x="72" y="101" fill="#f5f5f5" font-size="13" font-weight="700" font-family="sans-serif">ONVIF Auto-Discover</text>
+      <circle cx="56" cy="128" r="5" fill="#4ade80"/><text x="72" y="133" fill="#f5f5f5" font-size="13" font-weight="700" font-family="sans-serif">RTSP Stream + VLC</text>
+      <circle cx="56" cy="160" r="5" fill="#38bdf8"/><text x="72" y="165" fill="#f5f5f5" font-size="13" font-weight="700" font-family="sans-serif">Router Ping Health</text>
+      <text x="48" y="206" fill="#888" font-size="11.5" font-family="monospace">Unlimited Multi-Camera</text>
+      <path d="M248 130 L294 130" stroke="#d4ff00" stroke-width="2" stroke-dasharray="4 4"/>
+      <rect x="294" y="42" width="234" height="176" rx="4" fill="#171717" stroke="#d4ff00"/>
+      <text x="314" y="74" fill="#d4ff00" font-size="12" font-weight="700" font-family="monospace">02 / AI &amp; SERVER CORE</text>
+      <text x="314" y="106" fill="#ffffff" font-size="15" font-weight="700" font-family="sans-serif">Python + YOLO11n AI</text>
+      <text x="314" y="132" fill="#a3a3a3" font-size="12.5" font-family="sans-serif">Motion Pre-Filter • H.264 MP4</text>
+      <text x="314" y="158" fill="#a3a3a3" font-size="12.5" font-family="sans-serif">Windows Tray + Linux systemd</text>
+      <text x="314" y="188" fill="#4ade80" font-size="11.5" font-family="monospace">HTTP :8088 + Tailscale VPN</text>
+      <path d="M528 130 L570 130" stroke="#d4ff00" stroke-width="2" stroke-dasharray="4 4"/>
+      <rect x="570" y="42" width="222" height="176" rx="4" fill="#d4ff00"/>
+      <text x="590" y="76" fill="#0a0a0a" font-size="12" font-weight="700" font-family="monospace">03 / MOBILE + ALERTS</text>
+      <text x="590" y="110" fill="#0a0a0a" font-size="16" font-weight="800" font-family="sans-serif">Android App + QR</text>
+      <text x="590" y="136" fill="#1c1c1c" font-size="12.5" font-weight="600" font-family="sans-serif">Live MJPEG &amp; Replay Clips</text>
+      <text x="590" y="164" fill="#1c1c1c" font-size="12.5" font-weight="600" font-family="sans-serif">Telegram Photo + Video</text>
+      <text x="590" y="192" fill="#1c1c1c" font-size="11.5" font-family="monospace">v1.0.0 Open Source on GitHub</text>
     </svg></div>`;
 
     const modalCopy = {
@@ -1802,6 +1855,27 @@
           bulletsHtml: isTh
             ? '<ul class="modal-bullets"><li><strong>ครบ 4 หน้าจอใช้งานจริง</strong>หน้าจองคิวพร้อมปิดเวลาที่ถูกจองอัตโนมัติ, บัตรคิวของฉัน, หน้าจัดการคิวสำหรับร้าน (เรียกคิวถัดไป) และหน้าแก้ไขพิกัดร้าน</li><li><strong>ปักหมุดและนำทาง Google Maps ฟรี</strong>บันทึกพิกัด GPS ลง SQLite เปิดหมุดและนำทางผ่าน Google Maps Intent ได้ทันที</li><li><strong>ปุ่มโทรด่วน (Click-to-Dial)</strong>กดโทรหาช่างเพื่อจองทันที หรือให้ร้านโทรตามลูกค้าเมื่อถึงคิว (<code>Intent.ACTION_DIAL</code>)</li></ul>'
             : '<ul class="modal-bullets"><li><strong>4 Complete Screens</strong>Booking with auto-locked booked slots, My Queue card, Admin Queue Board (Call Next), and Shop Pin Editor.</li><li><strong>Free Google Maps Pin & Navigation</strong>Saves GPS coordinates in SQLite and launches pins/directions via native Android Intent with zero API billing.</li><li><strong>One-Tap Click-to-Dial</strong>Instant phone actions (<code>Intent.ACTION_DIAL</code>) for direct bookings or calling queued customers.</li></ul>'
+        });
+      } else if (id === 'cctv_monitor') {
+        titleEl.textContent = isTh ? '03 — รายละเอียดโปรเจกต์ CCTV & AI' : '03 — CCTV & AI Suite Details';
+        bodyEl.innerHTML = renderEditorialModal({
+          media: cctvMonitorSvg,
+          statusHtml: `<div style="margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;"><span class="live-status-badge" style="margin-top:0;"><span class="live-status-dot"></span>${isTh ? 'สถานะ: เผยแพร่บน GitHub (v1.0.0)' : 'Status: Published on GitHub (v1.0.0)'}</span><a href="https://github.com/kittithonghuang/cctv-router-monitor" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:var(--accent);text-decoration:underline;">GitHub Repo ↗</a><a href="https://github.com/kittithonghuang/cctv-router-monitor/releases/tag/v1.0.0" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:var(--text-secondary);text-decoration:underline;">${isTh ? 'ดาวน์โหลด APK / Windows / Linux ↗' : 'Download APK / Windows / Linux ↗'}</a></div>`,
+          heading: isTh ? 'ระบบจัดการกล้องวงจรปิด เราเตอร์ และ AI ตรวจจับคน (CCTV & Router Monitor)' : 'CCTV & Router Monitor — AI Person Detection & Multi-Platform Suite',
+          org: 'Python · YOLO11n · OpenCV · ONVIF/RTSP · PowerShell · Linux systemd · Android Studio · Tailscale VPN',
+          outcomeLabel: isTh ? 'จุดเด่นของระบบครบวงจร' : 'Key System Outcome',
+          outcome: isTh ? 'ใช้งานได้จริงทั้ง Windows, Linux (24 ชม.) และแอป Android โดยไม่เสียค่ารายเดือน พร้อมส่งภาพ+คลิปเตือนเข้า Telegram ทันที' : 'Production-ready Windows, 24/7 Linux & Android monitoring suite with zero monthly fees and instant Telegram photo+clip alerts',
+          specs: [
+            { icon: 'role', k: isTh ? 'บทบาท' : 'Role', v: isTh ? 'ออกแบบระบบ พัฒนา Desktop/Linux/Android และวางเครือข่าย' : 'System Architecture, Desktop/Linux/Android Dev & Networking' },
+            { icon: 'date', k: isTh ? 'เวอร์ชัน / ปี' : 'Release / Year', v: isTh ? 'v1.0.0 บน GitHub • 2569' : 'v1.0.0 on GitHub • 2026' }
+          ],
+          detailLabel: isTh ? 'รายละเอียดฟีเจอร์สำคัญ' : 'Key Technical Features',
+          prose: isTh
+            ? 'ชุดซอฟต์แวร์ดูแลกล้องวงจรปิด IP Camera และเราเตอร์ภายในบ้านแบบครบวงจร ค้นหากล้องอัตโนมัติผ่าน LAN/ONVIF ประมวลผล AI ตรวจจับบุคคลแบบประหยัดทรัพยากร พร้อมดูสดและย้อนหลังผ่านมือถือทั้งในบ้านและนอกบ้านผ่าน Tailscale VPN'
+            : 'Complete cross-platform home IP camera and router monitoring suite featuring automatic LAN/ONVIF discovery, low-CPU AI person detection, VLC live viewing, and remote mobile playback via Tailscale VPN.',
+          bulletsHtml: isTh
+            ? '<ul class="modal-bullets"><li><strong>AI ตรวจจับบุคคลประหยัดทรัพยากร (YOLO11n + Motion Pre-Filter)</strong>คัดกรองการเคลื่อนไหวก่อนส่งวิเคราะห์ AI บันทึกคลิป H.264 MP4 อัตโนมัติ และส่งภาพนิ่ง+คลิปพร้อมเวลา พ.ศ. เข้า Telegram ทันที รองรับคำสั่ง <code>/snap</code>, <code>/clip</code>, <code>/status</code></li><li><strong>รองรับทั้ง Windows และ Linux 24 ชม.</strong>ฝั่ง Windows มี GUI ภาษาไทย, ป้ายสถานะลอยเมื่อพับเก็บเบื้องหลัง และดูสดผ่าน VLC ส่วนฝั่ง Linux มีสคริปต์ติดตั้งอัตโนมัติ, บริการ <code>systemd</code> และตั้งค่า Tailscale VPN</li><li><strong>แอปมือถือ Android + ซิงก์ด้วย QR Code คู่</strong>พัฒนาบน Android Studio (Material 3) มีปุ่มสแกน QR เชื่อม IP บ้าน/VPN อัตโนมัติ ดูภาพสด MJPEG และเปิดดูคลิปย้อนหลังได้ทันที</li></ul>'
+            : '<ul class="modal-bullets"><li><strong>Low-CPU AI Person Detection (YOLO11n + Motion Pre-Filter)</strong>Filters motion before running YOLO11n inference, records H.264 MP4 clips, and pushes annotated photos + videos to Telegram with interactive <code>/snap</code>, <code>/clip</code>, and <code>/status</code> commands.</li><li><strong>Cross-Platform Windows &amp; 24/7 Linux Server</strong>Windows desktop GUI with background floating status badge &amp; VLC live view; turnkey Linux package with <code>install.sh</code>, <code>systemd</code> 24/7 daemon, and Tailscale VPN setup.</li><li><strong>Native Android Viewer App + Dual QR Sync</strong>Material 3 Android Studio app with built-in QR scanner to sync LAN/VPN endpoints automatically, live MJPEG viewing, and recordings replay gallery.</li></ul>'
         });
       } else if (id === 'ai_community') {
         titleEl.textContent = isTh ? 'รายละเอียดกิจกรรมบริการวิชาการ' : 'Community Academic Service Details';
