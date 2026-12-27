@@ -4,6 +4,15 @@
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <script>
+      (function () {
+        var p = location.pathname;
+        var dir = p.endsWith('/') ? p : (p.endsWith('.html') ? p.slice(0, p.lastIndexOf('/') + 1) : p + '/');
+        var b = document.createElement('base');
+        b.href = dir;
+        document.head.appendChild(b);
+      })();
+    </script>
     <title>BarberQueue</title>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
