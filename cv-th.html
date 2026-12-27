@@ -57,10 +57,10 @@
     .cv-header {
       background: #1b365d;
       color: #ffffff;
-      padding: 18px 26px;
+      padding: 22px 28px;
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
     }
     .photo-box {
       width: 96px;
@@ -86,16 +86,16 @@
     }
     .cv-header .lead { margin: 8px 0 0; font-size: 12px; line-height: 1.55; opacity: 0.92; }
     .cv-body { display: grid; grid-template-columns: 33% 67%; }
-    .sidebar { background: #f8fafc; border-right: 1px solid #cbd5e1; padding: 16px 16px; }
-    .main { padding: 16px 22px; }
-    section { margin-bottom: 13px; }
+    .sidebar { background: #f8fafc; border-right: 1px solid #cbd5e1; padding: 20px 18px; }
+    .main { padding: 20px 24px; }
+    section { margin-bottom: 18px; }
     section:last-child { margin-bottom: 0; }
     h2 {
-      margin: 0 0 6px;
-      padding-bottom: 3px;
+      margin: 0 0 8px;
+      padding-bottom: 4px;
       border-bottom: 1.5px solid #1b365d;
       color: #1b365d;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
     }
     .contact-list { list-style: none; padding: 0; margin: 0; font-size: 12px; }
@@ -112,9 +112,9 @@
       padding: 2px 7.5px;
       font-size: 11.5px;
     }
-    .bullet-list { margin: 3px 0 0; padding-left: 16px; font-size: 11.6px; line-height: 1.46; color: #334155; }
-    .bullet-list li { margin-bottom: 2px; }
-    .entry { padding-left: 11px; border-left: 2px solid #1b365d; margin-bottom: 9px; }
+    .bullet-list { margin: 4px 0 0; padding-left: 16px; font-size: 12px; line-height: 1.55; color: #334155; }
+    .bullet-list li { margin-bottom: 3px; }
+    .entry { padding-left: 11px; border-left: 2px solid #1b365d; margin-bottom: 12px; }
     .entry:last-child { margin-bottom: 0; }
     .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
     .entry-title { font-size: 13px; font-weight: 700; color: #0f172a; margin: 0; }
@@ -157,7 +157,7 @@
         <h1>นายกิตติ ทองห่วง</h1>
         <div class="subname">Kitti Thonghuang</div>
         <div class="role-pill">ตำแหน่งที่สมัคร: IT Support / เจ้าหน้าที่สนับสนุนด้านเทคโนโลยีสารสนเทศ</div>
-        <p class="lead">นักศึกษาชั้นปีที่ 3 สาขาวิชาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏเพชรบูรณ์ (GPAX 2.83) เด่นด้านระบบเครือข่ายคอมพิวเตอร์ (A) ความมั่นคงปลอดภัยสารสนเทศ (A) ระบบปฏิบัติการและการซ่อมบำรุง (B+) พร้อมผลงานพัฒนาเว็บ Helpdesk และแอปพลิเคชัน Android</p>
+        <p class="lead">นักศึกษาชั้นปีที่ 3 สาขาวิชาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏเพชรบูรณ์ (GPAX 2.83) เด่นด้านระบบเครือข่ายคอมพิวเตอร์ (A) ความมั่นคงปลอดภัยสารสนเทศ (A) ระบบปฏิบัติการและการซ่อมบำรุง (B+) พร้อมผลงานพัฒนาระบบจัดการกล้องวงจรปิด เราเตอร์ และ AI ตรวจจับคน (Windows/Linux/Android) รวมถึงแอปพลิเคชัน Android</p>
       </div>
     </header>
 
@@ -247,17 +247,6 @@
             <ul class="bullet-list">
               <li>พัฒนาชุดซอฟต์แวร์ดูแลกล้อง IP (ONVIF/RTSP) และเราเตอร์ครบทั้ง Windows, Linux (<code>systemd</code> 24 ชม.) และแอป Android (สแกน QR เชื่อมต่อ LAN/VPN)</li>
               <li>ผสาน AI ตรวจจับคน YOLO11n พร้อมตัวกรองความเคลื่อนไหว บันทึกวิดีโอ H.264 และส่งภาพ+คลิปแจ้งเตือน Telegram อัตโนมัติ (เผยแพร่บน GitHub)</li>
-            </ul>
-          </div>
-
-          <div class="entry">
-            <div class="entry-head">
-              <h3 class="entry-title">ระบบแจ้งซ่อมอุปกรณ์ไอทีและเฝ้าระวังกล้องวงจรปิด (CCTV &amp; IT Support Helpdesk)</h3>
-              <span class="entry-date">Node.js • SQLite • Docker • Telegram Bot</span>
-            </div>
-            <ul class="bullet-list">
-              <li>พัฒนาเว็บแจ้งซ่อมอุปกรณ์ไอทีและกล้องวงจรปิดพร้อมเมนูแถบข้างพับได้ ติดตามสถานะงาน และส่งแจ้งเตือนอัตโนมัติผ่าน Telegram Bot</li>
-              <li>ออกแบบระบบรับมือไฟตกชั่วคราว (Debounce ลดแจ้งเตือนรัว) และรวมแจ้งเตือนไฟดับทั้งโซน พร้อม Docker และ SQLite โหมด WAL</li>
             </ul>
           </div>
 
