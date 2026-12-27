@@ -15,7 +15,11 @@ const MIME = {
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
-  '.webp': 'image/webp'
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.ttf': 'font/ttf',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2'
 };
 
 const clients = new Set();
@@ -67,7 +71,10 @@ const server = http.createServer((req, res) => {
   }
 
   const rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
-  const full = path.resolve(ROOT, rel);
+  let full = path.resolve(ROOT, rel);
+  if (full.startsWith(path.resolve(ROOT)) && fs.existsSync(full) && fs.statSync(full).isDirectory()) {
+    full = path.join(full, 'index.html');
+  }
   if (!full.startsWith(path.resolve(ROOT)) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Not found');
