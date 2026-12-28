@@ -757,11 +757,21 @@
     html[data-theme="light"] dialog.modal { border-radius: 14px; border-color: #d6d3ca; }
     dialog.modal.modal-cv {
       width: min(860px, calc(100vw - 24px));
-      max-height: calc(100vh - 20px);
+      max-height: calc(100dvh - 20px);
+    }
+    dialog.modal.modal-cv[open] {
+      display: flex;
+      flex-direction: column;
+      height: calc(100dvh - 20px);
     }
     dialog.modal.modal-cv .modal-body {
       padding: 12px 16px 14px;
-      max-height: calc(100vh - 76px);
+      flex: 1;
+      min-height: 0;
+      height: auto;
+      max-height: none;
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
     }
     .cv-toolbar {
@@ -786,8 +796,22 @@
     }
     .cv-action:hover { border-color: var(--lime-text); color: var(--lime-text); }
     .cv-frame {
-      width: 100%; height: calc(100vh - 150px); min-height: 540px;
+      width: 100%; flex: 1; height: auto; min-height: 0;
       border: 1px solid var(--border); border-radius: 4px; background: #ffffff; display: block;
+    }
+    @media (max-width: 720px) {
+      dialog.modal.modal-cv {
+        width: calc(100vw - 12px);
+        max-height: calc(100dvh - 14px);
+      }
+      dialog.modal.modal-cv[open] {
+        height: calc(100dvh - 14px);
+      }
+      dialog.modal.modal-cv .modal-body {
+        padding: 8px 10px 10px;
+      }
+      .cv-toolbar { gap: 6px; margin-bottom: 8px; }
+      .cv-tab, .cv-action { padding: 5px 9px; font-size: 11.5px; }
     }
     dialog.modal::backdrop { background: var(--modal-backdrop); backdrop-filter: blur(5px); }
     .modal-head {
@@ -1983,22 +2007,32 @@
       const sheet = doc.querySelector('.cv-sheet');
       if (!sheet) return;
       if (cvFitMode) {
-        const availH = Math.max(360, frame.clientHeight - 16);
-        const availW = Math.max(300, frame.clientWidth - 16);
-        const scale = Math.min(availH / sheet.scrollHeight, availW / 794, 1);
+        doc.documentElement.classList.add('force-a4');
+        const availH = Math.max(300, frame.clientHeight - 16);
+        const availW = Math.max(260, frame.clientWidth - 16);
+        sheet.style.width = '794px';
+        sheet.style.maxWidth = '794px';
+        sheet.style.margin = '0';
+        const sheetH = Math.max(1122, sheet.scrollHeight);
+        const scale = Math.min(availH / sheetH, availW / 794, 1);
+        const scaledW = 794 * scale;
+        const leftOffset = Math.max(0, Math.floor((frame.clientWidth - scaledW) / 2));
         doc.body.style.background = '#e2e8f0';
         doc.body.style.padding = '8px 0';
         doc.body.style.overflow = 'hidden';
-        sheet.style.width = '794px';
-        sheet.style.maxWidth = '794px';
-        sheet.style.transformOrigin = 'top center';
+        sheet.style.transformOrigin = 'top left';
+        sheet.style.marginLeft = `${leftOffset}px`;
         sheet.style.transform = `scale(${scale.toFixed(3)})`;
       } else {
+        doc.documentElement.classList.remove('force-a4');
         doc.body.style.background = '#ffffff';
         doc.body.style.padding = '0';
         doc.body.style.overflow = '';
         sheet.style.width = '100%';
         sheet.style.maxWidth = '100%';
+        sheet.style.margin = '0 auto';
+        sheet.style.marginLeft = '';
+        sheet.style.transformOrigin = '';
         sheet.style.transform = '';
       }
     }

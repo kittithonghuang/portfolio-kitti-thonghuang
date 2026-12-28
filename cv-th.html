@@ -131,6 +131,23 @@
     .act-list { list-style: none; padding: 0; margin: 0; font-size: 12px; line-height: 1.55; color: #334155; }
     .act-list li { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; }
     .act-date { font-size: 11px; color: #64748b; white-space: nowrap; }
+    @media screen and (max-width: 700px) {
+      html:not(.force-a4) body { padding: 10px 8px; }
+      html:not(.force-a4) .toolbar { padding: 10px 12px; gap: 8px; font-size: 12px; }
+      html:not(.force-a4) .cv-sheet { min-height: auto; border-radius: 10px; }
+      html:not(.force-a4) .cv-header { flex-direction: column; align-items: flex-start; padding: 18px 16px; gap: 12px; }
+      html:not(.force-a4) .photo-box { width: 82px; height: 98px; }
+      html:not(.force-a4) .cv-header h1 { font-size: 21px; }
+      html:not(.force-a4) .cv-header .role-pill { font-size: 11.5px; line-height: 1.45; }
+      html:not(.force-a4) .cv-header .lead { font-size: 12.5px; line-height: 1.6; }
+      html:not(.force-a4) .cv-body { display: flex; flex-direction: column; }
+      html:not(.force-a4) .sidebar { border-right: none; border-bottom: 1px solid #cbd5e1; padding: 16px; }
+      html:not(.force-a4) .main { padding: 16px; }
+      html:not(.force-a4) .course-grid { grid-template-columns: 1fr; gap: 5px; }
+      html:not(.force-a4) .entry-head { flex-direction: column; gap: 2px; }
+      html:not(.force-a4) .act-list li { flex-direction: column; gap: 2px; margin-bottom: 8px; }
+      html:not(.force-a4) .contact-list li { flex-wrap: wrap; }
+    }
     @page { size: A4; margin: 0; }
     @media print {
       body { background: #ffffff; padding: 0; }
@@ -138,7 +155,7 @@
       .cv-sheet { max-width: 210mm; width: 210mm; min-height: 297mm; box-shadow: none; }
     }
   </style>
-<style>html.in-iframe .toolbar{display:none!important;}html.in-iframe body{padding:0;background:#ffffff;}html.in-iframe .cv-sheet{max-width:100%;width:100%;box-shadow:none;margin:0 auto;}</style><script>if(window.self!==window.top){document.documentElement.classList.add("in-iframe");}</script>
+<style>html.in-iframe .toolbar{display:none!important;}html.in-iframe body{padding:0!important;background:#ffffff;}html.in-iframe .cv-sheet{max-width:100%;width:100%;box-shadow:none;margin:0 auto;border-radius:0!important;}</style><script>if(window.self!==window.top){document.documentElement.classList.add("in-iframe");}</script>
 </head>
 <body>
   <div class="toolbar">
